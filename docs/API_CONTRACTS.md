@@ -76,6 +76,20 @@ Incidents group by app, category and configuration version, except rate-limit in
 
 Person 2 must configure durable collection and retention of structured application stdout for detector execution evidence in deployment. The application itself does not persist detector execution logs.
 
+## Phase 3A investigations
+
+POST A/incidents/{incident_id}/investigations starts a synchronous investigation and returns 201 with an investigation report, including FAILED status if the investigation fails. Only a distinct operator bearer credential can trigger it. Set SENTINEL_OPERATOR_TOKEN to a separately generated 43-128 character URL-safe token from a secret manager. This operator credential authorizes investigation initiation across registered applications. Application telemetry tokens and the admin bootstrap token cannot trigger investigations. A missing or invalid operator setting returns 503 operator_auth_unavailable. An incident outside DETECTED returns 409 investigation_not_available.
+
+The application bearer token can read GET A/investigations/{investigation_id}, GET A/investigations/{investigation_id}/report and GET A/investigations/{investigation_id}/proposal. Unknown or cross-app IDs return 404 investigation_not_found. A missing proposal returns 404 proposal_not_found. Synthetic examples are investigation_status, investigation_report and investigation_proposal in api_examples.json.
+
+SENTINEL_INVESTIGATOR_PROVIDER defaults to mock, a deterministic demo provider whose results are simulated. Setting it to openai selects gpt-4o-mini at a fixed HTTPS endpoint and requires OPENAI_API_KEY from a secret manager. The operator-triggered request can then transmit sanitized incident evidence and tool output to that provider. No provider fallback or retries are performed. Person 2 must package the nested sentinel/orchestrator and sentinel/runbooks directories when updating deployment infrastructure. Mock results are never real-provider results.
+
+Investigations allow at most three inference requests, including failures, six tool calls, 12000 total reported input and output tokens and a 90-second execution deadline. Before each call the serialized UTF-8 byte count estimates input tokens, and the output limit is reduced to the remaining budget. The byte count is not a provider tokenizer or a guarantee of actual usage. Provider framing and tokenization can differ. Missing usage causes the investigation to fail closed, with a usage_unavailable event. Reported totals include only successful calls that supplied usage. Mock usage is simulated, not actual provider usage. Tool results and serialized conversation size are bounded.
+
+The execution deadline uses a monotonic clock. Provider timeouts and SQLite lock waits are limited by the remaining budget. Synchronous filesystem operations, SQLite calls and cleanup can still overrun it, so this is not a guaranteed hard real-time deadline. Cleanup has a separate short bounded attempt. A SQLite v4 migration stores an execution owner and wall-clock expiry. Before investigation starts or reports are read, expired RUNNING investigations are atomically marked FAILED, a recovery event is stored, and an INVESTIGATING incident is moved to REVIEW_REQUIRED. Expired or recovered owners cannot append events or finish. Recovery depends on a later relevant operation and a reasonably synchronized system wall clock. A process crash may leave a RUNNING record until its expiry and the next recovery check.
+
+Investigation reports contain hypotheses and proposed settings only. No configuration is applied. A proposal requires isolated replay and human approval in later phases.
+
 ## Provider and model approvals
 
 Phase 1A validates identifiers only. It makes no provider requests. The configuration selects primary and optional fallback provider IDs. Each currently maps to one approved telemetry model ID. For example, the internal provider settings accept `{"primary":"openai","fallback":"mock"}`. Report the actual serving pair on each event, including a fallback. Identifiers in the contract do not guarantee live model availability.

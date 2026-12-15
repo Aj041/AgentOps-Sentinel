@@ -1,0 +1,1 @@
+Runtime configuration safety: propose only validated cache, agent, retry and approved provider settings. Bind changes to the current configuration version. Do not apply a proposed configuration during investigation. Record assumptions and risks.

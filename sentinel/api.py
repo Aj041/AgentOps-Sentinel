@@ -15,11 +15,14 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from .models import Config, Event, EventCreated, Id, Registered, Registration, Replay, ReplayCreated
-from .store import Conflict, Store
+from .store import Conflict, Store, digest
 from .incidents import detail
 from .detectors.engine import DetectorSettings
 from .detectors.service import execute, windows
 from .detectors.metrics import aggregate
+from .orchestrator.engine import investigate
+from .orchestrator.provider import DemoProvider, OpenAIProvider
+from .orchestrator.repository import get as get_investigation
 
 router = APIRouter(prefix="/api/v1")
 bearer = HTTPBearer(auto_error=False)
@@ -187,3 +190,58 @@ def run_detectors(app_id: Id, db: Scoped) -> dict:
         return execute(db, app_id)
     except ValueError:
         raise HTTPException(409, "telemetry_window_limit")
+
+
+def require_operator(app_id: Id, db: Database, secret: Annotated[str, Depends(admin_secret)],
+                     token: Annotated[str, Depends(credential)]) -> Store:
+    operator = os.getenv("SENTINEL_OPERATOR_TOKEN", "")
+    if not token_pattern.fullmatch(operator) or secrets.compare_digest(operator, secret):
+        raise HTTPException(503, "operator_auth_unavailable")
+    if not secrets.compare_digest(token, operator):
+        raise unauthorized()
+    with db.connect() as conn:
+        if conn.execute("SELECT 1 FROM applications WHERE token_hash=?", (digest(token),)).fetchone():
+            raise HTTPException(503, "operator_auth_unavailable")
+    return db
+
+
+OperatorScoped = Annotated[Store, Depends(require_operator)]
+
+
+@router.post("/apps/{app_id}/incidents/{incident_id}/investigations", status_code=201)
+async def start_investigation(app_id: Id, incident_id: Id, db: OperatorScoped) -> dict:
+    mode = os.getenv("SENTINEL_INVESTIGATOR_PROVIDER", "mock")
+    if mode == "mock":
+        provider = DemoProvider()
+    elif mode == "openai":
+        provider = OpenAIProvider()
+    else:
+        raise HTTPException(503, "provider_unavailable")
+    return await investigate(db, app_id, incident_id, provider)
+
+
+@router.get("/apps/{app_id}/investigations/{investigation_id}")
+def investigation_status(app_id: Id, investigation_id: Id, db: Scoped) -> dict:
+    result = get_investigation(db, app_id, investigation_id)
+    if result is None:
+        raise HTTPException(404, "investigation_not_found")
+    return {k: result[k] for k in ("investigation_id", "incident_id", "app_id", "status",
+                                   "started_at", "completed_at", "error")}
+
+
+@router.get("/apps/{app_id}/investigations/{investigation_id}/report")
+def investigation_report(app_id: Id, investigation_id: Id, db: Scoped) -> dict:
+    result = get_investigation(db, app_id, investigation_id)
+    if result is None:
+        raise HTTPException(404, "investigation_not_found")
+    return result
+
+
+@router.get("/apps/{app_id}/investigations/{investigation_id}/proposal")
+def investigation_proposal(app_id: Id, investigation_id: Id, db: Scoped) -> dict:
+    result = get_investigation(db, app_id, investigation_id)
+    if result is None:
+        raise HTTPException(404, "investigation_not_found")
+    if result["proposal"] is None:
+        raise HTTPException(404, "proposal_not_found")
+    return result["proposal"]

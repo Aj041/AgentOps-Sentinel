@@ -1,0 +1,1 @@
+Rate-limit failures: inspect rate_limit errors by provider, failure frequency, and success rate. Excessive retries can worsen throttling. A lower retry attempt limit or higher backoff may help. A provider fallback must be approved and supported.

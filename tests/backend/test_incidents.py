@@ -17,7 +17,7 @@ def test_migration_preserves_v1(tmp_path):
         conn.execute("INSERT INTO applications VALUES ('old','old',x'0102')")
     store = Store(path)
     with store.connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone() == (2,)
+        assert conn.execute("PRAGMA user_version").fetchone() == (4,)
         assert conn.execute("SELECT name FROM applications").fetchone() == ("old",)
         assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
 

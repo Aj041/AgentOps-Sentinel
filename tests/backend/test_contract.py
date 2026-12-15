@@ -53,6 +53,10 @@ def test_openapi_routes():
         "/api/v1/apps/{app_id}/incidents/{incident_id}/timeline": {"get"},
         "/api/v1/apps/{app_id}/metrics": {"get"},
         "/api/v1/apps/{app_id}/detectors/run": {"post"},
+        "/api/v1/apps/{app_id}/incidents/{incident_id}/investigations": {"post"},
+        "/api/v1/apps/{app_id}/investigations/{investigation_id}": {"get"},
+        "/api/v1/apps/{app_id}/investigations/{investigation_id}/report": {"get"},
+        "/api/v1/apps/{app_id}/investigations/{investigation_id}/proposal": {"get"},
     }
 
 

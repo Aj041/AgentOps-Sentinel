@@ -1,0 +1,1 @@
+Runaway agent loops: compare iteration counts and total tokens with the historical configuration. Review repeated incomplete tasks and token budget violations. A lower iteration limit or token budget may contain cost but can reduce task completion.

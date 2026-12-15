@@ -21,6 +21,9 @@ Python reads process environment variables directly. [The example file](.env.exa
 | `SENTINEL_ADMIN_TOKEN` | Required for readiness and protected routes. Generate at least 32 random bytes and encode as unpadded URL-safe base64 (43-128 characters). Inject from a secret manager for deployment. Only the operator uses this token to register apps. |
 | `SENTINEL_DB_PATH` | Optional SQLite file path. Defaults to `sentinel.sqlite3` in the working directory. Use an existing writable parent directory with room for SQLite sidecars. Keep persistent data outside the checkout in deployment. |
 | `SENTINEL_LOG_LEVEL` | Optional, defaults to INFO. Structured request events go to stdout. Keep local captures under `logs/`. |
+| `SENTINEL_OPERATOR_TOKEN` | Separate operator secret required to initiate investigations. Generate independently using the same format as the admin token. |
+| `SENTINEL_INVESTIGATOR_PROVIDER` | Optional. Defaults to `mock`, which returns simulated findings. `openai` selects the real adapter. |
+| `OPENAI_API_KEY` | Required only for the real adapter. Supply through a secret manager. |
 
 For a local session, generate an ephemeral admin token without displaying it. Omit the first line if a secret manager already supplied the token. The database initializes on first use.
 

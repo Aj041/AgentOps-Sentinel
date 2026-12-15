@@ -2,6 +2,8 @@
 
 import secrets
 import sqlite3
+from contextvars import ContextVar
+from time import monotonic
 from contextlib import closing, contextmanager
 from datetime import datetime
 from hashlib import sha256
@@ -88,6 +90,40 @@ CREATE INDEX incident_timeline_order ON incident_timeline(app_id, incident_id, i
 PRAGMA user_version = 2;
 """
 
+MIGRATION_3 = """
+CREATE TABLE investigations (
+ app_id TEXT NOT NULL, investigation_id TEXT NOT NULL, incident_id TEXT NOT NULL,
+ status TEXT NOT NULL, started_at TEXT NOT NULL, completed_at TEXT,
+ evidence TEXT NOT NULL DEFAULT '[]', hypotheses TEXT NOT NULL DEFAULT '[]',
+ tool_history TEXT NOT NULL DEFAULT '[]', proposal TEXT, provider TEXT NOT NULL,
+ model TEXT NOT NULL, input_tokens INTEGER NOT NULL DEFAULT 0,
+ output_tokens INTEGER NOT NULL DEFAULT 0, duration_ms REAL, error TEXT,
+ PRIMARY KEY(app_id, investigation_id),
+ FOREIGN KEY(app_id, incident_id) REFERENCES incidents(app_id, incident_id)
+);
+CREATE UNIQUE INDEX investigation_active ON investigations(app_id, incident_id)
+ WHERE status = 'RUNNING';
+CREATE INDEX investigation_incident ON investigations(app_id, incident_id, started_at);
+CREATE TABLE investigation_events (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, app_id TEXT NOT NULL, investigation_id TEXT NOT NULL,
+ timestamp TEXT NOT NULL, event_type TEXT NOT NULL, payload TEXT NOT NULL,
+ FOREIGN KEY(app_id, investigation_id) REFERENCES investigations(app_id, investigation_id)
+);
+CREATE INDEX investigation_event_order ON investigation_events(app_id, investigation_id, id);
+PRAGMA user_version = 3;
+"""
+
+MIGRATION_4 = """
+ALTER TABLE investigations ADD COLUMN owner_id TEXT;
+ALTER TABLE investigations ADD COLUMN expires_at TEXT;
+UPDATE investigations SET expires_at = started_at WHERE status = 'RUNNING';
+CREATE INDEX investigation_expiry ON investigations(status, expires_at);
+PRAGMA user_version = 4;
+"""
+
+# Scoped to a single investigation task. Other store operations retain their defaults.
+investigation_deadline = ContextVar("investigation_deadline", default=None)
+
 
 class Conflict(Exception):
     """A duplicate, missing reference or stale version."""
@@ -103,7 +139,13 @@ class Store:
 
     @contextmanager
     def connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
-        with closing(sqlite3.connect(self.path, timeout=3, isolation_level=None)) as db:
+        deadline = investigation_deadline.get()
+        remaining = deadline - monotonic() if deadline is not None else 3.0
+        if remaining <= 0:
+            raise TimeoutError("deadline")
+        with closing(sqlite3.connect(self.path, timeout=min(3.0, remaining), isolation_level=None)) as db:
+            if deadline is not None:
+                db.set_progress_handler(lambda: int(monotonic() >= deadline), 1000)
             db.execute("PRAGMA foreign_keys = ON")
             db.execute("PRAGMA recursive_triggers = ON")
             if db.execute("PRAGMA user_version").fetchone()[0] == 0:
@@ -127,11 +169,35 @@ class Store:
                             if sqlite3.complete_statement(statement):
                                 db.execute(statement)
                                 statement = ""
-            if db.execute("PRAGMA user_version").fetchone()[0] != 2:
+            if db.execute("PRAGMA user_version").fetchone()[0] == 2:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("PRAGMA user_version").fetchone()[0] == 2:
+                        statement = ""
+                        for line in MIGRATION_3.splitlines(keepends=True):
+                            statement += line
+                            if sqlite3.complete_statement(statement):
+                                db.execute(statement)
+                                statement = ""
+            if db.execute("PRAGMA user_version").fetchone()[0] == 3:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("PRAGMA user_version").fetchone()[0] == 3:
+                        statement = ""
+                        for line in MIGRATION_4.splitlines(keepends=True):
+                            statement += line
+                            if sqlite3.complete_statement(statement):
+                                db.execute(statement)
+                                statement = ""
+            if db.execute("PRAGMA user_version").fetchone()[0] != 4:
                 raise sqlite3.DatabaseError("unsupported schema")
             with db:
                 db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                if deadline is not None and monotonic() >= deadline:
+                    raise TimeoutError("deadline")
                 yield db
+                if deadline is not None and monotonic() >= deadline:
+                    raise TimeoutError("deadline")
 
     def ready(self) -> None:
         with self.connect() as db:

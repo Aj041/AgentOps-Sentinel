@@ -1,0 +1,1 @@
+Replay verification and rollback: use sanitized isolated replay cases to test a proposal before deployment. Reject unsuccessful replay results. Require human approval before remediation, verify live recovery, and automatically roll back failed live verification to last-known-good settings.
