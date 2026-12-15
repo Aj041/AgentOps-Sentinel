@@ -5,7 +5,9 @@ import re
 import secrets
 import sqlite3
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
+from datetime import UTC, datetime
+import json
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -14,6 +16,10 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from .models import Config, Event, EventCreated, Id, Registered, Registration, Replay, ReplayCreated
 from .store import Conflict, Store
+from .incidents import detail
+from .detectors.engine import DetectorSettings
+from .detectors.service import execute, windows
+from .detectors.metrics import aggregate
 
 router = APIRouter(prefix="/api/v1")
 bearer = HTTPBearer(auto_error=False)
@@ -125,3 +131,59 @@ def ingest(app_id: Id, body: Event, db: Scoped) -> EventCreated:
 def events(app_id: Id, db: Scoped, limit: int = Query(100, ge=1, le=200),
            offset: int = Query(0, ge=0, le=1_000_000)) -> list[Event]:
     return db.events(app_id, limit, offset)
+
+
+Category = Literal["latency", "runaway", "rate_limit"]
+State = Literal["DETECTED", "INVESTIGATING", "PROPOSED", "REPLAYED", "AWAITING_APPROVAL",
+                "APPLIED", "VERIFYING", "RESOLVED", "ROLLED_BACK", "REJECTED", "REVIEW_REQUIRED"]
+
+
+@router.get("/apps/{app_id}/incidents")
+def incidents(app_id: Id, db: Scoped, category: Category | None = None,
+              state: State | None = None, severity: Literal["warning"] | None = None,
+              limit: int = Query(100, ge=1, le=200),
+              offset: int = Query(0, ge=0, le=1_000_000)) -> list[dict]:
+    with db.connect() as conn:
+        rows = conn.execute("""SELECT incident_id FROM incidents WHERE app_id=?
+            AND (? IS NULL OR category=?) AND (? IS NULL OR state=?)
+            AND (? IS NULL OR severity=?) ORDER BY detected_at DESC,incident_id DESC LIMIT ? OFFSET ?""",
+            (app_id, category, category, state, state, severity, severity, limit, offset)).fetchall()
+    return [detail(db, app_id, row[0]) for row in rows]
+
+
+@router.get("/apps/{app_id}/incidents/{incident_id}")
+def incident(app_id: Id, incident_id: Id, db: Scoped) -> dict:
+    result = detail(db, app_id, incident_id)
+    if result is None:
+        raise HTTPException(404, "incident_not_found")
+    return result
+
+
+@router.get("/apps/{app_id}/incidents/{incident_id}/timeline")
+def timeline(app_id: Id, incident_id: Id, db: Scoped,
+             limit: int = Query(100, ge=1, le=200),
+             offset: int = Query(0, ge=0, le=1_000_000)) -> list[dict]:
+    if detail(db, app_id, incident_id) is None:
+        raise HTTPException(404, "incident_not_found")
+    with db.connect() as conn:
+        rows = conn.execute("""SELECT id,timestamp,event_type,details FROM incident_timeline
+            WHERE app_id=? AND incident_id=? ORDER BY id LIMIT ? OFFSET ?""",
+            (app_id, incident_id, limit, offset)).fetchall()
+    return [{"id": r[0], "timestamp": r[1], "event_type": r[2], "details": json.loads(r[3])} for r in rows]
+
+
+@router.get("/apps/{app_id}/metrics")
+def metrics(app_id: Id, db: Scoped) -> dict:
+    try:
+        _, recent, _ = windows(db, app_id, datetime.now(UTC), DetectorSettings())
+    except ValueError:
+        raise HTTPException(409, "telemetry_window_limit")
+    return aggregate(recent)
+
+
+@router.post("/apps/{app_id}/detectors/run")
+def run_detectors(app_id: Id, db: Scoped) -> dict:
+    try:
+        return execute(db, app_id)
+    except ValueError:
+        raise HTTPException(409, "telemetry_window_limit")

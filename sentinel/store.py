@@ -60,6 +60,34 @@ CREATE INDEX telemetry_time ON telemetry(app_id, timestamp DESC, event_id DESC);
 PRAGMA user_version = 1;
 """
 
+MIGRATION_2 = """
+CREATE TABLE incidents (
+ app_id TEXT NOT NULL, incident_id TEXT NOT NULL, category TEXT NOT NULL,
+ context TEXT NOT NULL, severity TEXT NOT NULL, state TEXT NOT NULL,
+ detected_at TEXT NOT NULL, last_occurrence_at TEXT NOT NULL,
+ config_version INTEGER NOT NULL, baseline TEXT NOT NULL, observed TEXT NOT NULL,
+ thresholds TEXT NOT NULL, summary TEXT NOT NULL, occurrence_count INTEGER NOT NULL,
+ PRIMARY KEY(app_id, incident_id),
+ FOREIGN KEY(app_id, config_version) REFERENCES config_versions(app_id, version)
+);
+CREATE UNIQUE INDEX incident_active_group ON incidents(app_id, category, context)
+ WHERE state NOT IN ('RESOLVED', 'ROLLED_BACK', 'REJECTED');
+CREATE INDEX incident_listing ON incidents(app_id, detected_at DESC, incident_id DESC);
+CREATE TABLE incident_evidence (
+ app_id TEXT NOT NULL, incident_id TEXT NOT NULL, event_id TEXT NOT NULL,
+ PRIMARY KEY(app_id, incident_id, event_id),
+ FOREIGN KEY(app_id, incident_id) REFERENCES incidents(app_id, incident_id),
+ FOREIGN KEY(app_id, event_id) REFERENCES telemetry(app_id, event_id)
+);
+CREATE TABLE incident_timeline (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, app_id TEXT NOT NULL, incident_id TEXT NOT NULL,
+ timestamp TEXT NOT NULL, event_type TEXT NOT NULL, details TEXT NOT NULL,
+ FOREIGN KEY(app_id, incident_id) REFERENCES incidents(app_id, incident_id)
+);
+CREATE INDEX incident_timeline_order ON incident_timeline(app_id, incident_id, id);
+PRAGMA user_version = 2;
+"""
+
 
 class Conflict(Exception):
     """A duplicate, missing reference or stale version."""
@@ -89,7 +117,17 @@ class Store:
                             if sqlite3.complete_statement(statement):
                                 db.execute(statement)
                                 statement = ""
-            if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+            if db.execute("PRAGMA user_version").fetchone()[0] == 1:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("PRAGMA user_version").fetchone()[0] == 1:
+                        statement = ""
+                        for line in MIGRATION_2.splitlines(keepends=True):
+                            statement += line
+                            if sqlite3.complete_statement(statement):
+                                db.execute(statement)
+                                statement = ""
+            if db.execute("PRAGMA user_version").fetchone()[0] != 2:
                 raise sqlite3.DatabaseError("unsupported schema")
             with db:
                 db.execute("BEGIN IMMEDIATE" if write else "BEGIN")

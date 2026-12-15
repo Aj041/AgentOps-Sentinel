@@ -56,6 +56,26 @@ $env:SENTINEL_ADMIN_TOKEN = .\.venv\Scripts\python.exe -c "import secrets; print
 
 Coordinate any incompatible change before implementation. Review fixture and contract updates with both owners.
 
+## Phase 2A incident API
+
+These routes use the same application bearer token and A prefix. Examples named incident, incident_list, incident_timeline, detector_execution and metrics in api_examples.json are synthetic, illustrative payloads.
+
+| Method and path | Result |
+| --- | --- |
+| GET A/incidents | 200 incident list |
+| GET A/incidents/{incident_id} | 200 incident, or 404 incident_not_found |
+| GET A/incidents/{incident_id}/timeline | 200 timeline, or 404 incident_not_found |
+| GET A/metrics | 200 metrics for the most recent observation window |
+| POST A/detectors/run | 200 execution summary, no body |
+
+Incident listing accepts category (latency, runaway, rate_limit), severity (warning), state and limit and offset. Timeline accepts limit and offset. Pagination limits match telemetry. Invalid filters return 422. A missing or cross-app incident returns 404. Runs and metrics return 409 telemetry_window_limit if the combined window exceeds the bound. A trusted periodic caller may invoke the run endpoint with its application token.
+
+Defaults use a 3600-second healthy baseline preceding a 300-second observation window, at most 10000 events, 20 samples per latency window, p95 at least 50% above baseline and two elevated events. Percentiles use nearest rank. Rate limiting requires 10 provider events and at least 20% rate_limit errors. Direct iteration and token violations use each event's historical configuration. Three incomplete or failed events consuming at least 80% of their token budget or three incomplete events reaching the iteration limit also trigger runaway detection. Successfully completed high-token requests alone do not trigger that rule. Settings are injectable in the backend. These starting values are not measured results. Unknown aggregate cost remains null if any request has unknown cost.
+
+Incidents group by app, category and configuration version, except rate-limit incidents group by app and provider. Occurrence count counts distinct supporting telemetry events. Repeated runs with unchanged evidence do not increase it. The current phase exposes no state mutation route.
+
+Person 2 must configure durable collection and retention of structured application stdout for detector execution evidence in deployment. The application itself does not persist detector execution logs.
+
 ## Provider and model approvals
 
 Phase 1A validates identifiers only. It makes no provider requests. The configuration selects primary and optional fallback provider IDs. Each currently maps to one approved telemetry model ID. For example, the internal provider settings accept `{"primary":"openai","fallback":"mock"}`. Report the actual serving pair on each event, including a fallback. Identifiers in the contract do not guarantee live model availability.

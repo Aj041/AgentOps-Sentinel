@@ -48,6 +48,11 @@ def test_openapi_routes():
         "/api/v1/apps/{app_id}/config/history": {"get"},
         "/api/v1/apps/{app_id}/telemetry": {"get", "post"},
         "/api/v1/apps/{app_id}/replay-inputs": {"post"},
+        "/api/v1/apps/{app_id}/incidents": {"get"},
+        "/api/v1/apps/{app_id}/incidents/{incident_id}": {"get"},
+        "/api/v1/apps/{app_id}/incidents/{incident_id}/timeline": {"get"},
+        "/api/v1/apps/{app_id}/metrics": {"get"},
+        "/api/v1/apps/{app_id}/detectors/run": {"post"},
     }
 
 
