@@ -1,0 +1,24 @@
+# AgentOps Sentinel
+
+Solo project for the Infriqa Design. Build. Operate. Challenge. Submission is due December 20, 2026.
+
+## Architecture
+
+- Use Python 3.13, FastAPI and SQLite in `sentinel/`. Keep anomaly detection deterministic. Use a custom tool-calling orchestrator and TF-IDF runbook retrieval.
+- Keep the versioned configuration consumer in `client/` with a last-known-good fallback. Isolate the sample service in `target_app/`, fault scenarios in `faults/` and benchmarks in `bench/`.
+- Use React, Vite, Tailwind CSS and Recharts for `dashboard/`.
+- Use pytest in `tests/`, GitHub Actions for CI, Docker for packaging and Infriqa for deployment and operations.
+
+## Permanent safeguards
+
+- Limit each incident investigation to three LLM calls total, including retries. Enforce strict token budgets, timeouts and bounded retries.
+- Persist execution logs and token usage. Store sanitized replayable inputs separately from telemetry. Keep secrets and sensitive inputs out of logs and Git. Use scoped API authentication and secure secret storage.
+- Block deployment unless replay succeeds and a human approves the proposed remediation. Apply versioned changes, verify live recovery and roll back automatically on failed verification.
+- Never fabricate benchmark results. Label mock-provider and real-provider results separately. Keep sanitized evidence in `docs/evidence/`.
+
+## Workflow
+
+1. Inspect the working tree and preserve existing work. Implement only the explicitly requested phase. Phase 0 covers the service scaffold and tooling only.
+2. Use the existing `.venv`. Install only necessary dependencies. Update setup instructions when commands change.
+3. Run `python -m pytest -q` with the virtual environment interpreter and verify the affected behavior locally before proceeding. Report actual results and any unverified steps.
+4. Stop after each phase until the user explicitly requests the next one. Never automatically commit or push.

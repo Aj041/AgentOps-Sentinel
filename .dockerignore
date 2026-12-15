@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!sentinel/
+!sentinel/*.py
+sentinel/__pycache__/
