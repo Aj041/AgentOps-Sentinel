@@ -1,0 +1,207 @@
+"""SQLite persistence. Each operation owns a connection and transaction."""
+
+import secrets
+import sqlite3
+from contextlib import closing, contextmanager
+from datetime import datetime
+from hashlib import sha256
+from pathlib import Path
+from typing import Iterator
+from uuid import uuid4
+
+from .models import Config, Event, Registered, Registration, Replay, Settings
+
+SCHEMA = """
+CREATE TABLE applications (
+    app_id TEXT PRIMARY KEY NOT NULL,
+    name TEXT UNIQUE NOT NULL,
+    token_hash BLOB UNIQUE NOT NULL
+);
+CREATE TABLE config_versions (
+    app_id TEXT NOT NULL REFERENCES applications,
+    version INTEGER NOT NULL CHECK(version >= 1),
+    parent_version INTEGER,
+    payload TEXT NOT NULL,
+    PRIMARY KEY(app_id, version),
+    FOREIGN KEY(app_id, parent_version) REFERENCES config_versions(app_id, version),
+    CHECK((version = 1 AND parent_version IS NULL) OR
+          (parent_version IS NOT NULL AND parent_version = version - 1))
+);
+CREATE TRIGGER no_config_update BEFORE UPDATE ON config_versions
+BEGIN SELECT RAISE(ABORT, 'immutable config'); END;
+CREATE TRIGGER no_config_delete BEFORE DELETE ON config_versions
+BEGIN SELECT RAISE(ABORT, 'immutable config'); END;
+CREATE TABLE active_configs (
+    app_id TEXT PRIMARY KEY NOT NULL REFERENCES applications,
+    version INTEGER NOT NULL,
+    FOREIGN KEY(app_id, version) REFERENCES config_versions(app_id, version)
+);
+CREATE TRIGGER advance_only BEFORE UPDATE ON active_configs
+WHEN NEW.version != OLD.version + 1 OR NEW.app_id != OLD.app_id
+BEGIN SELECT RAISE(ABORT, 'invalid advance'); END;
+CREATE TABLE replay_inputs (
+    app_id TEXT NOT NULL REFERENCES applications,
+    replay_case_id TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    PRIMARY KEY(app_id, replay_case_id)
+);
+CREATE TABLE telemetry (
+    app_id TEXT NOT NULL REFERENCES applications,
+    event_id TEXT NOT NULL,
+    timestamp TEXT NOT NULL,
+    config_version INTEGER NOT NULL,
+    replay_case_id TEXT,
+    payload TEXT NOT NULL,
+    PRIMARY KEY(app_id, event_id),
+    FOREIGN KEY(app_id, config_version) REFERENCES config_versions(app_id, version),
+    FOREIGN KEY(app_id, replay_case_id) REFERENCES replay_inputs(app_id, replay_case_id)
+);
+CREATE INDEX telemetry_time ON telemetry(app_id, timestamp DESC, event_id DESC);
+PRAGMA user_version = 1;
+"""
+
+
+class Conflict(Exception):
+    """A duplicate, missing reference or stale version."""
+
+
+def digest(token: str) -> bytes:
+    return sha256(token.encode()).digest()
+
+
+class Store:
+    def __init__(self, path: Path):
+        self.path = path
+
+    @contextmanager
+    def connect(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
+        with closing(sqlite3.connect(self.path, timeout=3, isolation_level=None)) as db:
+            db.execute("PRAGMA foreign_keys = ON")
+            db.execute("PRAGMA recursive_triggers = ON")
+            if db.execute("PRAGMA user_version").fetchone()[0] == 0:
+                # Recheck under a write lock in case another worker initialized first.
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("PRAGMA user_version").fetchone()[0] == 0:
+                        statement = ""
+                        for line in SCHEMA.splitlines(keepends=True):
+                            statement += line
+                            if sqlite3.complete_statement(statement):
+                                db.execute(statement)
+                                statement = ""
+            if db.execute("PRAGMA user_version").fetchone()[0] != 1:
+                raise sqlite3.DatabaseError("unsupported schema")
+            with db:
+                db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                yield db
+
+    def ready(self) -> None:
+        with self.connect() as db:
+            db.execute("""SELECT a.token_hash, c.payload, p.version, t.timestamp, r.payload
+                          FROM applications a, config_versions c, active_configs p,
+                               telemetry t, replay_inputs r LIMIT 0""")
+
+    def register(self, registration: Registration) -> Registered:
+        app = Registered(app_id=str(uuid4()), app_token=secrets.token_urlsafe(32))
+        initial = Config(version=1, parent_version=None, applied_by="bootstrap")
+        with self.connect(write=True) as db:
+            inserted = db.execute(
+                "INSERT INTO applications VALUES (?, ?, ?) ON CONFLICT(name) DO NOTHING",
+                (app.app_id, registration.name, digest(app.app_token)),
+            )
+            if not inserted.rowcount:
+                raise Conflict("duplicate_app")
+            db.execute("INSERT INTO config_versions VALUES (?, 1, NULL, ?)",
+                       (app.app_id, initial.model_dump_json()))
+            db.execute("INSERT INTO active_configs VALUES (?, 1)", (app.app_id,))
+        return app
+
+    def authorized(self, app_id: str, token: str) -> bool:
+        with self.connect() as db:
+            row = db.execute("SELECT token_hash FROM applications WHERE app_id = ?",
+                             (app_id,)).fetchone()
+            return row is not None and secrets.compare_digest(row[0], digest(token))
+
+    def active(self, app_id: str) -> Config:
+        with self.connect() as db:
+            row = db.execute("""SELECT payload FROM config_versions
+                                JOIN active_configs USING(app_id, version)
+                                WHERE app_id = ?""", (app_id,)).fetchone()
+            if row is None:
+                raise sqlite3.DatabaseError("missing active version")
+            return Config.model_validate_json(row[0])
+
+    def history(self, app_id: str) -> list[Config]:
+        with self.connect() as db:
+            return [Config.model_validate_json(row[0]) for row in db.execute(
+                "SELECT payload FROM config_versions WHERE app_id = ? ORDER BY version", (app_id,)
+            )]
+
+    def restore(self, app_id: str, expected: int, previous: int) -> Config:
+        if not 1 <= previous < expected:
+            raise Conflict("invalid_restore")
+        with self.connect() as db:
+            row = db.execute("SELECT payload FROM config_versions WHERE app_id = ? AND version = ?",
+                             (app_id, previous)).fetchone()
+            if row is None:
+                raise Conflict("unknown_config")
+            source = Config.model_validate_json(row[0])
+        settings = Settings.model_validate(source.model_dump(include=set(Settings.model_fields)))
+        return self._advance(app_id, expected, settings, rollback=True)
+
+    def update(self, app_id: str, expected: int, settings: Settings) -> Config:
+        return self._advance(app_id, expected, settings, rollback=False)
+
+    def _advance(self, app_id: str, expected: int, settings: Settings, *, rollback: bool) -> Config:
+        new = Config(**settings.model_dump(), version=expected + 1, parent_version=expected,
+                     applied_by="rollback" if rollback else "operator")
+        with self.connect(write=True) as db:
+            current = db.execute("SELECT version FROM active_configs WHERE app_id = ?",
+                                 (app_id,)).fetchone()
+            if current != (expected,):
+                raise Conflict("stale_version")
+            db.execute("INSERT INTO config_versions VALUES (?, ?, ?, ?)",
+                       (app_id, new.version, expected, new.model_dump_json()))
+            changed = db.execute("""UPDATE active_configs SET version = ?
+                                    WHERE app_id = ? AND version = ?""",
+                                 (new.version, app_id, expected))
+            if not changed.rowcount:
+                raise Conflict("stale_version")
+        return new
+
+    def save_replay(self, replay: Replay) -> None:
+        with self.connect(write=True) as db:
+            inserted = db.execute(
+                "INSERT INTO replay_inputs VALUES (?, ?, ?) ON CONFLICT(app_id, replay_case_id) DO NOTHING",
+                (replay.app_id, replay.replay_case_id, replay.input.model_dump_json()),
+            )
+            if not inserted.rowcount:
+                raise Conflict("duplicate_replay")
+
+    def ingest(self, event: Event) -> None:
+        with self.connect(write=True) as db:
+            if not db.execute("SELECT 1 FROM config_versions WHERE app_id = ? AND version = ?",
+                              (event.app_id, event.config_version)).fetchone():
+                raise Conflict("unknown_config")
+            if event.replay_case_id and not db.execute(
+                "SELECT 1 FROM replay_inputs WHERE app_id = ? AND replay_case_id = ?",
+                (event.app_id, event.replay_case_id),
+            ).fetchone():
+                raise Conflict("unknown_replay")
+            # Fixed-width fractions keep the index chronologically sortable.
+            timestamp = datetime.fromisoformat(event.timestamp).isoformat(timespec="microseconds")
+            inserted = db.execute(
+                "INSERT INTO telemetry VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(app_id, event_id) DO NOTHING",
+                (event.app_id, event.event_id, timestamp, event.config_version,
+                 event.replay_case_id, event.model_dump_json()),
+            )
+            if not inserted.rowcount:
+                raise Conflict("duplicate_event")
+
+    def events(self, app_id: str, limit: int, offset: int) -> list[Event]:
+        with self.connect() as db:
+            return [Event.model_validate_json(row[0]) for row in db.execute(
+                """SELECT payload FROM telemetry WHERE app_id = ?
+                   ORDER BY timestamp DESC, event_id DESC LIMIT ? OFFSET ?""",
+                (app_id, limit, offset),
+            )]

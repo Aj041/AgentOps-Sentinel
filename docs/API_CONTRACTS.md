@@ -1,0 +1,73 @@
+# AgentOps Sentinel HTTP API v1
+
+[Machine-readable examples](api_examples.json) give complete JSON bodies keyed by the names below. Replace example UUIDs and the token placeholder with actual values. Use JSON with Content-Type application/json for POST. All object fields are required unless marked optional. Unknown body fields and string coercion of numbers or booleans are rejected. Use canonical lowercase UUIDv4 strings for all IDs. Generate fresh IDs locally except app_id, which the server assigns.
+
+Use HTTPS outside local development. Send exactly one Authorization header with Bearer followed by a space and the token. Only the operator holds SENTINEL_ADMIN_TOKEN (generate at least 32 random bytes, encode as URL-safe base64 without padding, 43-128 URL-safe characters). Register once and securely transfer the returned app_token to that app only. The token grants read and ingest access only for its app. It cannot register applications. Admin credentials do not grant data access. Do not put credentials in URLs, telemetry or Git.
+
+## Routes
+
+For app routes substitute `A = /api/v1/apps/{app_id}`. GET takes no body.
+
+| Method and path | Bearer | Request fixture | Success status and response fixture |
+| --- | --- | --- | --- |
+| GET / | public | - | 200 `{"service":"AgentOps Sentinel"}` |
+| GET /health or /api/v1/health | public | - | 200 health |
+| GET /api/v1/ready | public | - | 200 ready if SQLite schema is readable and auth configured |
+| POST /api/v1/apps | admin | register | 201 registered |
+| GET A/config | app | - | 200 active |
+| GET A/config/history | app | - | 200 history, all versions oldest first |
+| POST A/replay-inputs | app | replay | 201 replay_created |
+| POST A/telemetry | app | event | 201 event_created |
+| GET A/telemetry | app | - | 200 events, newest timestamp first, descending event_id on ties |
+
+Telemetry GET accepts integer limit (1-200, default 100) and offset (0-1000000, default 0). Empty collections return []. Registration names match `^[a-z][a-z0-9-]{0,47}$` and are unique. The token is returned only at creation. Registration retries with the same name never issue another token. GET is safe to retry. POST writes are deduplicated per app by event_id or replay_case_id. Valid retries return 409 even for identical bodies and never overwrite existing data. Telemetry references are checked before duplicate detection. The error fixture shows duplicate_event. A request_id may span multiple events.
+
+## Configuration
+
+The active fixture is the default. Versions are integers from 1 through 9223372036854775807 scoped to an app, starting at 1 with null parent_version. Each update creates version N+1 with parent_version N and atomically switches the active pointer only if N is still active. Restoring older settings creates another version. There is no public write route.
+
+- cache.enabled is boolean, mode is exact, ttl_s is 1-86400 seconds.
+- agent.max_iterations is 1-10, token_budget is 1-32768.
+- retry.max_attempts is 1-3 including the initial attempt, backoff_ms is 0-5000.
+- provider.primary is mock, openai or anthropic. fallback is null or a different member of that set.
+- applied_by is bootstrap, operator or rollback. All limits above are integers.
+
+## Events and replay inputs
+
+- app_id must match the path. config_version references any existing version for that app. timestamp is a real UTC instant in YYYY-MM-DDTHH:MM:SS[.ffffff]Z format (1-6 fractional digits). GET normalizes fractions to six digits when nonzero.
+- latency_ms is a finite number in [0,86400000]. tokens_in and tokens_out are integers in [0,10000000], iterations in [0,10000]. cache_hit and task_completed are booleans.
+- Allowed provider/model pairs are mock/mock-v1, openai/gpt-4o-mini and anthropic/claude-3-5-haiku. status is ok with null error_category or error with timeout, rate_limit, provider_error, invalid_output or internal. Errors require task_completed false.
+- prompt_hash is 64 lowercase hexadecimal SHA-256 digest characters. Hash before sending. Never send raw prompts, credentials, headers or free-form errors.
+- estimated_cost is a finite USD amount in [0,1000000]. Use null for unknown. pricing_assumptions must also be null for unknown cost. For known cost including zero supply both, for example `{"estimated_cost":0.00009,"pricing_assumptions":{"input_usd_per_million":0.5,"output_usd_per_million":2}}`. Rates are finite numbers in [0,1000000]. The client supplies the estimate and rates.
+- replay_case_id is optional and nullable. If set, store the replay fixture first. Only synthetic arithmetic tasks add or subtract with integer left and right in [-1000,1000] are accepted. No raw text, arbitrary metadata or replay execution. Omitted replay_case_id reads back as null.
+
+## Failures
+
+Errors use `{"detail":"code"}`. Validation errors omit input values. For application/json with valid authentication, JSON syntax errors, invalid bodies, malformed path IDs or out-of-range pagination return 422 invalid_request. Undecodable request bytes can produce HTTP 400 before validation. Body parsing may fail before authentication. Missing, malformed or incorrect credentials (including a token used against another app or unknown app) return 401 unauthorized. Mismatched body app_id returns 403 app_mismatch. Conflicts return 409 with duplicate_app, duplicate_event, duplicate_replay, unknown_config or unknown_replay. Unavailable SQLite returns 503 database_unavailable. Missing or invalid bootstrap configuration returns 503 auth_unavailable on protected routes and readiness. Liveness stays public.
+
+## Backend setup and coordination
+
+Set SENTINEL_DB_PATH to a writable SQLite file (default sentinel.sqlite3 in the working directory). Provision a writable persistent directory for the container user. The schema initializes on first database use. Set SENTINEL_ADMIN_TOKEN in the process environment from a secret manager. Local PowerShell example for an ephemeral development session:
+
+```powershell
+$env:SENTINEL_ADMIN_TOKEN = .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))"
+.\.venv\Scripts\python.exe -m uvicorn sentinel.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Coordinate any incompatible change before implementation. Review fixture and contract updates with both owners.
+
+## Provider and model approvals
+
+Phase 1A validates identifiers only. It makes no provider requests. The configuration selects primary and optional fallback provider IDs. Each currently maps to one approved telemetry model ID. For example, the internal provider settings accept `{"primary":"openai","fallback":"mock"}`. Report the actual serving pair on each event, including a fallback. Identifiers in the contract do not guarantee live model availability.
+
+The reviewed allowlist lives in `sentinel/models.py`. To extend it, update the Provider literal if needed, the Event.model literal and the provider/model check in Event.consistent together in a reviewed PR. Retain historical pairs so persisted events still load. Agree with Person 2 on the exact IDs and deployment mapping, then update the contract, fixtures and positive and negative tests together. Supporting multiple selectable models per provider needs a separate contract decision.
+
+Only a trusted server-side adapter should resolve approved IDs to fixed HTTPS destinations and deployment-specific model IDs. Inject each provider's credentials through that service's secret manager. Keep provider credentials separate from Sentinel tokens. Never accept URLs, endpoint overrides, API keys or headers through runtime settings, telemetry or replay inputs. Reject unknown pairs. Keep synthetic and real-provider evidence separate.
+
+## Proposed replay extensions for joint review
+
+These proposals are outside the current v1 input allowlist. Continue sending only add or subtract. Before any schema change, both owners should agree on task names, fixture IDs, size limits, catalog versions and compatibility tests. Preserve arithmetic fixtures and version the contract before any incompatible change.
+
+- For synthetic RAG, use a task-specific object with an allowlisted question ID and a pinned synthetic corpus version. Resolve the pair against a reviewed, app-scoped catalog. Keep the question text and retrieved chunks out of the request. Reject missing or mismatched catalog entries.
+- For tool tasks, use an approved tool ID and version plus a recorded output fixture ID. Build fixtures offline from sanitized synthetic outputs. Enforce a bounded typed schema per tool, including field, count and byte limits. Reuse the frozen output without live tool calls. Reject arbitrary arguments, free-form output blobs, paths, URLs and credentials.
+- Use strict task-specific validation and reject extra fields at every level. Apply authorization and catalog checks before persistence. Store only approved references in replay storage. Telemetry links by replay_case_id only. Include rejection tests for raw prompts, headers, unknown IDs and cross-app references.

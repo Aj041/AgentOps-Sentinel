@@ -1,11 +1,15 @@
 import json
 import logging
 import os
+import sqlite3
 import sys
 from datetime import UTC, datetime
 from time import perf_counter
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+
+from . import api
 
 
 class JsonFormatter(logging.Formatter):
@@ -25,7 +29,11 @@ logger.handlers = [handler]
 logger.setLevel(os.getenv("SENTINEL_LOG_LEVEL", "INFO").upper())
 logger.propagate = False
 
-app = FastAPI(title="AgentOps Sentinel")
+app = FastAPI(title="AgentOps Sentinel", version="1.0.0")
+app.include_router(api.router)
+app.add_exception_handler(RequestValidationError, api.invalid_request)
+app.add_exception_handler(api.Conflict, api.conflict)
+app.add_exception_handler(sqlite3.Error, api.unavailable)
 
 
 @app.middleware("http")
