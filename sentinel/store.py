@@ -121,6 +121,33 @@ CREATE INDEX investigation_expiry ON investigations(status, expires_at);
 PRAGMA user_version = 4;
 """
 
+MIGRATION_5 = """
+CREATE TABLE replays (
+ app_id TEXT NOT NULL, replay_id TEXT NOT NULL, incident_id TEXT NOT NULL,
+ investigation_id TEXT NOT NULL, status TEXT NOT NULL, owner_id TEXT NOT NULL,
+ expires_at TEXT NOT NULL, started_at TEXT NOT NULL, completed_at TEXT,
+ baseline_version INTEGER NOT NULL, candidate TEXT NOT NULL, input_ids TEXT NOT NULL,
+ mode TEXT NOT NULL, policy TEXT NOT NULL, report TEXT, duration_ms REAL, error TEXT,
+ PRIMARY KEY(app_id, replay_id),
+ FOREIGN KEY(app_id, incident_id) REFERENCES incidents(app_id, incident_id),
+ FOREIGN KEY(app_id, investigation_id) REFERENCES investigations(app_id, investigation_id),
+ FOREIGN KEY(app_id, baseline_version) REFERENCES config_versions(app_id, version)
+);
+CREATE UNIQUE INDEX replay_running ON replays(app_id, incident_id) WHERE status='RUNNING';
+CREATE INDEX replay_by_incident ON replays(app_id, incident_id, started_at);
+CREATE TABLE replay_events (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, app_id TEXT NOT NULL, replay_id TEXT NOT NULL,
+ timestamp TEXT NOT NULL, event_type TEXT NOT NULL, details TEXT NOT NULL,
+ FOREIGN KEY(app_id, replay_id) REFERENCES replays(app_id, replay_id)
+);
+CREATE INDEX replay_events_order ON replay_events(app_id, replay_id, id);
+CREATE TRIGGER completed_replay_immutable BEFORE UPDATE ON replays
+ WHEN OLD.status != 'RUNNING' BEGIN SELECT RAISE(ABORT, 'immutable replay'); END;
+CREATE TRIGGER completed_replay_nodelete BEFORE DELETE ON replays
+ WHEN OLD.status != 'RUNNING' BEGIN SELECT RAISE(ABORT, 'immutable replay'); END;
+PRAGMA user_version = 5;
+"""
+
 # Scoped to a single investigation task. Other store operations retain their defaults.
 investigation_deadline = ContextVar("investigation_deadline", default=None)
 
@@ -189,7 +216,17 @@ class Store:
                             if sqlite3.complete_statement(statement):
                                 db.execute(statement)
                                 statement = ""
-            if db.execute("PRAGMA user_version").fetchone()[0] != 4:
+            if db.execute("PRAGMA user_version").fetchone()[0] == 4:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("PRAGMA user_version").fetchone()[0] == 4:
+                        statement = ""
+                        for line in MIGRATION_5.splitlines(keepends=True):
+                            statement += line
+                            if sqlite3.complete_statement(statement):
+                                db.execute(statement)
+                                statement = ""
+            if db.execute("PRAGMA user_version").fetchone()[0] != 5:
                 raise sqlite3.DatabaseError("unsupported schema")
             with db:
                 db.execute("BEGIN IMMEDIATE" if write else "BEGIN")

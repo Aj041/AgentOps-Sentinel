@@ -90,6 +90,22 @@ The execution deadline uses a monotonic clock. Provider timeouts and SQLite lock
 
 Investigation reports contain hypotheses and proposed settings only. No configuration is applied. A proposal requires isolated replay and human approval in later phases.
 
+## Phase 4A replay verification
+
+POST A/incidents/{incident_id}/replays uses the privileged operator bearer token. The JSON body contains investigation_id and an ordered input_ids array of 1-200 app-scoped replay case UUIDs. Repeated case IDs intentionally repeat a workload. A completed investigation with a proposal, a PROPOSED incident, and an unchanged active configuration version are required. Successful execution returns 201 with a replay record, including FAILED status for an execution failure or insufficient evidence. Concurrent execution for an incident returns 409 replay_running. Stale proposals return 409 stale_proposal and require review.
+
+The application bearer token reads GET A/replays/{replay_id}, /report, /metrics and /decision. Missing or cross-app IDs return 404 replay_not_found. Metrics and decision return 404 replay_report_unavailable before a report exists. Complete synthetic examples are replay_request, replay_status_example and replay_report_example in api_examples.json.
+
+Policy version 1 uses a minimum 50-case workload and maximum 200 cases. Smaller minimums are available only through the injected Python policy for labelled tests. Latency needs p95 improvement of at least 30% and, for a cache intervention, 40% cache hits. Runaway needs a 25% reduction in tokens per completed task. Rate-limit replay needs 98% success and improvement over baseline. Candidate arithmetic outputs must all be correct, completion may drop by no more than two percentage points, and configured token and iteration limits must be respected. Missing denominators cannot pass. These are starting targets, not benchmark results.
+
+The default adapter performs local synthetic arithmetic and measures local execution time. All results are labelled mock and simulated workload. It cannot demonstrate target-application performance, provider behavior or production readiness. The baseline and candidate use distinct in-memory contexts. Repeated inputs can accumulate cache state within each run. There are no automatic retries or live tool calls. A successful replay leads to AWAITING_APPROVAL. A failed policy leads to REJECTED. Insufficient evidence, stale proposals and execution failures require review. No configuration is applied.
+
+Person 2 should implement the Python Adapter protocol in sentinel/replay/models.py. new_context must create an isolated, independently reset context. execute receives a validated DemoInput, Settings snapshot, approved recorded fixtures and that context, and returns a validated Result based on actual adapter execution. It must not access production state, credentials, live side-effectful tools or telemetry. The adapter must preserve case order and expose request status, correctness outputs, latency, token usage and cost honestly. Its name, version and mode are recorded. The current API uses ArithmeticAdapter only. Adapter registration and actual target-app integration remain pending coordination.
+
+The existing arithmetic request contract is unchanged. For future synthetic RAG or tools, agree on a versioned allowlisted question ID, pinned corpus version, approved tool ID and recorded output fixture ID with Person 2. Map IDs to reviewed offline expected-answer fixtures. Reject unknown references, arbitrary text, URLs, code and credentials. These proposed input types are not accepted by this phase.
+
+Replay execution uses a monotonic deadline and bounded SQLite lock waits. Async adapters must cooperate with cancellation. Synchronous filesystem or adapter operations and bounded cleanup may exceed the deadline. Expired executions are recovered when a replay is next started or read. Recovery depends on wall-clock accuracy and preserves production configuration.
+
 ## Provider and model approvals
 
 Phase 1A validates identifiers only. It makes no provider requests. The configuration selects primary and optional fallback provider IDs. Each currently maps to one approved telemetry model ID. For example, the internal provider settings accept `{"primary":"openai","fallback":"mock"}`. Report the actual serving pair on each event, including a fallback. Identifiers in the contract do not guarantee live model availability.

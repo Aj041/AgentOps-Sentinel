@@ -14,7 +14,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from .models import Config, Event, EventCreated, Id, Registered, Registration, Replay, ReplayCreated
+from .models import Config, Event, EventCreated, Id, Registered, Registration, Replay, ReplayCreated, StrictModel
+from pydantic import Field
 from .store import Conflict, Store, digest
 from .incidents import detail
 from .detectors.engine import DetectorSettings
@@ -23,6 +24,9 @@ from .detectors.metrics import aggregate
 from .orchestrator.engine import investigate
 from .orchestrator.provider import DemoProvider, OpenAIProvider
 from .orchestrator.repository import get as get_investigation
+from .replay.arithmetic import ArithmeticAdapter
+from .replay.service import execute as execute_replay
+from .replay.repository import get as get_replay
 
 router = APIRouter(prefix="/api/v1")
 bearer = HTTPBearer(auto_error=False)
@@ -245,3 +249,54 @@ def investigation_proposal(app_id: Id, investigation_id: Id, db: Scoped) -> dict
     if result["proposal"] is None:
         raise HTTPException(404, "proposal_not_found")
     return result["proposal"]
+
+
+class ReplayRequest(StrictModel):
+    investigation_id: Id
+    input_ids: list[Id] = Field(min_length=1, max_length=200)
+
+
+def replay_adapter():
+    return ArithmeticAdapter()
+
+
+@router.post("/apps/{app_id}/incidents/{incident_id}/replays", status_code=201)
+async def start_replay(app_id: Id, incident_id: Id, body: ReplayRequest, db: OperatorScoped,
+                       adapter=Depends(replay_adapter)) -> dict:
+    return await execute_replay(db, app_id, incident_id, body.investigation_id,
+                                body.input_ids, adapter)
+
+
+def replay_or_404(db: Store, app_id: str, replay_id: str) -> dict:
+    result = get_replay(db, app_id, replay_id)
+    if result is None:
+        raise HTTPException(404, "replay_not_found")
+    return result
+
+
+@router.get("/apps/{app_id}/replays/{replay_id}")
+def replay_status(app_id: Id, replay_id: Id, db: Scoped) -> dict:
+    result = replay_or_404(db, app_id, replay_id)
+    return {k: result[k] for k in ("app_id", "replay_id", "incident_id", "investigation_id",
+                                    "status", "started_at", "completed_at", "error", "mode")}
+
+
+@router.get("/apps/{app_id}/replays/{replay_id}/report")
+def replay_report(app_id: Id, replay_id: Id, db: Scoped) -> dict:
+    return replay_or_404(db, app_id, replay_id)
+
+
+@router.get("/apps/{app_id}/replays/{replay_id}/metrics")
+def replay_metrics(app_id: Id, replay_id: Id, db: Scoped) -> dict:
+    result = replay_or_404(db, app_id, replay_id)
+    if result["report"] is None:
+        raise HTTPException(404, "replay_report_unavailable")
+    return {k: result["report"][k] for k in ("baseline_metrics", "candidate_metrics", "quality")}
+
+
+@router.get("/apps/{app_id}/replays/{replay_id}/decision")
+def replay_decision(app_id: Id, replay_id: Id, db: Scoped) -> dict:
+    result = replay_or_404(db, app_id, replay_id)
+    if result["report"] is None:
+        raise HTTPException(404, "replay_report_unavailable")
+    return {k: result["report"][k] for k in ("passed", "gates")}
