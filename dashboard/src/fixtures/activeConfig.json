@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "parent_version": null,
+  "cache": {
+    "enabled": false,
+    "mode": "exact",
+    "ttl_s": 60
+  },
+  "agent": {
+    "max_iterations": 3,
+    "token_budget": 2048
+  },
+  "retry": {
+    "max_attempts": 1,
+    "backoff_ms": 250
+  },
+  "provider": {
+    "primary": "mock",
+    "fallback": null
+  },
+  "applied_by": "bootstrap"
+}

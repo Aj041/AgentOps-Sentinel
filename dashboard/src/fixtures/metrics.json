@@ -1,0 +1,11 @@
+{
+  "request_count": 4,
+  "completed_tasks": 4,
+  "tokens_in": 415,
+  "tokens_out": 90,
+  "total_tokens": 505,
+  "tokens_per_completed_task": 126.25,
+  "estimated_aggregate_cost": null,
+  "cost_per_completed_task": null,
+  "known_cost_percentage": 0.0
+}
