@@ -302,6 +302,55 @@ class TelemetryClient:
         """Full URL for the v1 single-event telemetry ingestion endpoint."""
         return f"{self._sentinel_url}/api/v1/apps/{self._app_id}/telemetry"
 
+    def submit_verification_evidence(
+        self,
+        event_id: str,
+        *,
+        traffic_origin: str,
+        quality_passed: bool,
+    ) -> tuple[int, str]:
+        """Attach Phase 5A verification evidence to an already-ingested event.
+
+        POST /api/v1/apps/{app_id}/telemetry/{event_id}/verification-evidence
+        """
+        if traffic_origin not in ("production", "demo", "replay"):
+            raise ValueError(
+                "traffic_origin must be one of 'production', 'demo', 'replay'"
+            )
+        if not isinstance(quality_passed, bool):
+            raise TypeError("quality_passed must be a boolean")
+
+        url = (
+            f"{self._sentinel_url}/api/v1/apps/{self._app_id}"
+            f"/telemetry/{event_id}/verification-evidence"
+        )
+        headers = {
+            "Authorization": f"Bearer {self._app_token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        }
+        body = json.dumps(
+            {"traffic_origin": traffic_origin, "quality_passed": quality_passed},
+            separators=(",", ":"),
+        )
+        try:
+            status_code, resp_body = self._http_post(
+                url, headers, body, self._http_timeout
+            )
+        except Exception as exc:
+            safe_err = redact_text(
+                f"{type(exc).__name__}: {exc}", (self._app_token,)
+            )
+            self._record_error(f"verification evidence network error: {safe_err}")
+            return 0, safe_err
+
+        if status_code not in (200, 201):
+            safe_body = redact_text(resp_body[:160], (self._app_token,))
+            self._record_error(
+                f"verification evidence HTTP {status_code}: {safe_body}"
+            )
+        return status_code, redact_text(resp_body, (self._app_token,))
+
     def build_event_from_span(
         self,
         *,
