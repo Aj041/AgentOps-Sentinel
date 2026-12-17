@@ -1,0 +1,68 @@
+{
+  "active_v1": {
+    "version": 1,
+    "parent_version": null,
+    "cache": {
+      "enabled": false,
+      "mode": "exact",
+      "ttl_s": 60
+    },
+    "agent": {
+      "max_iterations": 3,
+      "token_budget": 2048
+    },
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 250
+    },
+    "provider": {
+      "primary": "mock",
+      "fallback": null
+    },
+    "applied_by": "bootstrap"
+  },
+  "active_v2_cache_enabled": {
+    "version": 2,
+    "parent_version": 1,
+    "cache": {
+      "enabled": true,
+      "mode": "exact",
+      "ttl_s": 120
+    },
+    "agent": {
+      "max_iterations": 3,
+      "token_budget": 2048
+    },
+    "retry": {
+      "max_attempts": 2,
+      "backoff_ms": 300
+    },
+    "provider": {
+      "primary": "mock",
+      "fallback": "openai"
+    },
+    "applied_by": "operator"
+  },
+  "active_v3_rollback": {
+    "version": 3,
+    "parent_version": 2,
+    "cache": {
+      "enabled": false,
+      "mode": "exact",
+      "ttl_s": 60
+    },
+    "agent": {
+      "max_iterations": 3,
+      "token_budget": 2048
+    },
+    "retry": {
+      "max_attempts": 1,
+      "backoff_ms": 250
+    },
+    "provider": {
+      "primary": "mock",
+      "fallback": null
+    },
+    "applied_by": "rollback"
+  }
+}
