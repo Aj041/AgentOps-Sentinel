@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   deriveDataSource,
   getActiveConfig,
@@ -9,6 +9,7 @@ import {
   getTelemetry,
   isFixtureMode,
 } from "./api/client";
+import { getDashboardEnvConfig } from "./api/config";
 import type {
   ActiveConfig,
   AppSummary,
@@ -32,11 +33,14 @@ const NAV_ITEMS: ReadonlyArray<{ id: NavSection; label: string }> = [
   { id: "diagnostics", label: "Diagnostics" },
 ];
 
-/** AgentOps Sentinel dashboard shell (Phase 1B read-only fixture/live view). */
+/** AgentOps Sentinel dashboard shell with live proxy polling and fixture mode. */
 export function App() {
+  const envCfg = getDashboardEnvConfig();
   const [section, setSection] = useState<NavSection>("overview");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [paused, setPaused] = useState(false);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
   const [apps, setApps] = useState<AppSummary[]>([]);
   const [healthStatus, setHealthStatus] = useState<string | null>(null);
   const [activeConfig, setActiveConfig] = useState<ActiveConfig | null>(null);
@@ -46,51 +50,52 @@ export function App() {
 
   const useFixtures = isFixtureMode();
 
-  useEffect(() => {
-    let cancelled = false;
+  const loadData = useCallback(async () => {
+    try {
+      const [health, appList] = await Promise.all([getHealth(), getApps()]);
+      setHealthStatus(health.status);
+      setApps(appList);
 
-    async function loadInitialData() {
-      setLoading(true);
-      setError(null);
-      try {
-        const [health, appList] = await Promise.all([getHealth(), getApps()]);
-        if (cancelled) return;
-        setHealthStatus(health.status);
-        setApps(appList);
-
-        const primaryApp = appList[0];
-        if (!primaryApp) {
-          setLoading(false);
-          return;
-        }
-
-        const [cfg, events, incidentList, metricSummary] = await Promise.all([
-          getActiveConfig(primaryApp.app_id),
-          getTelemetry(primaryApp.app_id),
-          getIncidents(primaryApp.app_id),
-          getMetrics(primaryApp.app_id),
-        ]);
-        if (cancelled) return;
-        setActiveConfig(cfg);
-        setTelemetry(events);
-        setIncidents(incidentList);
-        setMetrics(metricSummary);
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Unknown error");
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false);
-        }
+      const primaryApp = appList[0];
+      if (!primaryApp) {
+        setError(null);
+        setLastUpdatedAt(new Date().toISOString().slice(11, 19) + "Z");
+        setLoading(false);
+        return;
       }
-    }
 
-    void loadInitialData();
-    return () => {
-      cancelled = true;
-    };
+      const [cfg, events, incidentList, metricSummary] = await Promise.all([
+        getActiveConfig(primaryApp.app_id),
+        getTelemetry(primaryApp.app_id),
+        getIncidents(primaryApp.app_id),
+        getMetrics(primaryApp.app_id),
+      ]);
+      setActiveConfig(cfg);
+      setTelemetry(events);
+      setIncidents(incidentList);
+      setMetrics(metricSummary);
+      setError(null);
+      setLastUpdatedAt(new Date().toISOString().slice(11, 19) + "Z");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unknown error");
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
+
+  useEffect(() => {
+    if (paused || useFixtures) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      void loadData();
+    }, envCfg.refreshSeconds * 1000);
+    return () => window.clearInterval(id);
+  }, [paused, useFixtures, envCfg.refreshSeconds, loadData]);
 
   const dataSource = deriveDataSource(telemetry, activeConfig);
   const activeAppName = apps[0]?.name ?? "demo-app";
@@ -144,11 +149,20 @@ export function App() {
                 loading={loading}
                 error={error}
                 useFixtures={useFixtures}
+                dataSource={dataSource}
                 healthStatus={healthStatus}
                 activeConfig={activeConfig}
                 telemetry={telemetry}
                 incidents={incidents}
                 metrics={metrics}
+                windowMinutes={envCfg.defaultWindowMinutes}
+                refreshSeconds={envCfg.refreshSeconds}
+                paused={paused}
+                lastUpdatedAt={lastUpdatedAt}
+                onTogglePause={() => setPaused((p) => !p)}
+                onManualRefresh={() => {
+                  void loadData();
+                }}
               />
             )}
             {section === "config" && (

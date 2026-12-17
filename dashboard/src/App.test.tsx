@@ -6,13 +6,13 @@ describe("AgentOps Sentinel Dashboard Shell", () => {
   it("renders the FIXTURE data source badge and fixture banner on Overview", async () => {
     render(<App />);
 
-    const badge = await screen.findByTestId("data-source-badge");
-    expect(badge).toHaveTextContent("FIXTURE");
+    const badges = await screen.findAllByTestId("data-source-badge");
+    expect(badges[0]).toHaveTextContent("FIXTURE");
 
     const banner = await screen.findByTestId("fixture-banner");
     expect(banner).toHaveTextContent("Fixture data, not live");
 
-    const summary = await screen.findByTestId("latency-chart-summary");
+    const summary = await screen.findByTestId("panel-latency-summary");
     expect(summary).toHaveTextContent("4 events shown");
   });
 
