@@ -181,7 +181,7 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
         else:
             error = "invalid_or_failed_investigation"
     # Cleanup is bounded separately so failure can be persisted after the deadline.
-    cleanup = investigation_deadline.set(monotonic() + 0.5)
+    cleanup = investigation_deadline.set(monotonic() + 3.0)
     try:
         try:
             repository.finish(store, app_id, investigation_id, success=success, evidence=evidence,
@@ -191,6 +191,11 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
                               owner_id=owner_id)
         except Conflict:
             repository.recover(store, app_id)
-        return repository.get(store, app_id, investigation_id)
     finally:
         investigation_deadline.reset(cleanup)
+    # Retrieving the report has the store's normal bounded lock timeout.
+    read_token = investigation_deadline.set(None)
+    try:
+        return repository.get(store, app_id, investigation_id)
+    finally:
+        investigation_deadline.reset(read_token)

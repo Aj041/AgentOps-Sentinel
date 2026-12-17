@@ -15,7 +15,8 @@ from sentinel.store import Conflict
 
 
 def prepare(db, account, examples, category="latency", unique=False):
-    event = Event.model_validate({**examples["event"], "app_id": account.app_id, "replay_case_id": None})
+    event = Event.model_validate({**examples["event"], "app_id": account.app_id,
+                                  "event_id": str(uuid4()), "replay_case_id": None})
     db.ingest(event)
     incident, _ = record(db, account.app_id, category, "1", 1, "2026-12-16T00:00:00Z",
                          [event.event_id], {}, {}, {}, category)
@@ -185,10 +186,10 @@ def test_deadline_fails_closed(db, account, examples):
     incident, investigation, ids = prepare(db, account, examples)
     class SlowAdapter(SyntheticAdapter):
         async def execute(self, case, config, fixtures, context):
-            await asyncio.sleep(.2)
+            await asyncio.sleep(2)
             return await super().execute(case, config, fixtures, context)
     result = asyncio.run(execute(db, account.app_id, incident, investigation, ids,
-                                 SlowAdapter(), Policy(min_samples=4, deadline_s=.03)))
+                                 SlowAdapter(), Policy(min_samples=4, deadline_s=1.0)))
     assert result["status"] == "FAILED"
     assert result["error"] in ("interrupted", "timeout")
     assert detail(db, account.app_id, incident)["state"] == "REVIEW_REQUIRED"

@@ -148,6 +148,49 @@ CREATE TRIGGER completed_replay_nodelete BEFORE DELETE ON replays
 PRAGMA user_version = 5;
 """
 
+MIGRATION_6 = """
+CREATE TABLE remediations (
+ app_id TEXT NOT NULL, remediation_id TEXT NOT NULL, incident_id TEXT NOT NULL,
+ investigation_id TEXT NOT NULL, replay_id TEXT NOT NULL, decision TEXT NOT NULL,
+ actor TEXT NOT NULL, approved_at TEXT NOT NULL, state TEXT NOT NULL,
+ previous_version INTEGER NOT NULL, applied_version INTEGER, baseline TEXT NOT NULL,
+ thresholds TEXT NOT NULL, adoption TEXT NOT NULL DEFAULT '{}', verification_deadline TEXT,
+ live_metrics TEXT, rollback_version INTEGER, rollback_reason TEXT, rollback_adoption TEXT,
+ completed_at TEXT, failure_reason TEXT, proposal TEXT NOT NULL, mode TEXT NOT NULL,
+ PRIMARY KEY(app_id, remediation_id),
+ FOREIGN KEY(app_id, incident_id) REFERENCES incidents(app_id, incident_id),
+ FOREIGN KEY(app_id, investigation_id) REFERENCES investigations(app_id, investigation_id),
+ FOREIGN KEY(app_id, replay_id) REFERENCES replays(app_id, replay_id),
+ FOREIGN KEY(app_id, previous_version) REFERENCES config_versions(app_id, version),
+ FOREIGN KEY(app_id, applied_version) REFERENCES config_versions(app_id, version),
+ FOREIGN KEY(app_id, rollback_version) REFERENCES config_versions(app_id, version)
+);
+CREATE UNIQUE INDEX remediation_active ON remediations(app_id)
+ WHERE state IN ('WAITING_FOR_ADOPTION','INSUFFICIENT_DATA','VERIFYING');
+CREATE UNIQUE INDEX remediation_replay_once ON remediations(app_id, replay_id);
+CREATE INDEX remediation_pending ON remediations(state, verification_deadline);
+CREATE TABLE remediation_events (
+ id INTEGER PRIMARY KEY AUTOINCREMENT, app_id TEXT NOT NULL, remediation_id TEXT NOT NULL,
+ timestamp TEXT NOT NULL, event_type TEXT NOT NULL, details TEXT NOT NULL,
+ FOREIGN KEY(app_id, remediation_id) REFERENCES remediations(app_id, remediation_id)
+);
+CREATE INDEX remediation_events_order ON remediation_events(app_id, remediation_id, id);
+CREATE TABLE live_verification_evidence (
+ app_id TEXT NOT NULL, event_id TEXT NOT NULL,
+ traffic_origin TEXT NOT NULL CHECK(traffic_origin IN ('production','demo','replay')),
+ quality_passed INTEGER NOT NULL CHECK(quality_passed IN (0,1)),
+ PRIMARY KEY(app_id, event_id),
+ FOREIGN KEY(app_id, event_id) REFERENCES telemetry(app_id, event_id)
+);
+CREATE TRIGGER completed_remediation_immutable BEFORE UPDATE ON remediations
+ WHEN OLD.state IN ('PASSED','FAILED','TIMED_OUT','REJECTED','ROLLBACK_FAILED')
+ BEGIN SELECT RAISE(ABORT, 'immutable remediation'); END;
+CREATE TRIGGER completed_remediation_nodelete BEFORE DELETE ON remediations
+ WHEN OLD.state IN ('PASSED','FAILED','TIMED_OUT','REJECTED','ROLLBACK_FAILED')
+ BEGIN SELECT RAISE(ABORT, 'immutable remediation'); END;
+PRAGMA user_version = 6;
+"""
+
 # Scoped to a single investigation task. Other store operations retain their defaults.
 investigation_deadline = ContextVar("investigation_deadline", default=None)
 
@@ -226,7 +269,17 @@ class Store:
                             if sqlite3.complete_statement(statement):
                                 db.execute(statement)
                                 statement = ""
-            if db.execute("PRAGMA user_version").fetchone()[0] != 5:
+            if db.execute("PRAGMA user_version").fetchone()[0] == 5:
+                with db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if db.execute("PRAGMA user_version").fetchone()[0] == 5:
+                        statement = ""
+                        for line in MIGRATION_6.splitlines(keepends=True):
+                            statement += line
+                            if sqlite3.complete_statement(statement):
+                                db.execute(statement)
+                                statement = ""
+            if db.execute("PRAGMA user_version").fetchone()[0] != 6:
                 raise sqlite3.DatabaseError("unsupported schema")
             with db:
                 db.execute("BEGIN IMMEDIATE" if write else "BEGIN")

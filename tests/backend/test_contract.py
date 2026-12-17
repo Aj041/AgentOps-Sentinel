@@ -62,6 +62,12 @@ def test_openapi_routes():
         "/api/v1/apps/{app_id}/replays/{replay_id}/report": {"get"},
         "/api/v1/apps/{app_id}/replays/{replay_id}/metrics": {"get"},
         "/api/v1/apps/{app_id}/replays/{replay_id}/decision": {"get"},
+        "/api/v1/apps/{app_id}/telemetry/{event_id}/verification-evidence": {"post"},
+        "/api/v1/apps/{app_id}/incidents/{incident_id}/remediations": {"post"},
+        "/api/v1/apps/{app_id}/remediations/{remediation_id}": {"get"},
+        "/api/v1/apps/{app_id}/remediations/{remediation_id}/report": {"get"},
+        "/api/v1/apps/{app_id}/remediations/{remediation_id}/metrics": {"get"},
+        "/api/v1/apps/{app_id}/remediations/{remediation_id}/rollback": {"get"},
     }
 
 

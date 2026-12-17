@@ -27,6 +27,9 @@ from .orchestrator.repository import get as get_investigation
 from .replay.arithmetic import ArithmeticAdapter
 from .replay.service import execute as execute_replay
 from .replay.repository import get as get_replay
+from .remediation.approval import decide as decide_remediation
+from .remediation.report import get as get_remediation
+from .remediation.verification import register_evidence
 
 router = APIRouter(prefix="/api/v1")
 bearer = HTTPBearer(auto_error=False)
@@ -300,3 +303,62 @@ def replay_decision(app_id: Id, replay_id: Id, db: Scoped) -> dict:
     if result["report"] is None:
         raise HTTPException(404, "replay_report_unavailable")
     return {k: result["report"][k] for k in ("passed", "gates")}
+
+
+class ApprovalRequest(StrictModel):
+    investigation_id: Id
+    replay_id: Id
+    decision: Literal["approve", "reject"]
+    actor: str = Field(min_length=1, max_length=100, pattern=r"^[a-zA-Z0-9._@-]+$")
+
+
+class VerificationEvidence(StrictModel):
+    traffic_origin: Literal["production", "demo", "replay"]
+    quality_passed: bool
+
+
+@router.post("/apps/{app_id}/telemetry/{event_id}/verification-evidence")
+def submit_verification_evidence(app_id: Id, event_id: Id, body: VerificationEvidence, db: Scoped) -> dict:
+    register_evidence(db, app_id, event_id, body.traffic_origin, body.quality_passed)
+    return {"event_id": event_id, "status": "recorded"}
+
+
+@router.post("/apps/{app_id}/incidents/{incident_id}/remediations")
+def approve_remediation(app_id: Id, incident_id: Id, body: ApprovalRequest, db: OperatorScoped) -> dict:
+    remediation_id = decide_remediation(db, app_id, incident_id, body.investigation_id,
+                                        body.replay_id, body.decision, body.actor)
+    return get_remediation(db, app_id, remediation_id)
+
+
+def remediation_or_404(db: Store, app_id: str, remediation_id: str) -> dict:
+    result = get_remediation(db, app_id, remediation_id)
+    if result is None:
+        raise HTTPException(404, "remediation_not_found")
+    return result
+
+
+@router.get("/apps/{app_id}/remediations/{remediation_id}")
+def remediation_status(app_id: Id, remediation_id: Id, db: Scoped) -> dict:
+    result = remediation_or_404(db, app_id, remediation_id)
+    return {k: result[k] for k in ("app_id", "remediation_id", "incident_id", "decision",
+                                   "state", "approved_at", "completed_at", "failure_reason")}
+
+
+@router.get("/apps/{app_id}/remediations/{remediation_id}/report")
+def remediation_report(app_id: Id, remediation_id: Id, db: Scoped) -> dict:
+    return remediation_or_404(db, app_id, remediation_id)
+
+
+@router.get("/apps/{app_id}/remediations/{remediation_id}/metrics")
+def remediation_metrics(app_id: Id, remediation_id: Id, db: Scoped) -> dict:
+    result = remediation_or_404(db, app_id, remediation_id)
+    return {"baseline": result["baseline"], "live_metrics": result["live_metrics"],
+            "thresholds": result["thresholds"], "adoption": result["adoption"]}
+
+
+@router.get("/apps/{app_id}/remediations/{remediation_id}/rollback")
+def remediation_rollback(app_id: Id, remediation_id: Id, db: Scoped) -> dict:
+    result = remediation_or_404(db, app_id, remediation_id)
+    adoption = [x for x in result["events"] if x["event_type"] == "rollback_adopted"]
+    return {"rollback_version": result["rollback_version"], "reason": result["rollback_reason"],
+            "adoption": adoption[-1]["details"] if adoption else None}

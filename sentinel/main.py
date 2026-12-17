@@ -1,4 +1,6 @@
 import json
+import asyncio
+from contextlib import asynccontextmanager
 import logging
 import os
 import sqlite3
@@ -10,6 +12,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 
 from . import api
+from .remediation.verification import sweep
 
 
 class JsonFormatter(logging.Formatter):
@@ -29,7 +32,28 @@ logger.handlers = [handler]
 logger.setLevel(os.getenv("SENTINEL_LOG_LEVEL", "INFO").upper())
 logger.propagate = False
 
-app = FastAPI(title="AgentOps Sentinel", version="1.0.0")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async def monitor():
+        while True:
+            try:
+                await asyncio.to_thread(sweep, api.store())
+            except Exception:
+                logger.error("remediation_monitor_failed")
+            await asyncio.sleep(5)
+
+    task = asyncio.create_task(monitor())
+    try:
+        yield
+    finally:
+        task.cancel()
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+
+
+app = FastAPI(title="AgentOps Sentinel", version="1.0.0", lifespan=lifespan)
 app.include_router(api.router)
 app.add_exception_handler(RequestValidationError, api.invalid_request)
 app.add_exception_handler(api.Conflict, api.conflict)
