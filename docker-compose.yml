@@ -1,12 +1,58 @@
 services:
-  backend:
-    build: .
+  sentinel:
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
       - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
     environment:
       SENTINEL_LOG_LEVEL: ${SENTINEL_LOG_LEVEL:-INFO}
+      SENTINEL_DB_PATH: ${SENTINEL_DB_PATH:-/app/data/sentinel.sqlite3}
+    volumes:
+      - sentinel_data:/app/data
+    networks:
+      - sentinel-net
+    restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
-      interval: 30s
+      interval: 10s
       timeout: 5s
+      start_period: 5s
       retries: 3
+
+  # Phase 2B placeholder: enable once target_app/ is implemented.
+  # target-app:
+  #   build:
+  #     context: ./target_app
+  #   depends_on:
+  #     sentinel:
+  #       condition: service_healthy
+  #   env_file:
+  #     - path: .env
+  #       required: false
+  #   networks:
+  #     - sentinel-net
+  #   restart: unless-stopped
+
+  # Phase 2B+ placeholder: enable once dashboard/ server-side proxy is configured.
+  # dashboard:
+  #   build:
+  #     context: ./dashboard
+  #   ports:
+  #     - "127.0.0.1:5173:5173"
+  #   depends_on:
+  #     sentinel:
+  #       condition: service_healthy
+  #   networks:
+  #     - sentinel-net
+  #   restart: unless-stopped
+
+networks:
+  sentinel-net:
+    driver: bridge
+
+volumes:
+  sentinel_data:
