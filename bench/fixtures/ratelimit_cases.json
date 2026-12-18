@@ -1,0 +1,1450 @@
+{
+  "cases": [
+    {
+      "case_id": "536a7130-cb77-5689-9d70-9c7b850dff1f",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0000-2742."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0000-2742."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "9d8d394d-e302-5094-9ecb-8aa5d5e42f78",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0001-9842."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0001-9842."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f77dc771-2d63-5774-91f4-565364f0edc2",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0002-9337."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0002-9337."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "db059d6e-9b57-54c5-b548-4cbef11ac1c3",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0003-4077."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0003-4077."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4a588fab-07dc-59d3-b93e-2652ff726757",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0004-6595."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0004-6595."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "3a62489d-3b6e-5d3c-9962-5dcecea4bfa2",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0005-1995."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0005-1995."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "1ac8fdd8-09a0-5955-a07d-e17a4a702da8",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0006-3472."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0006-3472."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2964a347-005c-58fe-90ea-ff4e677972f6",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0007-7055."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0007-7055."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "cacf8af6-8289-5166-ace7-af3ae99b0c3f",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0008-9283."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0008-9283."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "29bef369-02fb-5824-b533-dd67cbe6e3fd",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0009-1102."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0009-1102."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "505033bc-90c1-544b-a756-b7f83d3cec93",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0010-1437."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0010-1437."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "edfd3fde-ad91-5efa-9f3e-3f89f28ebc35",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0011-3513."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0011-3513."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "37a36b30-2281-5df2-9e62-1c9fd8dec3d9",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0012-9400."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0012-9400."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "e54f0dff-1a27-527f-ab41-17bf1a9ba786",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0013-8066"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0013-8066."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "09fa0397-1299-5dec-94d9-bdd4ab3005fb",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0014-1508"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0014-1508."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "cd806f71-7763-5bb4-8146-a9f02e514647",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0015-7995."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0015-7995."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7fac1980-1c1b-5e1a-8c7f-81dc57566db7",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0016-8847."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0016-8847."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "1bf2e6c8-3c58-57f5-b780-457bb20b619b",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0017-1827."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0017-1827."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a933e2c5-28e1-5a1e-adab-a7b93ca9f324",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0018-1487"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0018-1487."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "37690f35-d4eb-5bbe-a9de-a76eb42e916e",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0019-1261."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0019-1261."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7675f3b5-8676-5297-ad41-ad5430f28701",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0020-7384."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0020-7384."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f21d2361-0afe-5aab-835f-1ddb65b2a296",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0021-8275"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0021-8275."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "236888f8-12ae-5423-be8e-079ebd585bff",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0022-4068."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0022-4068."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "04c0020c-bc5b-59b3-9c49-13ebae6077c5",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0023-8995."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0023-8995."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "6b82a4c1-1fee-5b0b-9f6a-ebf99b830f3f",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0024-9045."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0024-9045."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "cad34749-670f-5755-a487-9247ea46c8c8",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0025-7457."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0025-7457."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "34bc32d0-248d-56fe-aa4b-59f302c4f841",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0026-3705."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0026-3705."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "18f0896d-d718-5211-8e3c-4c75984c42a1",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0027-8660."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0027-8660."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4bdc1c76-6171-5fcb-8d52-508eaff982e8",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0028-3820."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0028-3820."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "11d9ffd4-5b24-5779-9a7b-371aa71b699d",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0029-3839."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0029-3839."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b42c720a-ddf6-5d4c-a4b6-69dfa4e2344f",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0030-3581."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0030-3581."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f4e79e70-d96f-5785-87dc-80c7ab596749",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0031-8598."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0031-8598."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2c0ecf36-91b8-57c1-9984-676208ad4a86",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0032-9728."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0032-9728."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f229b1fc-a715-59ba-91f3-da0aae2076bb",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0033-1508"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0033-1508."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4961b1d7-b0cb-5850-886e-9390cb3dc598",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0034-6331."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0034-6331."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b42611c0-013c-58f7-b0c9-e605d012f2ba",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0035-6113."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0035-6113."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "d2ef23d9-0d20-5540-9f2d-4ddc71e710df",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0036-7381."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0036-7381."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "920c9b5d-69e0-56f0-8bfe-9f92f78e9d71",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0037-9026."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0037-9026."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "866aef4e-bb11-5d1f-946d-ed847bdf02b4",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0038-4626."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0038-4626."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2935f9f4-c119-5212-bf1b-ff7caedaadbe",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0039-8972."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0039-8972."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a689b022-e01f-5d97-804a-e4101b10f7ea",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0040-2620."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0040-2620."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "56bd2515-df1b-5306-9224-7a291f50be4b",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0041-8806."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0041-8806."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "61958b47-da9c-59c4-a728-379ad2076805",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0042-5076."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0042-5076."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "5ad594ee-1970-5c8c-91e7-c1f747d824d0",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0043-4584"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0043-4584."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7fac194e-13fb-5b80-b862-2d0fec7d349c",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0044-8113."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0044-8113."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2d1d2ad1-7c1a-539b-bc00-76979f38d473",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0045-9083"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0045-9083."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "34818be5-2396-5a40-8c36-1016e985a6c0",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0046-1882."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0046-1882."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "5cce3e37-f143-531d-8cf4-c03b6dd28e28",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0047-4574."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0047-4574."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "3e8fee92-af54-5512-9d25-b876317fd86a",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0048-2808"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0048-2808."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "999904ca-d0b9-57fa-8627-ccf3c307b2bf",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0049-2363."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0049-2363."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "12c2fe8c-fc05-5bf6-b4c3-9648fb57c669",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0050-9507."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0050-9507."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "0bf8a751-d55a-5cf3-85dd-92c4f94eb5f6",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0051-6543."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case dev-ratelimit_cases-1004-0051-6543."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2b89bce4-d3f3-5df7-8a03-a98c638cbcf4",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0052-8173."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0052-8173."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "d73d39e8-72e4-5602-8674-6ff6feb6c23d",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0053-6956."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case dev-ratelimit_cases-1004-0053-6956."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "9f7e8196-4eb4-5e61-989e-5cc551a3036e",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0054-2631."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0054-2631."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "6925c25b-691b-531d-bfbf-429d368cae23",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0055-6354."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0055-6354."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2bfe537d-6e0a-545e-8972-66cdbe3d8818",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0056-4430."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case dev-ratelimit_cases-1004-0056-4430."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "0a87b878-eabd-55ed-92de-56dae3229af9",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0057-9603"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case dev-ratelimit_cases-1004-0057-9603."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "90e36e33-ca3f-5cdd-9a03-a30a80444032",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0058-4210."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case dev-ratelimit_cases-1004-0058-4210."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "8bed0ca6-33e8-5802-8e91-01765bec8e26",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0059-6249."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case dev-ratelimit_cases-1004-0059-6249."
+      },
+      "split": "dev"
+    }
+  ],
+  "corpus_version": "sentinel-synthetic-v1",
+  "count": 60,
+  "data_source": "mock",
+  "kind": "ratelimit_cases",
+  "seed": 1004,
+  "split": "dev"
+}

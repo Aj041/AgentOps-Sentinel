@@ -82,8 +82,8 @@ SYNTHETIC_DOCUMENTS: tuple[CorpusDocument, ...] = (
         title="Telemetry Privacy and Redaction",
         content=(
             "Telemetry events hash prompts with SHA-256 and never transmit raw "
-            "prompts, emails, Bearer tokens, or API keys. Unknown costs remain "
-            "null."
+            "prompts, emails, authorization headers, or API keys. Unknown costs "
+            "remain null."
         ),
     ),
 )

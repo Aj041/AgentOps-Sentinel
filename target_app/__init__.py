@@ -15,6 +15,15 @@ from target_app.mock_provider import (
     UsageEstimate,
     VirtualClock,
 )
+from target_app.replay_adapter import (
+    ReplayCase,
+    ReplayContext,
+    ReplayRequest,
+    ReplayResult,
+    TargetReplayAdapter,
+    hash_answer,
+    run_case,
+)
 
 __all__ = [
     "AskResult",

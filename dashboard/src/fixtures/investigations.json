@@ -1,0 +1,74 @@
+{
+  "55555555-5555-4555-8555-555555555503": {
+    "investigation_id": "77777777-7777-4777-8777-777777777703",
+    "incident_id": "55555555-5555-4555-8555-555555555503",
+    "app_id": "11111111-1111-4111-8111-111111111111",
+    "status": "COMPLETED",
+    "started_at": "2026-12-16T00:08:05Z",
+    "completed_at": "2026-12-16T00:08:06Z",
+    "error": null,
+    "evidence": ["33333333-3333-4333-8333-333333333303"],
+    "hypotheses": [
+      {
+        "explanation": "Repeated rate_limit errors from mock provider with retries disabled.",
+        "evidence_ids": ["33333333-3333-4333-8333-333333333303"]
+      }
+    ],
+    "tool_history": [
+      { "tool": "query_metrics", "duration_ms": 1.2 },
+      { "tool": "search_runbooks", "duration_ms": 0.9 },
+      { "tool": "propose_config_change", "duration_ms": 1.1 }
+    ],
+    "proposal": {
+      "config_version": 1,
+      "hypothesis": "Enabling bounded retries and fallback mitigates rate_limit failures.",
+      "evidence_ids": ["33333333-3333-4333-8333-333333333303"],
+      "changes": {
+        "retry": { "max_attempts": 3, "backoff_ms": 500 },
+        "provider": { "primary": "mock", "fallback": "openai" }
+      },
+      "expected_improvement": "Reduce rate_limit failures via bounded backoff and fallback.",
+      "risks": "Added retry latency on transient bursts.",
+      "assumptions": "Fallback provider is available when configured.",
+      "replay_criteria": "Verify >=98% success rate without degrading task quality."
+    },
+    "provider": "mock",
+    "model": "mock-v1",
+    "input_tokens": 220,
+    "output_tokens": 180,
+    "duration_ms": 1000.0,
+    "events": []
+  },
+  "55555555-5555-4555-8555-555555555506": {
+    "investigation_id": "77777777-7777-4777-8777-777777777706",
+    "incident_id": "55555555-5555-4555-8555-555555555506",
+    "app_id": "11111111-1111-4111-8111-111111111111",
+    "status": "COMPLETED",
+    "started_at": "2026-12-16T00:05:05Z",
+    "completed_at": "2026-12-16T00:05:06Z",
+    "error": null,
+    "evidence": [],
+    "hypotheses": [],
+    "tool_history": [
+      { "tool": "query_metrics", "duration_ms": 1.0 }
+    ],
+    "proposal": {
+      "config_version": 1,
+      "hypothesis": "",
+      "evidence_ids": [],
+      "changes": {
+        "agent": { "max_iterations": 3, "token_budget": 1024 }
+      },
+      "expected_improvement": "Bound runaway iterations and token consumption.",
+      "risks": "Complex prompts may truncate earlier.",
+      "assumptions": "Most valid tasks complete within 3 iterations.",
+      "replay_criteria": "Confirm token reduction and completion rate within threshold."
+    },
+    "provider": "mock",
+    "model": "mock-v1",
+    "input_tokens": null,
+    "output_tokens": null,
+    "duration_ms": 800.0,
+    "events": []
+  }
+}

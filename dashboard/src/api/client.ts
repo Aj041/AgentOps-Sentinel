@@ -10,6 +10,8 @@
 import activeConfigFixture from "../fixtures/activeConfig.json";
 import appsFixture from "../fixtures/apps.json";
 import incidentsFixture from "../fixtures/incidents.json";
+import incidentTimelinesFixture from "../fixtures/incidentTimelines.json";
+import investigationsFixture from "../fixtures/investigations.json";
 import metricsFixture from "../fixtures/metrics.json";
 import telemetryFixture from "../fixtures/telemetry.json";
 import { getDashboardEnvConfig } from "./config";
@@ -19,6 +21,9 @@ import type {
   DataSourceKind,
   HealthStatus,
   Incident,
+  IncidentState,
+  IncidentTimelineEntry,
+  InvestigationReport,
   MetricsSummary,
   TelemetryEvent,
 } from "./types";
@@ -63,11 +68,35 @@ export async function getHealth(): Promise<HealthStatus> {
   return fetchJson<HealthStatus>("/api/v1/health");
 }
 
+export async function getReady(): Promise<HealthStatus> {
+  if (isFixtureMode()) {
+    return { status: "ready" };
+  }
+  return fetchJson<HealthStatus>("/api/v1/ready");
+}
+
+export async function getInvestigationReportForIncident(
+  appId: string,
+  incidentId: string,
+  investigationId?: string
+): Promise<InvestigationReport | null> {
+  if (isFixtureMode()) {
+    const map = investigationsFixture as Record<string, InvestigationReport>;
+    const found = map[incidentId];
+    return found ? (structuredClone(found) as InvestigationReport) : null;
+  }
+  if (!investigationId) {
+    return null;
+  }
+  return fetchJson<InvestigationReport>(
+    `/api/v1/apps/${encodeURIComponent(appId)}/investigations/${encodeURIComponent(investigationId)}/report`
+  );
+}
+
 export async function getApps(): Promise<AppSummary[]> {
   if (isFixtureMode()) {
     return structuredClone(appsFixture) as AppSummary[];
   }
-  // In live mode, the server-side proxy supplies the configured application list.
   return fetchJson<AppSummary[]>("/proxy/apps");
 }
 
@@ -83,15 +112,55 @@ export async function getTelemetry(appId: string): Promise<TelemetryEvent[]> {
     return structuredClone(telemetryFixture) as TelemetryEvent[];
   }
   return fetchJson<TelemetryEvent[]>(
-    `/api/v1/apps/${encodeURIComponent(appId)}/telemetry`
+    `/api/v1/apps/${encodeURIComponent(appId)}/telemetry?limit=200`
   );
 }
 
-export async function getIncidents(appId: string): Promise<Incident[]> {
+export async function getIncidents(
+  appId: string,
+  stateFilter?: IncidentState | ""
+): Promise<Incident[]> {
   if (isFixtureMode()) {
-    return structuredClone(incidentsFixture) as Incident[];
+    const all = structuredClone(incidentsFixture) as Incident[];
+    return stateFilter ? all.filter((inc) => inc.state === stateFilter) : all;
   }
-  return fetchJson<Incident[]>(`/api/v1/apps/${encodeURIComponent(appId)}/incidents`);
+  const params = new URLSearchParams({ limit: "100" });
+  if (stateFilter) {
+    params.set("state", stateFilter);
+  }
+  return fetchJson<Incident[]>(
+    `/api/v1/apps/${encodeURIComponent(appId)}/incidents?${params.toString()}`
+  );
+}
+
+export async function getIncidentById(
+  appId: string,
+  incidentId: string
+): Promise<Incident> {
+  if (isFixtureMode()) {
+    const all = structuredClone(incidentsFixture) as Incident[];
+    const match = all.find((inc) => inc.incident_id === incidentId);
+    if (!match) {
+      throw new Error("Incident not found in fixtures");
+    }
+    return match;
+  }
+  return fetchJson<Incident>(
+    `/api/v1/apps/${encodeURIComponent(appId)}/incidents/${encodeURIComponent(incidentId)}`
+  );
+}
+
+export async function getIncidentTimeline(
+  appId: string,
+  incidentId: string
+): Promise<IncidentTimelineEntry[]> {
+  if (isFixtureMode()) {
+    const map = incidentTimelinesFixture as Record<string, IncidentTimelineEntry[]>;
+    return structuredClone(map[incidentId] ?? []);
+  }
+  return fetchJson<IncidentTimelineEntry[]>(
+    `/api/v1/apps/${encodeURIComponent(appId)}/incidents/${encodeURIComponent(incidentId)}/timeline?limit=100`
+  );
 }
 
 export async function getMetrics(appId: string): Promise<MetricsSummary> {

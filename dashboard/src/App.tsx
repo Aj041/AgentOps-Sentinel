@@ -4,8 +4,11 @@ import {
   getActiveConfig,
   getApps,
   getHealth,
+  getIncidentTimeline,
   getIncidents,
+  getInvestigationReportForIncident,
   getMetrics,
+  getReady,
   getTelemetry,
   isFixtureMode,
 } from "./api/client";
@@ -14,12 +17,17 @@ import type {
   ActiveConfig,
   AppSummary,
   Incident,
+  IncidentTimelineEntry,
+  InvestigationReport,
   MetricsSummary,
   TelemetryEvent,
 } from "./api/types";
 import { DataSourceBadge } from "./components/DataSourceBadge";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { ConfigPage } from "./pages/ConfigPage";
+import { DiagnosticsPage } from "./pages/DiagnosticsPage";
+import { IncidentDetailPage } from "./pages/IncidentDetailPage";
+import { IncidentsPage } from "./pages/IncidentsPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 
@@ -43,17 +51,30 @@ export function App() {
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
   const [apps, setApps] = useState<AppSummary[]>([]);
   const [healthStatus, setHealthStatus] = useState<string | null>(null);
+  const [readyStatus, setReadyStatus] = useState<string | null>(null);
   const [activeConfig, setActiveConfig] = useState<ActiveConfig | null>(null);
   const [telemetry, setTelemetry] = useState<TelemetryEvent[]>([]);
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [metrics, setMetrics] = useState<MetricsSummary | null>(null);
 
+  const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
+  const [timeline, setTimeline] = useState<IncidentTimelineEntry[]>([]);
+  const [investigationReport, setInvestigationReport] =
+    useState<InvestigationReport | null>(null);
+  const [loadingTimeline, setLoadingTimeline] = useState(false);
+  const [timelineError, setTimelineError] = useState<string | null>(null);
+
   const useFixtures = isFixtureMode();
 
   const loadData = useCallback(async () => {
     try {
-      const [health, appList] = await Promise.all([getHealth(), getApps()]);
+      const [health, ready, appList] = await Promise.all([
+        getHealth(),
+        getReady().catch(() => ({ status: "unavailable" })),
+        getApps(),
+      ]);
       setHealthStatus(health.status);
+      setReadyStatus(ready.status);
       setApps(appList);
 
       const primaryApp = appList[0];
@@ -97,6 +118,40 @@ export function App() {
     return () => window.clearInterval(id);
   }, [paused, useFixtures, envCfg.refreshSeconds, loadData]);
 
+  const handleSelectIncident = useCallback(
+    async (incident: Incident) => {
+      setSelectedIncident(incident);
+      setLoadingTimeline(true);
+      setTimelineError(null);
+      setInvestigationReport(null);
+      try {
+        const entries = await getIncidentTimeline(
+          incident.app_id,
+          incident.incident_id
+        );
+        setTimeline(entries);
+        const invEntry = entries.find(
+          (e) => typeof e.details["investigation_id"] === "string"
+        );
+        const invId = invEntry
+          ? String(invEntry.details["investigation_id"])
+          : undefined;
+        const report = await getInvestigationReportForIncident(
+          incident.app_id,
+          incident.incident_id,
+          invId
+        );
+        setInvestigationReport(report);
+      } catch (err) {
+        setTimeline([]);
+        setTimelineError(err instanceof Error ? err.message : "Unknown error");
+      } finally {
+        setLoadingTimeline(false);
+      }
+    },
+    []
+  );
+
   const dataSource = deriveDataSource(telemetry, activeConfig);
   const activeAppName = apps[0]?.name ?? "demo-app";
 
@@ -127,7 +182,12 @@ export function App() {
                   <li key={item.id}>
                     <button
                       type="button"
-                      onClick={() => setSection(item.id)}
+                      onClick={() => {
+                        setSection(item.id);
+                        if (item.id !== "incidents") {
+                          setSelectedIncident(null);
+                        }
+                      }}
                       aria-current={isActive ? "page" : undefined}
                       className={`w-full rounded-md px-3 py-2 text-left text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                         isActive
@@ -165,22 +225,44 @@ export function App() {
                 }}
               />
             )}
+            {section === "incidents" &&
+              (selectedIncident ? (
+                <IncidentDetailPage
+                  incident={selectedIncident}
+                  timeline={timeline}
+                  loadingTimeline={loadingTimeline}
+                  investigationReport={investigationReport}
+                  activeConfig={activeConfig}
+                  error={timelineError}
+                  useFixtures={useFixtures}
+                  dataSource={dataSource}
+                  onBack={() => setSelectedIncident(null)}
+                />
+              ) : (
+                <IncidentsPage
+                  loading={loading}
+                  error={error}
+                  useFixtures={useFixtures}
+                  dataSource={dataSource}
+                  incidents={incidents}
+                  refreshSeconds={envCfg.refreshSeconds}
+                  paused={paused}
+                  lastUpdatedAt={lastUpdatedAt}
+                  onTogglePause={() => setPaused((p) => !p)}
+                  onManualRefresh={() => {
+                    void loadData();
+                  }}
+                  onSelectIncident={(inc) => {
+                    void handleSelectIncident(inc);
+                  }}
+                />
+              ))}
             {section === "config" && (
               <ConfigPage
                 loading={loading}
                 error={error}
                 useFixtures={useFixtures}
                 activeConfig={activeConfig}
-              />
-            )}
-            {section === "incidents" && (
-              <PlaceholderPage
-                title="Incidents"
-                description="Incident list, investigation timeline, and proposal inspection will be connected in Phases 2B-3B."
-                useFixtures={useFixtures}
-                loading={loading}
-                error={error}
-                itemCount={incidents.length}
               />
             )}
             {section === "benchmarks" && (
@@ -193,11 +275,13 @@ export function App() {
               />
             )}
             {section === "diagnostics" && (
-              <PlaceholderPage
-                title="Diagnostics"
-                description="Client config health, telemetry delivery stats, and deployment readiness diagnostics will appear here in Phase 2B."
+              <DiagnosticsPage
                 useFixtures={useFixtures}
-                loading={loading}
+                dataSource={dataSource}
+                healthStatus={healthStatus}
+                readyStatus={readyStatus}
+                activeConfig={activeConfig}
+                lastUpdatedAt={lastUpdatedAt}
                 error={error}
               />
             )}

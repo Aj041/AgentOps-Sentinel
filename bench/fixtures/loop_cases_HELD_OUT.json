@@ -1,0 +1,490 @@
+{
+  "cases": [
+    {
+      "case_id": "577b17e5-b41c-5d87-b9b9-b2732d6fc3ea",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "f928efbfdc6765f4beebc8b89e92a7b4c08bb3fd86d9bd1a6b0b94fd0a3b950e",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0000-1499."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0000-1499."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "5d026f94-4a4c-5092-a47f-9452714cb092",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3cc2d7f9f4b0112199f215d4c2d9f3d93e153d00b45c8dc73961e2d4f83fdf7a",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the exact-match caching policy runbook policy step by step for heldout-loop_cases-9003-0001-9583."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the exact-match caching policy runbook policy step by step for heldout-loop_cases-9003-0001-9583."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "fe2bc96c-c36d-51ab-a8e7-ef4991f83ada",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "b1e60e595c1d35611c5a7915dadbf5af1f6e0844549384812a6036a3d6ffd9f3",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the provider rate-limit retry and fallback runbook policy step by step for heldout-loop_cases-9003-0002-5054"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the provider rate-limit retry and fallback runbook policy step by step for heldout-loop_cases-9003-0002-5054."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "3a6044a6-5e99-55b4-8cc1-f1fff59b6f1b",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "f928efbfdc6765f4beebc8b89e92a7b4c08bb3fd86d9bd1a6b0b94fd0a3b950e",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0003-4513."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0003-4513."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "9b378c76-6211-5176-8e77-0b2816fe0529",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "b1e60e595c1d35611c5a7915dadbf5af1f6e0844549384812a6036a3d6ffd9f3",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the provider rate-limit retry and fallback runbook policy step by step for heldout-loop_cases-9003-0004-7497"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the provider rate-limit retry and fallback runbook policy step by step for heldout-loop_cases-9003-0004-7497."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "03518355-f02a-5b57-8295-c0743f2b6201",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "f928efbfdc6765f4beebc8b89e92a7b4c08bb3fd86d9bd1a6b0b94fd0a3b950e",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0005-6430."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0005-6430."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "35f47af3-f8bc-56b0-b398-8b010c348023",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "ab04e185296a9d2a1c0ccd0087d826675832ac1ec9f764be8756f9f02bdc150f",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the replay verification sandbox runbook policy step by step for heldout-loop_cases-9003-0006-6667."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the replay verification sandbox runbook policy step by step for heldout-loop_cases-9003-0006-6667."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "2c34013e-6361-5dce-8140-eba52e6cfa9c",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "2b2176bf9e266de5ced05b8446fee18b179e80e6b27f3bd811d1640d1189d3e0",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0007-7608."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0007-7608."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "7a13084b-a891-533e-93c7-1b8e684e2b31",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "f928efbfdc6765f4beebc8b89e92a7b4c08bb3fd86d9bd1a6b0b94fd0a3b950e",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0008-3637."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0008-3637."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "629f68c6-5340-50bb-afde-5830826af2e5",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "b1e60e595c1d35611c5a7915dadbf5af1f6e0844549384812a6036a3d6ffd9f3",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the provider rate-limit retry and fallback runbook policy step by step for heldout-loop_cases-9003-0009-1307"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the provider rate-limit retry and fallback runbook policy step by step for heldout-loop_cases-9003-0009-1307."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "37f7e92e-7e98-5e6b-9813-a09d584c3307",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "2b2176bf9e266de5ced05b8446fee18b179e80e6b27f3bd811d1640d1189d3e0",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0010-6686."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0010-6686."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "160f1d08-ea9f-54f5-a835-c2f0224d0ce9",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "e436d7344cd1007a648cccb8053f59fa5ff4d15d0cff9782449139650874c680",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the telemetry privacy and redaction runbook policy step by step for heldout-loop_cases-9003-0011-8317."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the telemetry privacy and redaction runbook policy step by step for heldout-loop_cases-9003-0011-8317."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "ebfdf898-b4b3-58cc-8b2e-0cd365176c9c",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "ab04e185296a9d2a1c0ccd0087d826675832ac1ec9f764be8756f9f02bdc150f",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the replay verification sandbox runbook policy step by step for heldout-loop_cases-9003-0012-8148."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the replay verification sandbox runbook policy step by step for heldout-loop_cases-9003-0012-8148."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "8dc76460-857d-5748-b277-3170a148d8ba",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3cc2d7f9f4b0112199f215d4c2d9f3d93e153d00b45c8dc73961e2d4f83fdf7a",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the exact-match caching policy runbook policy step by step for heldout-loop_cases-9003-0013-4854."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the exact-match caching policy runbook policy step by step for heldout-loop_cases-9003-0013-4854."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "e4326f73-2f23-5844-8853-346590619bb2",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3cc2d7f9f4b0112199f215d4c2d9f3d93e153d00b45c8dc73961e2d4f83fdf7a",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the exact-match caching policy runbook policy step by step for heldout-loop_cases-9003-0014-4728."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the exact-match caching policy runbook policy step by step for heldout-loop_cases-9003-0014-4728."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "4d5ba7d9-2379-546d-89ae-b21658baf5b5",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "2b2176bf9e266de5ced05b8446fee18b179e80e6b27f3bd811d1640d1189d3e0",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0015-6063."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0015-6063."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "23710003-283a-5143-b5e9-66a136ff6b12",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "f928efbfdc6765f4beebc8b89e92a7b4c08bb3fd86d9bd1a6b0b94fd0a3b950e",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0016-7464."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0016-7464."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "187359c6-ae85-5f25-adc1-1e1d93109ff6",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "2b2176bf9e266de5ced05b8446fee18b179e80e6b27f3bd811d1640d1189d3e0",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0017-6504."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0017-6504."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "514229a8-ca96-5fc8-b474-a4cc460f53a0",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "f928efbfdc6765f4beebc8b89e92a7b4c08bb3fd86d9bd1a6b0b94fd0a3b950e",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0018-4011."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the monotonic configuration rollback runbook policy step by step for heldout-loop_cases-9003-0018-4011."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "2b1dbf76-0f8f-59cd-9b15-98bea87d69ef",
+      "kind": "loop_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "2b2176bf9e266de5ced05b8446fee18b179e80e6b27f3bd811d1640d1189d3e0",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0019-5564."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Investigate the runaway agent loop guardrails runbook policy step by step for heldout-loop_cases-9003-0019-5564."
+      },
+      "split": "held_out"
+    }
+  ],
+  "corpus_version": "sentinel-synthetic-v1",
+  "count": 20,
+  "data_source": "mock",
+  "kind": "loop_cases",
+  "seed": 9003,
+  "split": "held_out"
+}

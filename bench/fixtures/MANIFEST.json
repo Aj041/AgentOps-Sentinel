@@ -1,0 +1,79 @@
+{
+  "corpus_version": "sentinel-synthetic-v1",
+  "data_source": "mock",
+  "files": {
+    "loop_cases.json": {
+      "count": 60,
+      "kind": "loop_cases",
+      "seed": 1003,
+      "sha256": "663aae27c9b33bcdb77633aaeb24cd0e69c20a7964562048a31f93816b4a8ba9",
+      "split": "dev"
+    },
+    "loop_cases_HELD_OUT.json": {
+      "count": 20,
+      "kind": "loop_cases",
+      "seed": 9003,
+      "sha256": "a282d31fe292cb348dd21f20fc1b7bc4ba624b400dda0da4391639de7a8f05a0",
+      "split": "held_out"
+    },
+    "ratelimit_cases.json": {
+      "count": 60,
+      "kind": "ratelimit_cases",
+      "seed": 1004,
+      "sha256": "f95b202fa4938ca761aec6b94b8e5f8879b118fb0c1ce5078c7ab62b5f9dac22",
+      "split": "dev"
+    },
+    "ratelimit_cases_HELD_OUT.json": {
+      "count": 20,
+      "kind": "ratelimit_cases",
+      "seed": 9004,
+      "sha256": "4ddf3129b3728b135f84e47fa8292c78e0daa53d231a68d863746430936c0a03",
+      "split": "held_out"
+    },
+    "repeated_questions.json": {
+      "count": 60,
+      "kind": "repeated_questions",
+      "seed": 1001,
+      "sha256": "79673b26b72eaf6342b5c323a5bf232945bb960daf04dd1caa66b8e7523e6fc1",
+      "split": "dev"
+    },
+    "repeated_questions_HELD_OUT.json": {
+      "count": 20,
+      "kind": "repeated_questions",
+      "seed": 9001,
+      "sha256": "d17cab58c457f76e19ad58feb07407561bf8e0d2021ed4f6e841c4cc436670e0",
+      "split": "held_out"
+    },
+    "unique_questions.json": {
+      "count": 60,
+      "kind": "unique_questions",
+      "seed": 1002,
+      "sha256": "98f535b2dcbb5b52461335574c3c7052bd9ebeea078b45a08e1bd3287f46ecba",
+      "split": "dev"
+    },
+    "unique_questions_HELD_OUT.json": {
+      "count": 20,
+      "kind": "unique_questions",
+      "seed": 9002,
+      "sha256": "3623e6a2deda5089b1d99d8c459198d7f440714762c7602958d98e72e5b5113b",
+      "split": "held_out"
+    }
+  },
+  "generated_date": "2026-12-18",
+  "schema_version": "1",
+  "seeds": {
+    "dev": {
+      "loop_cases": 1003,
+      "ratelimit_cases": 1004,
+      "repeated_questions": 1001,
+      "unique_questions": 1002
+    },
+    "held_out": {
+      "loop_cases": 9003,
+      "ratelimit_cases": 9004,
+      "repeated_questions": 9001,
+      "unique_questions": 9002
+    }
+  },
+  "split_ratio": "60/20"
+}

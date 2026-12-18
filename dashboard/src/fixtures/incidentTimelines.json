@@ -1,0 +1,39 @@
+{
+  "55555555-5555-4555-8555-555555555501": [
+    {
+      "id": 1,
+      "timestamp": "2026-12-16T00:10:00Z",
+      "event_type": "created",
+      "details": {
+        "from_state": null,
+        "to_state": "DETECTED",
+        "actor": "detector",
+        "reason": "p95 latency exceeded 50% above baseline"
+      }
+    }
+  ],
+  "55555555-5555-4555-8555-555555555506": [
+    {
+      "id": 1,
+      "timestamp": "2026-12-16T00:05:00Z",
+      "event_type": "created",
+      "details": {
+        "from_state": null,
+        "to_state": "DETECTED",
+        "actor": "detector",
+        "reason": "runaway loop detected"
+      }
+    },
+    {
+      "id": 2,
+      "timestamp": "2026-12-16T00:05:20Z",
+      "event_type": "state_change",
+      "details": {
+        "from_state": "REPLAYED",
+        "to_state": "AWAITING_APPROVAL",
+        "actor": "replay-engine",
+        "reason": "all policy v1 gates passed"
+      }
+    }
+  ]
+}

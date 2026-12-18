@@ -1,0 +1,490 @@
+{
+  "cases": [
+    {
+      "case_id": "e89f4d3d-4b9e-5c79-99e9-910180fba8f1",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c6588db42039e03d7039254ebeda7c599749674eb8def543a9284a9950d2143f",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does telemetry privacy and redaction handle prompt hashes?"
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does telemetry privacy and redaction handle prompt hashes?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "d9e15547-7157-5c63-899d-a65f532f35af",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "ddfca996-547b-5051-83a8-f4387b22a48d",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "02eab5a9-b4f0-54aa-aee9-4160826ad2df",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c6588db42039e03d7039254ebeda7c599749674eb8def543a9284a9950d2143f",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does telemetry privacy and redaction handle prompt hashes?"
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does telemetry privacy and redaction handle prompt hashes?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "8c3e9cf9-a6e3-5e53-a4a6-59a689f5d775",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "75de7083-3c9a-573e-b767-62eb957c031e",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c6588db42039e03d7039254ebeda7c599749674eb8def543a9284a9950d2143f",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does telemetry privacy and redaction handle prompt hashes?"
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does telemetry privacy and redaction handle prompt hashes?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "4d1fbde8-da4b-50f8-bbef-8dd213f26963",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "2bef23e2-b714-58ba-93e5-5bf0baa17ef9",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "e1e8ce64-365a-5449-aeed-e1565b5fbd04",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "eea76d4b-5ac5-59a7-813f-7b426cdc8706",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c6588db42039e03d7039254ebeda7c599749674eb8def543a9284a9950d2143f",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does telemetry privacy and redaction handle prompt hashes?"
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does telemetry privacy and redaction handle prompt hashes?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "7882ebf6-569b-537f-a590-854bd328fd60",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c2bf0f9ab046cffe507076ac826b1ba76324c0c7a7f58539e5d21a863957b2c5",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Why does rollback create a strictly higher version number?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Why does rollback create a strictly higher version number?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "4fe52238-8e64-52ca-a0e8-ed39c6b152e7",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What does the replay verification sandbox check before approval?"
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What does the replay verification sandbox check before approval?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "dee4b0dd-2768-5319-9e11-b80c214d6ff3",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c2bf0f9ab046cffe507076ac826b1ba76324c0c7a7f58539e5d21a863957b2c5",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Why does rollback create a strictly higher version number?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Why does rollback create a strictly higher version number?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "42207b1d-2868-5db2-babd-c16749c8f1cb",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c2bf0f9ab046cffe507076ac826b1ba76324c0c7a7f58539e5d21a863957b2c5",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Why does rollback create a strictly higher version number?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Why does rollback create a strictly higher version number?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "6eddefa5-2c34-55d4-8cd8-f475cd799127",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What does the replay verification sandbox check before approval?"
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What does the replay verification sandbox check before approval?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "d942198e-2394-569d-bf94-9f4e99447b01",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What does the replay verification sandbox check before approval?"
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What does the replay verification sandbox check before approval?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "1e9e1d12-f418-55e2-9b8b-7ebe32a49d6c",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "c2bf0f9ab046cffe507076ac826b1ba76324c0c7a7f58539e5d21a863957b2c5",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Why does rollback create a strictly higher version number?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Why does rollback create a strictly higher version number?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "b03f3bd2-4f68-5e20-83e7-3e824bbd5772",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What does the replay verification sandbox check before approval?"
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What does the replay verification sandbox check before approval?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "348be7b0-6f8d-523a-9f8f-507520a6f765",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Which TTL range applies to exact-match caching in the policy?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Which TTL range applies to exact-match caching in the policy?"
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "63354758-bb89-5b64-9514-19e43084b19a",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What does the replay verification sandbox check before approval?"
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What does the replay verification sandbox check before approval?"
+      },
+      "split": "held_out"
+    }
+  ],
+  "corpus_version": "sentinel-synthetic-v1",
+  "count": 20,
+  "data_source": "mock",
+  "kind": "repeated_questions",
+  "seed": 9001,
+  "split": "held_out"
+}

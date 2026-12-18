@@ -1,0 +1,490 @@
+{
+  "cases": [
+    {
+      "case_id": "7d1254ee-7b0f-52fa-b7b7-9dc0c9c1a01d",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0000-8704."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0000-8704."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "2a7da692-0390-5fee-b476-62129fa5bec9",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0001-1210."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0001-1210."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "1b1f4fdd-9ed1-5913-aead-c7dc6f439c36",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0002-"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0002-9035."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "34754b76-3bd8-5eae-9a83-a3987782afbb",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0003-1293."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0003-1293."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "d7bea7b7-2b97-58a2-bc97-d281502f021e",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0004-1387."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0004-1387."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "dd29f5a0-641d-5dfb-8ffe-6fa54bdc0b62",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0005-5673."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0005-5673."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "67dacf9d-0df7-5a2c-8e2d-84618edd7f5e",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0006-"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0006-6216."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "9c80783c-a83d-5ba4-8a0e-a3aba9f19bb9",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the runaway agent loop guardrails document guidance for burst case heldout-ratelimit_cases-9004-0007-7255."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the runaway agent loop guardrails document guidance for burst case heldout-ratelimit_cases-9004-0007-7255."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "50d1d156-abdd-5a3e-8523-b9ba008b4732",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0008-1014."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0008-1014."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "e340cf28-f9e5-5b9d-8162-ab7c6d2ac096",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0009-3544."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0009-3544."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "b45f4bcf-1bb8-59f8-bf60-d522f77dda9a",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0010-"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0010-1518."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "3bbeb8d6-7c21-54a3-8b1c-4a4a191224d4",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case heldout-ratelimit_cases-9004-0011-3411."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case heldout-ratelimit_cases-9004-0011-3411."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "bd097a1a-55e6-535c-9eab-cd397111cdfd",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0012-8793."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0012-8793."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "62f39e2a-73cb-56fc-b49c-c64264be2a3b",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case heldout-ratelimit_cases-9004-0013-7779."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case heldout-ratelimit_cases-9004-0013-7779."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "bb0559af-306d-596d-a47e-20b7cba14ad4",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0014-2979."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the exact-match caching policy document guidance for burst case heldout-ratelimit_cases-9004-0014-2979."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "cefda201-bd7e-515a-bcb8-2e7e96e09752",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the monotonic configuration rollback document guidance for burst case heldout-ratelimit_cases-9004-0015-7319."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the monotonic configuration rollback document guidance for burst case heldout-ratelimit_cases-9004-0015-7319."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "3efefc19-44f6-587b-a9a8-fd12c70416fa",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0016-9531."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the replay verification sandbox document guidance for burst case heldout-ratelimit_cases-9004-0016-9531."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "ae45fdbd-9331-572f-bb39-9b50f0adcd35",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0017-"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0017-5283."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "a79733af-fbd2-5cd3-ad27-b4982c20b410",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0018-"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the provider rate-limit retry and fallback document guidance for burst case heldout-ratelimit_cases-9004-0018-5468."
+      },
+      "split": "held_out"
+    },
+    {
+      "case_id": "9be42096-7df7-56e9-88c3-32eda2a5c530",
+      "kind": "ratelimit_cases",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Summarize the telemetry privacy and redaction document guidance for burst case heldout-ratelimit_cases-9004-0019-5281."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Summarize the telemetry privacy and redaction document guidance for burst case heldout-ratelimit_cases-9004-0019-5281."
+      },
+      "split": "held_out"
+    }
+  ],
+  "corpus_version": "sentinel-synthetic-v1",
+  "count": 20,
+  "data_source": "mock",
+  "kind": "ratelimit_cases",
+  "seed": 9004,
+  "split": "held_out"
+}

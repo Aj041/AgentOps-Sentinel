@@ -1,0 +1,1450 @@
+{
+  "cases": [
+    {
+      "case_id": "ae546fa2-7b9e-5ca5-a535-4652ba783e16",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ed1a1746-8a3a-5aa5-9266-8e3467d8992f",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "8ecf539d-ecaa-5900-beea-c3b99008e25e",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "aa697a01-0750-5875-90b5-3798c8f1b908",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "5cff26e0-2d67-57a6-8e0b-3e1a5c64b55a",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "9d1fa7c5-6f18-5141-8d6d-cef44ff4a221",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7507235a-2376-5093-a68e-c2086c05f8c7",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "272cc51c-ffb1-572f-a98f-a003120f07dc",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "13a68515-88b4-5772-b48f-7f20cb72675c",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "0967f5cf-362b-53d6-9188-627e02a41331",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "bd809115-7485-5b79-a562-4e2e4fa84fbf",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "cc687c56-97f5-533d-86de-47c33f441861",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "c084d5f5-0806-561a-8404-6952fed4feaf",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a4142eb3-c47d-5bec-a204-78e1086330ee",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a3bcdb21-977d-565b-9b47-437f51d8f841",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "42ae2280-1904-5b32-b472-3d1ae3343323",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "03e262ab-86ed-5902-a19b-1f4e74e45a0b",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "cd89579e-1cb4-59b7-9b47-308d19f2862f",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ea33951f-7f93-59b4-a47e-236676db4ae9",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "e50286d8-b5b9-54e8-a6e9-b613453d7e2a",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "27dd14c5-c9f4-5a0d-9abc-2257ecc663d9",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "04886302-4491-5b1f-89b3-a5a4a8e7f57d",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "564730d4-7331-55e3-b1fc-0b51acd54546",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a7bbf93d-ee40-563b-94ee-2d109f1c6d03",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2efdc620-a223-5462-a9f8-498a87b7d5e7",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f32186a3-4699-58f4-9008-c92df75491e2",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "1eb881af-2187-5e44-b409-f593b7e9deb7",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "8ae4a960-f462-5727-be5d-f67a7eee65d4",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "d96e620d-4f1c-56c7-bdc2-9cc17f08f102",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "706395dc-986f-51ca-a4ac-ef77605d61a4",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "fa71a966-4f60-50b8-989e-b73659b5d72f",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a3a7efd0-aaa1-5526-9699-b7d41f44687c",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "52e3112d-b614-51ef-b89a-8f5f8b795e6f",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "8ec15bd9-e0bd-59aa-9e54-a2cd695a122e",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ee23cf20-9a8b-5999-819f-647ab1c003cd",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2344a7a5-3dc4-580c-a0f9-2bb425fbfcef",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "bcb3a8be-5b74-562d-8783-52a36d645baf",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "db36e834-4ba0-5e87-9413-212ba7172a6f",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "87de9908-7797-5870-8a4c-0c984d0a6948",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "45b5e0af-0109-5b74-bb56-20113d7724ed",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "1cdb2b08-c42a-5f9b-981f-fbd7838077d9",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4f5c2803-04f6-5b30-b753-a70c450f57b9",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ae11b268-734e-531b-a895-0dbc2cf2919f",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f3e54997-11a8-54df-9f9d-1af8dfead94e",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f0018373-0eda-5378-9d80-af16e2acbe34",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "878539a2-3fc5-5e2d-ab06-5debf1b06190",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "20388bb2-00dd-5f53-a265-841a152d9cc0",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f8773bd8-3b15-5142-8f8a-ceafb7a0ba7e",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "96d4c62e-5dc5-58f5-ab7e-575fc1665539",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7164afd8-9946-50cd-868d-c8c27f2c6db8",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a6cb7d20-aa91-5d6c-85fd-bbd2486231fb",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "28704c8f-0924-5321-b394-f800651e4b06",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "5c87c55c-702a-5d42-87ce-bf0eb8e0c6d7",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "78ee04b9-e8d2-58d7-9a59-17b5ae8dcc3d",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "0f9b9845-5c9c-59e0-9d7c-512b08dd8946",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "85d7b8e0-8e8c-53cd-b404-204a174bfc9b",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f0e55be1-8bb4-58ab-89da-d2e4c7426e3a",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How do runaway agent loop guardrails bound max_iterations?"
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How do runaway agent loop guardrails bound max_iterations?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "214ce549-1266-5711-9d06-68cd98e5938d",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "3a9bd116f9a4e213c85b9a55461229c9102f50c4efef0eea6820fec5b28664d9",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "What is the exact-match caching policy in the corpus?"
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "What is the exact-match caching policy in the corpus?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ff2bb2c2-676b-518a-b8be-df21b01680a6",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does monotonic configuration rollback work in Sentinel?"
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does monotonic configuration rollback work in Sentinel?"
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "d9169516-43ac-50ac-a2d4-0226396776c1",
+      "kind": "repeated_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89f844b141414de9cb542e1515392d0e362cebf58312c05f9dad44df93f5fc6e",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "How does provider rate-limit retry and fallback work in the policy?"
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "How does provider rate-limit retry and fallback work in the policy?"
+      },
+      "split": "dev"
+    }
+  ],
+  "corpus_version": "sentinel-synthetic-v1",
+  "count": 60,
+  "data_source": "mock",
+  "kind": "repeated_questions",
+  "seed": 1001,
+  "split": "dev"
+}

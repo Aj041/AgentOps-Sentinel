@@ -1,0 +1,1450 @@
+{
+  "cases": [
+    {
+      "case_id": "239f103a-6e0d-563b-af6b-e301430a90a7",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0000-7901."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0000-7901."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "9e33b6b2-f8ff-5ee8-8613-ec2836eccff9",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0001-3356."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0001-3356."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4f862aa3-269e-5b08-b892-f3e5ab0c8206",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0002-5545."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0002-5545."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a1d3218a-0f63-54df-a96e-0377f99e77e5",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0003-3080."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0003-3080."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "fd41b2ba-87a7-51a5-b606-b2c604419cac",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0004-2526."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0004-2526."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2381b21f-407d-5d01-8f3c-414795e3bf30",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0005-8133."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0005-8133."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b1e3aea9-b0d7-50c4-aa84-48282615cb04",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0006-1788."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0006-1788."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4f5d315d-d364-5372-8399-3dbd9a123ccc",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0007-4694."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0007-4694."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b5f217f8-f069-5fb9-89af-093bba795403",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0008-7899."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0008-7899."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "04ef7a09-a29e-5f73-8c66-1bcb7053f9ed",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0009-3123."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0009-3123."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b84190e3-5d87-592e-8615-7ea9bb8c7bb6",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0010-3662."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0010-3662."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ea6650cb-6eb9-5e1f-ab33-d33e675a6f14",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0011-8638."
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0011-8638."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ca39a6d4-6f2a-512d-a648-05d6a228c86d",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0012-5602."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0012-5602."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2f8ec751-5e10-555d-aca3-451350b25add",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0013-9593."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0013-9593."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "972ea4f2-c702-5a53-9443-029508f06416",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0014-8211."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0014-8211."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "894c5f71-a971-5cb7-b2a3-f6f9c5891dfd",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0015-5740."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0015-5740."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7f5609ad-c1c5-57c1-a309-946a2a9aab7a",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0016-2175."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0016-2175."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "22d5e78a-43af-56e2-9c31-a1db8e92c0cf",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0017-8013."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0017-8013."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "32dd2e09-e19a-5c90-841b-22977b1a618a",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0018-2460."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0018-2460."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "39cc06e3-d45e-58cb-8828-a87b272df231",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0019-2129."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0019-2129."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "153513ee-a354-519c-a70c-524e4d4cbe47",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0020-6131."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0020-6131."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "a369a318-833c-566b-a5b0-a75f17c5a036",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0021-3536."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0021-3536."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "4136f99a-e6c4-5145-89bb-2aa702256b93",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0022-7828."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0022-7828."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "e7b1acc9-4384-52cb-b2b7-f33eda8beeef",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0023-9118."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0023-9118."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "3c9d46d0-320e-508b-86dd-aa4df687c010",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0024-9630."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0024-9630."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "d8d3de7a-e561-5ed1-af7d-f819b9e3b301",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0025-3935."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0025-3935."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "d2a6983e-ef3a-5857-861b-2ebcf34da883",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0026-2571."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0026-2571."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "993f5563-c249-5836-9cae-161f0c620f21",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0027-7997."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0027-7997."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ae311013-9a75-5e89-b5fe-b8d90ccf020a",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0028-8908."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0028-8908."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "48a55ab1-8160-5272-8f4d-a4f468adfad6",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0029-9071."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0029-9071."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "11fc6c03-4d56-5140-aa57-b3ba87392372",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0030-1423."
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0030-1423."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2782732e-6af0-539b-9620-e8470c7b7061",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0031-4394."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0031-4394."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "30ea54fb-1b9b-5695-9b22-8bb42f394a23",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0032-2807."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0032-2807."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "e69729e5-9203-5cb9-a80e-8f7042d66748",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0033-2505."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0033-2505."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b72f3376-d2b3-5bcb-8e73-7f135c5bd544",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0034-4898."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0034-4898."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "7020be2c-c168-5593-8dbb-9d29ac67c538",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0035-4882."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0035-4882."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "587394d0-dfef-5926-8300-a867d469c7d1",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0036-4782."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0036-4782."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "e06194b6-5ade-5da5-be00-b619960aef3a",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0037-6350."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0037-6350."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "2552538c-8b32-53b4-8b4b-9d977bcb1815",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0038-7508."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0038-7508."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "19ef2754-8dbc-57d5-b71e-1a784e11d4b6",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0039-3571."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0039-3571."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "89741072-659b-545b-9d2a-1ee2d4bf4b9c",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0040-4259."
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0040-4259."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "318f7ae1-1ff5-51bb-9555-5abafb46c4b1",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0041-9750."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0041-9750."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ec22042f-548d-57ad-9f33-42a66b1e3fd3",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0042-8050."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0042-8050."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "034c8843-07b2-57ab-953b-ab97efd228d0",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0043-1653."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0043-1653."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "1356dbdb-6c75-59cb-b0c1-f0d9674efe9a",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0044-5501."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0044-5501."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "ef36904d-f487-5214-82db-8a7015084797",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0045-6504."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0045-6504."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "6e2462fb-af4f-594e-9309-6da59d342d8c",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0046-1752."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0046-1752."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "5ee8f8aa-4eb3-5957-b116-93b71add3a1d",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0047-7152."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0047-7152."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "3cb25acf-9232-52e0-803e-8a9a18d69b8c",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "9eaa781112a12d1294c5f39b69cb0e52e463a9958a6d7287bdbbb8e4831fe6b7",
+        "expected_doc_id": "doc_03",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0048-1578."
+          },
+          "output": "[doc_03] When an upstream LLM provider returns HTTP 429 rate_limit errors, bounded retries up to 3 attempts with backoff_ms plus an optional fallback provider restore request success rates. | [doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the provider rate-limit retry and fallback for synthetic corpus case dev-unique_questions-1002-0048-1578."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "fd355565-64e4-5fd9-bb2a-897207f1e2d6",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0049-6674."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0049-6674."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f726efff-ec67-5872-addc-1d48a00e1abc",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "7698b70c94569929434cf3a61d108c1e97ec90fb8869de2377fe0c087dfb5029",
+        "expected_doc_id": "doc_05",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0050-7924."
+          },
+          "output": "[doc_05] Rolling back a configuration creates a new strictly higher version number with applied_by set to rollback so clients adopt it monotonically without restarting. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the monotonic configuration rollback for synthetic corpus case dev-unique_questions-1002-0050-7924."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "23fa7c38-803e-5a25-b473-23e81e9faabe",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0051-7932."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0051-7932."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "cfed4666-c76e-50f6-bbda-e5a4d5f1ce1d",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0052-2644."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0052-2644."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "95dde363-8998-598d-bdaa-1ea3073c6a4a",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0053-5956."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0053-5956."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "f147dcc7-8a5d-5268-a7a5-fbda0ebe1294",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "abbe1e93014a9d414c53a4fd87c1e8d030ca9e580cdd55a85100ac68266d6218",
+        "expected_doc_id": "doc_01",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0054-1512."
+          },
+          "output": "[doc_01] Exact-match caching stores normalized question hashes in memory with a configurable TTL between 1 and 86400 seconds to reduce p95 latency on repeated queries.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the exact-match caching policy for synthetic corpus case dev-unique_questions-1002-0054-1512."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "49536432-e5a5-5b9b-a3ab-8255faaa9d33",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "5dd45e57f2019a005a2d06f471f6e00bc62f078a1293e3a6f7ce18589b586d88",
+        "expected_doc_id": "doc_02",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0055-7229."
+          },
+          "output": "[doc_02] Agent loops are bounded by max_iterations from 1 to 10 and token_budget from 1 to 32768. Exceeding either limit returns a graceful truncated response instead of looping indefinitely.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the runaway agent loop guardrails for synthetic corpus case dev-unique_questions-1002-0055-7229."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "af953bec-fbfd-5feb-a31f-bdd1982ad2a0",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "89cd9696e8de6b7c3df1955343779bc6a739dd5d11403e04d26f095538f64d23",
+        "expected_doc_id": "doc_04",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0056-5738."
+          },
+          "output": "[doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the replay verification sandbox for synthetic corpus case dev-unique_questions-1002-0056-5738."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "c930cc83-3972-5955-94bd-808043b3e3a6",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0057-5288."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0057-5288."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "b1ee483a-7702-5ffd-ba17-97465d6ae1e3",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0058-5960."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0058-5960."
+      },
+      "split": "dev"
+    },
+    {
+      "case_id": "6a591c1d-717a-5eca-a6de-5e1a7142a94e",
+      "kind": "unique_questions",
+      "original_config_version": 1,
+      "original_outcome": {
+        "expected_answer_hash": "d88e8d046e2be4499094491d6d9dfc2c6cc4d4bd21de384bfc5b28bc813e904a",
+        "expected_doc_id": "doc_06",
+        "status": "ok"
+      },
+      "recorded_tool_outputs": [
+        {
+          "arguments": {
+            "query": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0059-8485."
+          },
+          "output": "[doc_06] Telemetry events hash prompts with SHA-256 and never transmit raw prompts, emails, authorization headers, or API keys. Unknown costs remain null. | [doc_04] Candidate configuration changes are replay-tested in an isolated in-memory context using sanitized inputs and recorded tool outputs before human approval.",
+          "tool": "search_docs"
+        }
+      ],
+      "sanitized_input": {
+        "corpus_version": "sentinel-synthetic-v1",
+        "question": "Explain the telemetry privacy and redaction for synthetic corpus case dev-unique_questions-1002-0059-8485."
+      },
+      "split": "dev"
+    }
+  ],
+  "corpus_version": "sentinel-synthetic-v1",
+  "count": 60,
+  "data_source": "mock",
+  "kind": "unique_questions",
+  "seed": 1002,
+  "split": "dev"
+}

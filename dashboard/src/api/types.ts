@@ -2,6 +2,19 @@
 
 export type DataSourceKind = "FIXTURE" | "MOCK" | "REAL";
 
+export type IncidentState =
+  | "DETECTED"
+  | "INVESTIGATING"
+  | "PROPOSED"
+  | "REPLAYED"
+  | "REJECTED"
+  | "AWAITING_APPROVAL"
+  | "APPLIED"
+  | "VERIFYING"
+  | "RESOLVED"
+  | "ROLLED_BACK"
+  | "REVIEW_REQUIRED";
+
 export interface AppSummary {
   app_id: string;
   name: string;
@@ -67,16 +80,23 @@ export interface Incident {
   category: "latency" | "runaway" | "rate_limit";
   context: string;
   severity: "warning";
-  state: string;
+  state: IncidentState;
   detected_at: string;
   last_occurrence_at: string;
-  config_version: number;
-  baseline: Record<string, unknown>;
-  observed: Record<string, unknown>;
-  thresholds: Record<string, number>;
+  config_version: number | null;
+  baseline: Record<string, unknown> | null;
+  observed: Record<string, unknown> | null;
+  thresholds: Record<string, number> | null;
   summary: string;
   occurrence_count: number;
   event_ids: string[];
+}
+
+export interface IncidentTimelineEntry {
+  id: number;
+  timestamp: string;
+  event_type: string;
+  details: Record<string, unknown>;
 }
 
 export interface MetricsSummary {
@@ -93,4 +113,41 @@ export interface MetricsSummary {
 
 export interface HealthStatus {
   status: string;
+}
+
+export interface InvestigationProposal {
+  config_version: number;
+  hypothesis: string | null;
+  evidence_ids: string[];
+  changes: Record<string, unknown>;
+  expected_improvement: string | null;
+  risks?: string | null;
+  assumptions?: string | null;
+  replay_criteria?: string | null;
+  validation_outcome?: string | null;
+}
+
+export interface InvestigationToolStep {
+  tool: string;
+  duration_ms: number;
+}
+
+export interface InvestigationReport {
+  investigation_id: string;
+  incident_id: string;
+  app_id: string;
+  status: string;
+  started_at: string;
+  completed_at: string | null;
+  error: string | null;
+  evidence: string[];
+  hypotheses: Array<{ explanation: string; evidence_ids: string[] }>;
+  tool_history: InvestigationToolStep[];
+  proposal: InvestigationProposal | null;
+  provider: "mock" | "openai" | "anthropic";
+  model: string;
+  input_tokens: number | null;
+  output_tokens: number | null;
+  duration_ms: number | null;
+  events: Array<Record<string, unknown>>;
 }
