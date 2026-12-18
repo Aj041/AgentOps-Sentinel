@@ -11,8 +11,9 @@ from sentinel.incidents import detail
 from sentinel.models import Id, StrictModel
 from sentinel.store import Conflict, Store, investigation_deadline
 from . import repository
-from .provider import Provider
+from .provider import Provider, http_diagnostics
 from .tools import SCHEMAS, call
+from .compact import compact_definitions, compact_result, context_for, evidence_aliases, final_context, resolve_evidence
 
 
 class Limits(StrictModel):
@@ -41,6 +42,8 @@ def tool_definitions() -> list[dict]:
 async def investigate(store: Store, app_id: str, incident_id: str, provider: Provider,
                       limits: Limits | None = None) -> dict:
     limits = limits or Limits()
+    if provider.name == "groq":
+        limits = limits.model_copy(update={"max_tokens": min(limits.max_tokens, 6000)})
     started = monotonic()
     owner_id = str(uuid4())
     deadline = started + limits.wall_seconds
@@ -80,34 +83,86 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
         context = {k: incident[k] for k in ("category", "baseline", "observed", "thresholds", "event_ids")}
         context["active_config"] = store.active(app_id).model_dump()
         remaining()
-        messages = [{"role": "system", "content": "Investigate using tools. End with JSON object containing ranked hypotheses, each with explanation and evidence_ids. Call propose_config_change with evidence before ending. Do not invent evidence."},
-                    {"role": "user", "content": json.dumps(context)}]
-        definitions = tool_definitions()
+        compact = provider.name == "groq"
+        aliases = evidence_aliases(evidence) if compact else {}
+        def serialize(value):
+            return json.dumps(value, separators=(",", ":") if compact else None)
+        if compact:
+            context = context_for(incident, context["active_config"], aliases)
+        instruction = ("Investigate incident. Use native function calls with exact tool names and JSON object arguments matching the schemas. "
+                       "Use {} for query_metrics and get_traces. Use only listed evidence aliases. "
+                       "Validate a proposal with propose_config_change before final JSON: "
+                       '{"hypotheses":[{"explanation":"...", "evidence_ids":["e1"]}]}. Never apply changes.'
+                       if compact else "Investigate using tools. End with JSON object containing ranked hypotheses, each with explanation and evidence_ids. Call propose_config_change with evidence before ending. Do not invent evidence.")
+        messages = [{"role": "system", "content": instruction},
+                    {"role": "user", "content": serialize(context)}]
+        definitions = compact_definitions() if compact else tool_definitions()
+        completed_read_tools = set()
+        compact_tool_results = {}
         seen = set()
         for attempt in range(limits.max_calls):
             remaining()
+            # After a validated proposal, only the final report remains. Otherwise
+            # the model chooses among remaining tools (identical reads cannot recur).
+            available_tools = definitions
+            if compact:
+                if proposal is None:
+                    available_tools = [definition for definition in definitions
+                                       if definition["function"]["name"] not in completed_read_tools]
+                else:
+                    # Start a short final-report context with the actual validated
+                    # proposal and previously returned evidence. No tool call is pending.
+                    available_tools = []
+                    messages = [{"role": "system", "content": 'Rank hypotheses from the supplied evidence. Return JSON {"hypotheses":[{"explanation":"...","evidence_ids":["e1"]}]}. Cite only listed aliases.'},
+                                {"role": "user", "content": serialize(final_context(context, proposal, compact_tool_results, aliases))}]
             # Byte count is a conservative estimate, not a provider tokenizer guarantee.
-            estimated = len(json.dumps([messages, definitions], ensure_ascii=False).encode("utf-8"))
+            size = len(serialize([messages, available_tools]).encode("utf-8")) if compact else len(json.dumps([messages, definitions], ensure_ascii=False).encode("utf-8"))
+            # Groq uses a bytes/2 estimate with framing allowance, not an exact tokenizer.
+            estimated = (size + 1) // 2 + 256 if compact else size
+            remaining_tokens = limits.max_tokens - input_tokens - output_tokens
+            # On the middle request reserve room for the compact final context
+            # and report. Its exact size is known only after proposal validation.
+            reserved_final = 1200 if compact and attempt == 1 and proposal is None and limits.max_calls == 3 else 0
             if estimated > 48000:
+                add_event("inference_budget_blocked", {"attempt": attempt + 1,
+                          "estimated_input_tokens": estimated, "remaining_tokens": remaining_tokens,
+                          "required_tokens": estimated + reserved_final + 1,
+                          "reserved_final_tokens": reserved_final, "reason": "conversation_too_large"})
                 raise ValueError("conversation_too_large")
-            available_output = limits.max_tokens - input_tokens - output_tokens - estimated
+            available_output = remaining_tokens - estimated - reserved_final
             max_output = min(limits.max_output, available_output)
+            if compact:
+                # Keep early tool-selection output small and leave room for a proposal
+                # and final ranked hypotheses on later requests.
+                max_output = min(max_output, 512 if attempt else 768)
             if max_output < 1:
+                add_event("inference_budget_blocked", {"attempt": attempt + 1,
+                          "estimated_input_tokens": estimated,
+                          "remaining_tokens": remaining_tokens,
+                          "required_tokens": estimated + reserved_final + 1,
+                          "reserved_final_tokens": reserved_final,
+                          "reported_tokens_so_far": input_tokens + output_tokens})
                 raise ValueError("token_budget")
             add_event("inference_started",
                       {"attempt": attempt + 1, "estimated_input_tokens": estimated,
-                       "output_token_limit": max_output})
+                       "output_token_limit": max_output, "remaining_tokens": remaining_tokens,
+                       "reserved_final_tokens": reserved_final})
             attempt_started = monotonic()
             try:
                 timeout = min(remaining(), limits.request_seconds)
-                reply = await asyncio.wait_for(provider.infer(messages, definitions, max_output, timeout),
+                reply = await asyncio.wait_for(provider.infer(messages, available_tools, max_output, timeout),
                                                timeout=timeout)
                 remaining()
             except Exception as exc:
                 if monotonic() - started < limits.wall_seconds:
-                    add_event("inference_failed", {"attempt": attempt + 1,
-                              "duration_ms": round((monotonic()-attempt_started)*1000, 2),
-                              "error": type(exc).__name__})
+                    failure = {"attempt": attempt + 1,
+                               "duration_ms": round((monotonic()-attempt_started)*1000, 2),
+                               "model": provider.model,
+                               "error": type(exc).__name__,
+                               "reported_input_tokens": None, "reported_output_tokens": None}
+                    if isinstance(exc, httpx.HTTPStatusError):
+                        failure.update(getattr(exc, "diagnostics", http_diagnostics(exc.response)))
+                    add_event("inference_failed", failure)
                 raise
             if len(json.dumps(reply, ensure_ascii=False).encode("utf-8")) > 65536:
                 raise ValueError("provider_response_too_large")
@@ -129,12 +184,27 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
                 raise ValueError("token_budget")
             message = reply["choices"][0]["message"]
             calls = message.get("tool_calls") or []
+            if compact and calls:
+                # Validate the entire native tool-call envelope before executing any call.
+                if not isinstance(calls, list) or any(
+                    not isinstance(tool, dict)
+                    or tool.get("type") != "function"
+                    or not isinstance(tool.get("id"), str)
+                    or not tool["id"]
+                    or not isinstance(tool.get("function"), dict)
+                    or not isinstance(tool["function"].get("name"), str)
+                    or not isinstance(tool["function"].get("arguments"), str)
+                    for tool in calls
+                ) or len({tool["id"] for tool in calls}) != len(calls):
+                    raise ValueError("invalid_provider_response")
             if calls:
                 messages.append({"role": "assistant", "content": None, "tool_calls": calls})
                 for tool in calls:
                     if len(history) >= limits.max_tools:
                         raise ValueError("tool_budget")
                     name, raw = tool["function"]["name"], tool["function"]["arguments"]
+                    if compact and name not in {definition["function"]["name"] for definition in available_tools}:
+                        raise ValueError("invalid_tool")
                     arguments = json.loads(raw)
                     signature = json.dumps([name, arguments], sort_keys=True)
                     if signature in seen:
@@ -146,7 +216,8 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
                     add_event("tool_started", {"tool": name})
                     try:
                         remaining()
-                        result = call(store, app_id, incident_id, name, arguments)
+                        validated_arguments = resolve_evidence(arguments, aliases) if compact and name == "propose_config_change" else arguments
+                        result = call(store, app_id, incident_id, name, validated_arguments)
                         remaining()
                         if len(json.dumps(result).encode()) > 16000:
                             raise ValueError("tool_output_too_large")
@@ -159,9 +230,20 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
                     add_event("tool_completed", {"tool": name, "duration_ms": duration})
                     if name == "propose_config_change":
                         proposal = result
-                    messages.append({"role": "tool", "tool_call_id": tool["id"], "content": json.dumps(result)})
+                    if compact:
+                        if name in ("query_metrics", "get_traces"):
+                            completed_read_tools.add(name)
+                        result = compact_result(name, result, aliases)
+                        if name != "propose_config_change":
+                            compact_tool_results[name] = result
+                    messages.append({"role": "tool", "tool_call_id": tool["id"], "content": serialize(result)})
                 continue
-            final = Final.model_validate_json(message["content"])
+            if compact:
+                raw_final = json.loads(message["content"])
+                raw_final["hypotheses"] = [resolve_evidence(item, aliases) for item in raw_final["hypotheses"]]
+                final = Final.model_validate(raw_final)
+            else:
+                final = Final.model_validate_json(message["content"])
             hypotheses = [x.model_dump() for x in final.hypotheses]
             if not proposal or any(not set(x["evidence_ids"]) <= set(evidence) for x in hypotheses):
                 raise ValueError("invalid_evidence_or_missing_proposal")
@@ -174,9 +256,15 @@ async def _investigate(store, app_id, incident_id, provider, limits, started, ow
     except Exception as exc:
         if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 429:
             error = "provider_rate_limited"
+        elif isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code in (401, 403):
+            error = "provider_auth_failed"
+        elif isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 400:
+            error = "provider_bad_request"
+        elif isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code >= 500:
+            error = "provider_server_error"
         elif isinstance(exc, (TimeoutError, httpx.TimeoutException)):
             error = "timeout"
-        elif isinstance(exc, ValueError) and str(exc) in {"token_budget", "tool_budget", "call_budget", "duplicate_tool", "invalid_tool", "stale_config", "invalid_evidence", "insufficient_or_excess_evidence", "missing_usage", "conversation_too_large", "provider_response_too_large"}:
+        elif isinstance(exc, ValueError) and str(exc) in {"token_budget", "tool_budget", "call_budget", "duplicate_tool", "invalid_tool", "stale_config", "invalid_evidence", "insufficient_or_excess_evidence", "missing_usage", "conversation_too_large", "provider_response_too_large", "invalid_provider_response", "provider_auth_unavailable"}:
             error = str(exc)
         else:
             error = "invalid_or_failed_investigation"

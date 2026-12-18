@@ -22,7 +22,7 @@ from .detectors.engine import DetectorSettings
 from .detectors.service import execute, windows
 from .detectors.metrics import aggregate
 from .orchestrator.engine import investigate
-from .orchestrator.provider import DemoProvider, OpenAIProvider
+from .orchestrator.provider import DemoProvider, OpenAIProvider, GroqProvider
 from .orchestrator.repository import get as get_investigation
 from .replay.arithmetic import ArithmeticAdapter
 from .replay.service import execute as execute_replay
@@ -222,6 +222,8 @@ async def start_investigation(app_id: Id, incident_id: Id, db: OperatorScoped) -
         provider = DemoProvider()
     elif mode == "openai":
         provider = OpenAIProvider()
+    elif mode == "groq":
+        provider = GroqProvider()
     else:
         raise HTTPException(503, "provider_unavailable")
     return await investigate(db, app_id, incident_id, provider)

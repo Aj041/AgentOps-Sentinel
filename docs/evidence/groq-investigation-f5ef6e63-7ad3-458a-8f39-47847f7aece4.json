@@ -1,0 +1,203 @@
+{
+  "workload": "synthetic latency telemetry",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "status": "FAILED",
+  "error": "call_budget",
+  "incident_id": "c9886a45-31a4-4576-a6fe-d15213fe3ece",
+  "investigation_id": "8acbdca1-cb58-4888-8ca3-7ed26cd1d835",
+  "inference_requests": 3,
+  "reported_input_tokens": 4898,
+  "reported_output_tokens": 114,
+  "duration_ms": 2476.85,
+  "events": [
+    {
+      "timestamp": "2026-12-18T18:10:30.618576Z",
+      "event_type": "inference_started",
+      "payload": {
+        "attempt": 1,
+        "estimated_input_tokens": 2232,
+        "output_token_limit": 768,
+        "remaining_tokens": 6000,
+        "reserved_final_tokens": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:31.608994Z",
+      "event_type": "inference_completed",
+      "payload": {
+        "attempt": 1,
+        "reported_input_tokens": 1513,
+        "reported_output_tokens": 41,
+        "estimated_input_tokens": 2232,
+        "duration_ms": 975.86
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:31.626181Z",
+      "event_type": "tool_started",
+      "payload": {
+        "tool": "query_metrics"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:31.643044Z",
+      "event_type": "tool_completed",
+      "payload": {
+        "tool": "query_metrics",
+        "duration_ms": 19.09
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:31.655177Z",
+      "event_type": "inference_started",
+      "payload": {
+        "attempt": 2,
+        "estimated_input_tokens": 2462,
+        "output_token_limit": 512,
+        "remaining_tokens": 4446,
+        "reserved_final_tokens": 1200
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:32.286160Z",
+      "event_type": "inference_completed",
+      "payload": {
+        "attempt": 2,
+        "reported_input_tokens": 1659,
+        "reported_output_tokens": 15,
+        "estimated_input_tokens": 2462,
+        "duration_ms": 615.77
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:32.298116Z",
+      "event_type": "tool_started",
+      "payload": {
+        "tool": "get_traces"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:32.312859Z",
+      "event_type": "tool_completed",
+      "payload": {
+        "tool": "get_traces",
+        "duration_ms": 17.13
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:32.324903Z",
+      "event_type": "inference_started",
+      "payload": {
+        "attempt": 3,
+        "estimated_input_tokens": 2616,
+        "output_token_limit": 156,
+        "remaining_tokens": 2772,
+        "reserved_final_tokens": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:33.005454Z",
+      "event_type": "inference_completed",
+      "payload": {
+        "attempt": 3,
+        "reported_input_tokens": 1726,
+        "reported_output_tokens": 58,
+        "estimated_input_tokens": 2616,
+        "duration_ms": 670.1
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:33.015530Z",
+      "event_type": "tool_started",
+      "payload": {
+        "tool": "search_runbooks"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:33.029737Z",
+      "event_type": "tool_completed",
+      "payload": {
+        "tool": "search_runbooks",
+        "duration_ms": 15.38
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:33.040240Z",
+      "event_type": "tool_started",
+      "payload": {
+        "tool": "search_runbooks"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T18:10:33.054828Z",
+      "event_type": "tool_completed",
+      "payload": {
+        "tool": "search_runbooks",
+        "duration_ms": 16.38
+      }
+    }
+  ],
+  "evidence": [
+    "03f60ffc-46ae-4dc0-84cf-e691684a3815",
+    "0536e785-f794-4c75-bbad-e9bf6fc93d8e",
+    "083942a4-2a13-4b52-94f3-83566afed1a3",
+    "0c187cea-15b2-4638-9598-3fb7498ab8f7",
+    "206cbf89-31cc-4274-b49e-16058c7221a7",
+    "2bedfc3d-2161-4d1c-b5fb-08e5e0a9e421",
+    "5157e2b7-7b72-49a2-9105-25955649bebf",
+    "5c35aa48-26cc-4c3f-9eee-c84b8284869d",
+    "603b37e9-e3b6-479f-b8f8-57274ea9c2ec",
+    "8676e55d-67cc-496a-9cf2-84c692c086c3",
+    "8d1a078e-4354-4bc6-8f54-553b4760e421",
+    "a5844c0f-d1c9-4951-bbbf-932e1b4a11bd",
+    "a5ab1d8b-3150-490a-8a49-33de19365e11",
+    "b885c4e7-ac53-437e-9fdb-0e5710d30f5c",
+    "c45b07f1-3a77-452d-8560-1b7d5b8c2335",
+    "e48c9e88-f3bd-44f1-b172-ff96a6dfc39c",
+    "e71b61f5-36b9-4102-8b2b-8c82d1082b62",
+    "ebde1c7c-789c-40b4-8e9b-f3bc84814119",
+    "f4a6ba34-0a36-43c7-b180-bb9a9f9ff1b2",
+    "fac53b90-38cf-460b-8770-29ecfcf53964"
+  ],
+  "proposal": null,
+  "hypotheses": [],
+  "detector_finding": {
+    "category": "latency",
+    "config_version": 1,
+    "decision": "detected",
+    "samples": 20,
+    "baseline_p50_ms": 100.0,
+    "baseline_p95_ms": 100.0,
+    "observed_p50_ms": 250.0,
+    "observed_p95_ms": 250.0,
+    "percentage_change": 150.0,
+    "event_ids": [
+      "fac53b90-38cf-460b-8770-29ecfcf53964",
+      "f4a6ba34-0a36-43c7-b180-bb9a9f9ff1b2",
+      "ebde1c7c-789c-40b4-8e9b-f3bc84814119",
+      "e71b61f5-36b9-4102-8b2b-8c82d1082b62",
+      "e48c9e88-f3bd-44f1-b172-ff96a6dfc39c",
+      "c45b07f1-3a77-452d-8560-1b7d5b8c2335",
+      "b885c4e7-ac53-437e-9fdb-0e5710d30f5c",
+      "a5ab1d8b-3150-490a-8a49-33de19365e11",
+      "a5844c0f-d1c9-4951-bbbf-932e1b4a11bd",
+      "8d1a078e-4354-4bc6-8f54-553b4760e421",
+      "8676e55d-67cc-496a-9cf2-84c692c086c3",
+      "603b37e9-e3b6-479f-b8f8-57274ea9c2ec",
+      "5c35aa48-26cc-4c3f-9eee-c84b8284869d",
+      "5157e2b7-7b72-49a2-9105-25955649bebf",
+      "2bedfc3d-2161-4d1c-b5fb-08e5e0a9e421",
+      "206cbf89-31cc-4274-b49e-16058c7221a7",
+      "0c187cea-15b2-4638-9598-3fb7498ab8f7",
+      "083942a4-2a13-4b52-94f3-83566afed1a3",
+      "0536e785-f794-4c75-bbad-e9bf6fc93d8e",
+      "03f60ffc-46ae-4dc0-84cf-e691684a3815"
+    ],
+    "incident_id": "c9886a45-31a4-4576-a6fe-d15213fe3ece",
+    "incident_action": "created"
+  },
+  "proposal_validated": false,
+  "active_version_before": 1,
+  "active_version_after": 1
+}

@@ -90,6 +90,15 @@ def get(store: Store, app_id: str, investigation_id: str) -> dict | None:
         report["events"] = [{"timestamp": r[0], "event_type": r[1], "payload": json.loads(r[2])}
                             for r in db.execute("""SELECT timestamp,event_type,payload FROM investigation_events
                             WHERE app_id=? AND investigation_id=? ORDER BY id""", (app_id, investigation_id))]
+        # A missing usage response is not evidence of zero consumption. Preserve
+        # the known per-attempt counts in events, but expose unknown totals as null.
+        started = {event["payload"]["attempt"] for event in report["events"]
+                   if event["event_type"] == "inference_started"}
+        reported = {event["payload"]["attempt"] for event in report["events"]
+                    if event["event_type"] == "inference_completed"}
+        if started - reported:
+            report["input_tokens"] = None
+            report["output_tokens"] = None
         return report
 
 

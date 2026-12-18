@@ -1,0 +1,95 @@
+{
+  "workload": "synthetic latency telemetry",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "status": "FAILED",
+  "error": "invalid_or_failed_investigation",
+  "incident_id": "55a20e15-149d-4907-a9b2-4f5579e74e57",
+  "investigation_id": "b90bdd7e-71f3-46fc-ae80-73bdc4f2320b",
+  "inference_requests": 1,
+  "reported_input_tokens": 0,
+  "reported_output_tokens": 0,
+  "duration_ms": 7264.87,
+  "events": [
+    {
+      "timestamp": "2026-12-18T16:38:59.125793Z",
+      "event_type": "inference_started",
+      "payload": {
+        "attempt": 1,
+        "estimated_input_tokens": 2934,
+        "output_token_limit": 768
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:39:06.252877Z",
+      "event_type": "inference_failed",
+      "payload": {
+        "attempt": 1,
+        "duration_ms": 7104.15,
+        "error": "HTTPStatusError"
+      }
+    }
+  ],
+  "evidence": [
+    "1cc8a7d6-94af-4747-8fdb-f0a009b1bc72",
+    "3ac337ec-4348-4c5a-b837-795ec33df0e6",
+    "3cc1c112-245e-489a-b6bb-2632a18e3662",
+    "3ff236b2-8fc8-44c4-8981-f480f02cc3e3",
+    "40525add-a4dc-4047-93f7-9e7cd737efad",
+    "4a2864d1-1a4b-4258-9f24-da6f3b8c413d",
+    "4bda1c73-f034-440a-8242-c2ff669f34ae",
+    "51d334e6-1cb1-428d-9033-e30d009e9d19",
+    "67cc78e0-2ba0-4d96-9c2b-4ed14a671f95",
+    "7e94afac-8433-4754-be08-b6a10c656750",
+    "96c5773c-dbb9-46a4-bccd-edf0bc726dd4",
+    "9a5719a9-5164-4489-b83f-c2aafac0b5dd",
+    "a0d54168-3801-43ad-8c5a-7465e2302ef5",
+    "a930edc5-a2fa-45fc-aa9b-2ea987c28d3b",
+    "ce3ad90b-6d83-4127-9045-e404533ec78c",
+    "d1dc9f5f-0d7a-4952-b8c2-b9e2a897daba",
+    "d683d531-c626-4cd6-b327-f781e4229d29",
+    "ec507c99-3f86-413f-a072-96352f9a8d41",
+    "f4ea56b7-7e27-4b22-87e1-c904575a773e",
+    "f738faf5-6b36-4fd6-befe-3c110aecf838"
+  ],
+  "proposal": null,
+  "hypotheses": [],
+  "detector_finding": {
+    "category": "latency",
+    "config_version": 1,
+    "decision": "detected",
+    "samples": 20,
+    "baseline_p50_ms": 100.0,
+    "baseline_p95_ms": 100.0,
+    "observed_p50_ms": 250.0,
+    "observed_p95_ms": 250.0,
+    "percentage_change": 150.0,
+    "event_ids": [
+      "f738faf5-6b36-4fd6-befe-3c110aecf838",
+      "f4ea56b7-7e27-4b22-87e1-c904575a773e",
+      "ec507c99-3f86-413f-a072-96352f9a8d41",
+      "d683d531-c626-4cd6-b327-f781e4229d29",
+      "d1dc9f5f-0d7a-4952-b8c2-b9e2a897daba",
+      "ce3ad90b-6d83-4127-9045-e404533ec78c",
+      "a930edc5-a2fa-45fc-aa9b-2ea987c28d3b",
+      "a0d54168-3801-43ad-8c5a-7465e2302ef5",
+      "9a5719a9-5164-4489-b83f-c2aafac0b5dd",
+      "96c5773c-dbb9-46a4-bccd-edf0bc726dd4",
+      "7e94afac-8433-4754-be08-b6a10c656750",
+      "67cc78e0-2ba0-4d96-9c2b-4ed14a671f95",
+      "51d334e6-1cb1-428d-9033-e30d009e9d19",
+      "4bda1c73-f034-440a-8242-c2ff669f34ae",
+      "4a2864d1-1a4b-4258-9f24-da6f3b8c413d",
+      "40525add-a4dc-4047-93f7-9e7cd737efad",
+      "3ff236b2-8fc8-44c4-8981-f480f02cc3e3",
+      "3cc1c112-245e-489a-b6bb-2632a18e3662",
+      "3ac337ec-4348-4c5a-b837-795ec33df0e6",
+      "1cc8a7d6-94af-4747-8fdb-f0a009b1bc72"
+    ],
+    "incident_id": "55a20e15-149d-4907-a9b2-4f5579e74e57",
+    "incident_action": "created"
+  },
+  "proposal_validated": false,
+  "active_version_before": 1,
+  "active_version_after": 1
+}
