@@ -13,6 +13,7 @@ import incidentsFixture from "../fixtures/incidents.json";
 import incidentTimelinesFixture from "../fixtures/incidentTimelines.json";
 import investigationsFixture from "../fixtures/investigations.json";
 import metricsFixture from "../fixtures/metrics.json";
+import replaysFixture from "../fixtures/replays.json";
 import telemetryFixture from "../fixtures/telemetry.json";
 import { getDashboardEnvConfig } from "./config";
 import type {
@@ -25,6 +26,7 @@ import type {
   IncidentTimelineEntry,
   InvestigationReport,
   MetricsSummary,
+  ReplayReport,
   TelemetryEvent,
 } from "./types";
 
@@ -160,6 +162,26 @@ export async function getIncidentTimeline(
   }
   return fetchJson<IncidentTimelineEntry[]>(
     `/api/v1/apps/${encodeURIComponent(appId)}/incidents/${encodeURIComponent(incidentId)}/timeline?limit=100`
+  );
+}
+
+export async function getReplayReportForIncident(
+  appId: string,
+  incidentId: string,
+  replayId?: string
+): Promise<ReplayReport | null> {
+  if (isFixtureMode()) {
+    const all = Object.values(
+      replaysFixture as Record<string, ReplayReport>
+    );
+    const match = all.find((r) => r.incident_id === incidentId);
+    return match ? (structuredClone(match) as ReplayReport) : null;
+  }
+  if (!replayId) {
+    return null;
+  }
+  return fetchJson<ReplayReport>(
+    `/api/v1/apps/${encodeURIComponent(appId)}/replays/${encodeURIComponent(replayId)}/report`
   );
 }
 

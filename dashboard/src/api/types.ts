@@ -151,3 +151,36 @@ export interface InvestigationReport {
   duration_ms: number | null;
   events: Array<Record<string, unknown>>;
 }
+
+export interface ReplayMetricSet {
+  p95_latency_ms?: number | null;
+  cache_hit_rate?: number | null;
+  tokens_per_task?: number | null;
+  completion_rate?: number | null;
+  success_rate?: number | null;
+}
+
+export interface ReplayPolicyCheck {
+  name: string;
+  rule_description: string;
+  observed: number | string | null;
+  target: number | string;
+  passed: boolean;
+  evaluable?: boolean;
+}
+
+export interface ReplayReport {
+  replay_id: string;
+  incident_id: string;
+  verdict: "PASSED" | "REJECTED";
+  rejection_reason: string | null;
+  adapter_name: string;
+  adapter_version: string;
+  data_source: "MOCK" | "REAL";
+  case_count: number;
+  min_required_cases: number;
+  seed: number | null;
+  baseline_metrics: ReplayMetricSet;
+  candidate_metrics: ReplayMetricSet;
+  checks: ReplayPolicyCheck[];
+}

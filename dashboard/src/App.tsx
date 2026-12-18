@@ -9,6 +9,7 @@ import {
   getInvestigationReportForIncident,
   getMetrics,
   getReady,
+  getReplayReportForIncident,
   getTelemetry,
   isFixtureMode,
 } from "./api/client";
@@ -20,6 +21,7 @@ import type {
   IncidentTimelineEntry,
   InvestigationReport,
   MetricsSummary,
+  ReplayReport,
   TelemetryEvent,
 } from "./api/types";
 import { DataSourceBadge } from "./components/DataSourceBadge";
@@ -61,6 +63,7 @@ export function App() {
   const [timeline, setTimeline] = useState<IncidentTimelineEntry[]>([]);
   const [investigationReport, setInvestigationReport] =
     useState<InvestigationReport | null>(null);
+  const [replayReport, setReplayReport] = useState<ReplayReport | null>(null);
   const [loadingTimeline, setLoadingTimeline] = useState(false);
   const [timelineError, setTimelineError] = useState<string | null>(null);
 
@@ -136,12 +139,24 @@ export function App() {
         const invId = invEntry
           ? String(invEntry.details["investigation_id"])
           : undefined;
-        const report = await getInvestigationReportForIncident(
-          incident.app_id,
-          incident.incident_id,
-          invId
+        const repEntry = entries.find(
+          (e) => typeof e.details["replay_id"] === "string"
         );
+        const repId = repEntry ? String(repEntry.details["replay_id"]) : undefined;
+        const [report, replay] = await Promise.all([
+          getInvestigationReportForIncident(
+            incident.app_id,
+            incident.incident_id,
+            invId
+          ),
+          getReplayReportForIncident(
+            incident.app_id,
+            incident.incident_id,
+            repId
+          ),
+        ]);
         setInvestigationReport(report);
+        setReplayReport(replay);
       } catch (err) {
         setTimeline([]);
         setTimelineError(err instanceof Error ? err.message : "Unknown error");
@@ -232,6 +247,7 @@ export function App() {
                   timeline={timeline}
                   loadingTimeline={loadingTimeline}
                   investigationReport={investigationReport}
+                  replayReport={replayReport}
                   activeConfig={activeConfig}
                   error={timelineError}
                   useFixtures={useFixtures}

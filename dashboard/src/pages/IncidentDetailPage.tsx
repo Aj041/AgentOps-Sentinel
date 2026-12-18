@@ -5,12 +5,14 @@ import type {
   IncidentState,
   IncidentTimelineEntry,
   InvestigationReport,
+  ReplayReport,
 } from "../api/types";
 import { DataSourceBadge } from "../components/DataSourceBadge";
 import { ExpandableText } from "../components/ExpandableText";
 import { FixtureBanner } from "../components/FixtureBanner";
 import { IncidentStatusChip } from "../components/IncidentStatusChip";
 import { InvestigationSection } from "../components/InvestigationSection";
+import { ReplayReportSection } from "../components/ReplayReportSection";
 
 const MAIN_PATH: ReadonlyArray<IncidentState> = [
   "DETECTED",
@@ -56,6 +58,7 @@ export interface IncidentDetailPageProps {
   timeline: IncidentTimelineEntry[];
   loadingTimeline: boolean;
   investigationReport?: InvestigationReport | null;
+  replayReport?: ReplayReport | null;
   activeConfig?: ActiveConfig | null;
   error: string | null;
   useFixtures: boolean;
@@ -63,12 +66,13 @@ export interface IncidentDetailPageProps {
   onBack: () => void;
 }
 
-/** Read-only Incident Detail page: lifecycle stepper, evidence cards, timeline, and proposal diff. */
+/** Read-only Incident Detail page: lifecycle stepper, evidence cards, timeline, proposal diff, and replay report. */
 export function IncidentDetailPage({
   incident,
   timeline,
   loadingTimeline,
   investigationReport = null,
+  replayReport = null,
   activeConfig = null,
   error,
   useFixtures,
@@ -209,6 +213,13 @@ export function IncidentDetailPage({
       {/* Investigation Timeline & Proposal Diff */}
       <InvestigationSection
         report={investigationReport}
+        activeConfig={activeConfig}
+      />
+
+      {/* Replay Verification Report */}
+      <ReplayReportSection
+        report={replayReport}
+        incident={incident}
         activeConfig={activeConfig}
       />
 

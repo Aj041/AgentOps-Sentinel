@@ -1,0 +1,154 @@
+{
+  "passed_repeated_cache": {
+    "replay_id": "88888888-8888-4888-8888-888888888801",
+    "incident_id": "55555555-5555-4555-8555-555555555506",
+    "verdict": "PASSED",
+    "rejection_reason": null,
+    "adapter_name": "target-rag-agent",
+    "adapter_version": "1",
+    "data_source": "MOCK",
+    "case_count": 60,
+    "min_required_cases": 50,
+    "seed": 1001,
+    "baseline_metrics": {
+      "p95_latency_ms": 880.0,
+      "cache_hit_rate": 0.0,
+      "tokens_per_task": 132.0,
+      "completion_rate": 1.0,
+      "success_rate": 1.0
+    },
+    "candidate_metrics": {
+      "p95_latency_ms": 110.0,
+      "cache_hit_rate": 0.93,
+      "tokens_per_task": 20.0,
+      "completion_rate": 1.0,
+      "success_rate": 1.0
+    },
+    "checks": [
+      {
+        "name": "p95_latency_improvement",
+        "rule_description": "Candidate p95 latency must improve by at least 30% versus baseline.",
+        "observed": "87.5%",
+        "target": ">= 30%",
+        "passed": true,
+        "evaluable": true
+      },
+      {
+        "name": "cache_hit_rate",
+        "rule_description": "Cache intervention must achieve at least 40% exact-match cache hits.",
+        "observed": "93.0%",
+        "target": ">= 40%",
+        "passed": true,
+        "evaluable": true
+      },
+      {
+        "name": "completion_rate_guard",
+        "rule_description": "Candidate completion rate must stay within 2 percentage points of baseline.",
+        "observed": "100.0%",
+        "target": ">= 98.0%",
+        "passed": true,
+        "evaluable": true
+      }
+    ]
+  },
+  "rejected_unique_cache": {
+    "replay_id": "88888888-8888-4888-8888-888888888802",
+    "incident_id": "55555555-5555-4555-8555-555555555505",
+    "verdict": "REJECTED",
+    "rejection_reason": "cache_ineffective_for_workload",
+    "adapter_name": "target-rag-agent",
+    "adapter_version": "1",
+    "data_source": "MOCK",
+    "case_count": 60,
+    "min_required_cases": 50,
+    "seed": 1002,
+    "baseline_metrics": {
+      "p95_latency_ms": 870.0,
+      "cache_hit_rate": 0.0,
+      "completion_rate": 1.0,
+      "success_rate": 1.0
+    },
+    "candidate_metrics": {
+      "p95_latency_ms": 868.0,
+      "cache_hit_rate": 0.0,
+      "completion_rate": 1.0,
+      "success_rate": 1.0
+    },
+    "checks": [
+      {
+        "name": "p95_latency_improvement",
+        "rule_description": "Candidate p95 latency must improve by at least 30% versus baseline.",
+        "observed": "0.2%",
+        "target": ">= 30%",
+        "passed": false,
+        "evaluable": true
+      },
+      {
+        "name": "cache_hit_rate",
+        "rule_description": "Cache intervention must achieve at least 40% exact-match cache hits.",
+        "observed": "0.0%",
+        "target": ">= 40%",
+        "passed": false,
+        "evaluable": true
+      }
+    ]
+  },
+  "unknown_usage_fail_closed": {
+    "replay_id": "88888888-8888-4888-8888-888888888803",
+    "incident_id": "55555555-5555-4555-8555-555555555502",
+    "verdict": "REJECTED",
+    "rejection_reason": "usage_unknown_fail_closed",
+    "adapter_name": "target-rag-agent",
+    "adapter_version": "1",
+    "data_source": "MOCK",
+    "case_count": 60,
+    "min_required_cases": 50,
+    "seed": 1003,
+    "baseline_metrics": {
+      "tokens_per_task": null,
+      "completion_rate": 0.5
+    },
+    "candidate_metrics": {
+      "tokens_per_task": null,
+      "completion_rate": 0.9
+    },
+    "checks": [
+      {
+        "name": "token_reduction",
+        "rule_description": "Runaway remediation must reduce tokens per completed task by at least 25%.",
+        "observed": null,
+        "target": ">= 25%",
+        "passed": false,
+        "evaluable": false
+      }
+    ]
+  },
+  "insufficient_samples": {
+    "replay_id": "88888888-8888-4888-8888-888888888804",
+    "incident_id": "55555555-5555-4555-8555-555555555501",
+    "verdict": "REJECTED",
+    "rejection_reason": "insufficient_samples",
+    "adapter_name": "arithmetic",
+    "adapter_version": "1",
+    "data_source": "MOCK",
+    "case_count": 12,
+    "min_required_cases": 50,
+    "seed": 42,
+    "baseline_metrics": {
+      "p95_latency_ms": 120.0
+    },
+    "candidate_metrics": {
+      "p95_latency_ms": 40.0
+    },
+    "checks": [
+      {
+        "name": "minimum_sample_count",
+        "rule_description": "Policy v1 requires at least 50 replay cases before passing.",
+        "observed": 12,
+        "target": ">= 50",
+        "passed": false,
+        "evaluable": true
+      }
+    ]
+  }
+}
