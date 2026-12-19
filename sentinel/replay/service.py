@@ -7,7 +7,8 @@ from time import monotonic
 
 from sentinel.store import Conflict, Store, investigation_deadline
 from . import repository
-from .models import Adapter, Policy, Result
+from .models import Adapter, Policy, Result, TargetResult
+from sentinel.models import RagInput
 from .verification import verify
 
 
@@ -58,7 +59,8 @@ async def execute(store: Store, app_id: str, incident_id: str, investigation_id:
                     if remaining <= 0:
                         raise TimeoutError("replay_deadline")
                     result = await asyncio.wait_for(adapter.execute(case, config, {}, context), timeout=remaining)
-                    results.append(Result.model_validate(result.model_dump()))
+                    result_type = TargetResult if isinstance(case, RagInput) else Result
+                    results.append(result_type.model_validate(result.model_dump()))
                     if monotonic() >= deadline:
                         raise TimeoutError("replay_deadline")
                 runs.append(results)

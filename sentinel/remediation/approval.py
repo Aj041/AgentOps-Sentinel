@@ -81,10 +81,10 @@ def decide(store: Store, app_id: str, incident_id: str, investigation_id: str,
                                  (next_config.version, app_id, active[0]))
             if changed.rowcount != 1:
                 raise Conflict("stale_proposal")
-            transition(db, app_id, incident_id, "AWAITING_APPROVAL", "APPLIED", now)
+            transition(db, app_id, incident_id, "AWAITING_APPROVAL", "APPLIED", now, remediation_id=remediation_id)
             applied, state = next_config.version, "WAITING_FOR_ADOPTION"
         else:
-            transition(db, app_id, incident_id, "AWAITING_APPROVAL", "REJECTED", now)
+            transition(db, app_id, incident_id, "AWAITING_APPROVAL", "REJECTED", now, remediation_id=remediation_id)
         deadline = (timestamp + timedelta(seconds=deadline_s)).isoformat().replace("+00:00", "Z")
         db.execute("""INSERT INTO remediations(app_id,remediation_id,incident_id,investigation_id,replay_id,
             decision,actor,approved_at,state,previous_version,applied_version,baseline,thresholds,

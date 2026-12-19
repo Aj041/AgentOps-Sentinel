@@ -105,11 +105,11 @@ def test_other_scenario_policies_execute(db, account, examples, category):
         async def execute(self, case, config, fixtures, context):
             result = await super().execute(case, config, fixtures, context)
             if category == "runaway":
-                return result.model_copy(update={"tokens_in": 5 if config.cache.enabled else 10})
-            if not config.cache.enabled:
+                return result.model_copy(update={"tokens_in": 5 if config.agent.max_iterations < 3 else 10})
+            if config.provider.fallback is None:
                 return result.model_copy(update={"status": "error", "error_category": "rate_limit",
                                                  "task_completed": False, "output": None})
-            return result
+            return result.model_copy(update={"fallback_used": True, "provider": config.provider.fallback})
     result = asyncio.run(execute(db, account.app_id, incident, investigation, ids,
                                  ScenarioAdapter(), Policy(min_samples=4)))
     assert result["report"]["passed"]

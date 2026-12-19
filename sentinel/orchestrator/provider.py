@@ -96,16 +96,33 @@ class DemoProvider:
         incident = json.loads(messages[1]["content"])
         event_id = incident["event_ids"][0]
         usage = {"prompt_tokens": 100, "completion_tokens": 100}
+        active = incident["active_config"]
+        category = incident["category"]
+        if category == "runaway":
+            changes = {"agent": {"max_iterations": max(1, active["agent"]["max_iterations"] - 1),
+                                 "token_budget": max(1, active["agent"]["token_budget"] // 2)}}
+            hypothesis = "Excessive agent rounds or token use may contribute to runaway execution."
+            improvement, risks = "Reduce tokens per completed task.", "Tighter limits may truncate valid tasks."
+            assumptions, criteria = "Useful tasks can finish within the reduced limits.", "Verify token reduction and correct completion."
+        elif category == "rate_limit":
+            fallback = "anthropic" if active["provider"]["primary"] != "anthropic" else "mock"
+            changes = {"retry": {"max_attempts": min(3, active["retry"]["max_attempts"] + 1),
+                                  "backoff_ms": min(5000, max(500, active["retry"]["backoff_ms"] * 2))},
+                       "provider": {"primary": active["provider"]["primary"], "fallback": fallback}}
+            hypothesis = "Provider throttling may require bounded retries and an approved fallback."
+            improvement, risks = "Recover request success.", "Retries may increase latency or cost."
+            assumptions, criteria = "Fallback is available in the isolated mock workload.", "Verify success, correctness and bounded retries."
+        else:
+            changes = {"cache": {"enabled": not active["cache"]["enabled"], "mode": "exact", "ttl_s": 60}}
+            hypothesis = "Cache settings may contribute to the observed incident."
+            improvement, risks = "Potentially reduce repeated work.", "Stale cache entries may affect results."
+            assumptions, criteria = "Requests are safe to cache.", "Check correctness and latency against the baseline."
         if len(messages) == 2:
-            arguments = {"config_version": incident["active_config"]["version"],
-                "hypothesis": "Cache settings may contribute to the observed incident.",
+            arguments = {"config_version": active["version"],
+                "hypothesis": hypothesis,
                 "evidence_ids": [event_id],
-                "changes": {"cache": {"enabled": not incident["active_config"]["cache"]["enabled"],
-                                      "mode": "exact", "ttl_s": 60}},
-                "expected_improvement": "Potentially reduce repeated work.",
-                "risks": "Stale cache entries may affect results.",
-                "assumptions": "Requests are safe to cache.",
-                "replay_criteria": "Check correctness and latency against the baseline."}
+                "changes": changes, "expected_improvement": improvement,
+                "risks": risks, "assumptions": assumptions, "replay_criteria": criteria}
             calls = [{"id": "mock_metrics", "type": "function",
                       "function": {"name": "query_metrics", "arguments": "{}"}},
                      {"id": "mock_proposal", "type": "function",
@@ -113,7 +130,7 @@ class DemoProvider:
             message = {"tool_calls": calls}
         else:
             message = {"content": json.dumps({"hypotheses": [{"explanation":
-                "Cache behavior is a possible contributor and requires replay validation.",
+                hypothesis + " Replay validation is required.",
                 "evidence_ids": [event_id]}]})}
         return {"usage": usage, "choices": [{"message": message}]}
 

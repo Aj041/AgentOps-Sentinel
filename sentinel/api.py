@@ -261,8 +261,24 @@ class ReplayRequest(StrictModel):
     input_ids: list[Id] = Field(min_length=1, max_length=200)
 
 
-def replay_adapter():
-    return ArithmeticAdapter()
+def replay_adapter(app_id: Id, body: ReplayRequest, db: OperatorScoped):
+    with db.connect() as conn:
+        kinds = set()
+        for input_id in set(body.input_ids):
+            row = conn.execute("SELECT payload FROM replay_inputs WHERE app_id=? AND replay_case_id=?",
+                               (app_id, input_id)).fetchone()
+            if not row:
+                raise Conflict("unknown_replay_input")
+            kinds.add(json.loads(row[0])["task"] == "rag")
+    if kinds == {False}:
+        return ArithmeticAdapter()
+    if kinds != {True}:
+        raise Conflict("mixed_replay_workload")
+    from .replay.target import TargetAdapterBridge
+    try:
+        return TargetAdapterBridge()
+    except (ImportError, OSError, ValueError, KeyError):
+        raise HTTPException(503, "target_adapter_unavailable") from None
 
 
 @router.post("/apps/{app_id}/incidents/{incident_id}/replays", status_code=201)

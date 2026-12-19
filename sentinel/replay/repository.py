@@ -5,7 +5,8 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from sentinel.incidents import TRANSITIONS
-from sentinel.models import DemoInput, Settings
+from sentinel.models import ReplayInput, Settings
+from pydantic import TypeAdapter
 from pydantic import ValidationError
 from sentinel.store import Conflict, Store
 from .models import Policy
@@ -15,7 +16,7 @@ def now() -> str:
     return datetime.now(UTC).isoformat().replace("+00:00", "Z")
 
 
-def transition(db, app_id, incident_id, expected, target, timestamp):
+def transition(db, app_id, incident_id, expected, target, timestamp, **references):
     if target not in TRANSITIONS[expected]:
         raise Conflict("invalid_transition")
     row = db.execute("""UPDATE incidents SET state=? WHERE app_id=? AND incident_id=? AND state=?""",
@@ -24,7 +25,7 @@ def transition(db, app_id, incident_id, expected, target, timestamp):
         raise Conflict("incident_state_changed")
     db.execute("""INSERT INTO incident_timeline(app_id,incident_id,timestamp,event_type,details)
         VALUES (?,?,?,'transition',?)""",
-        (app_id, incident_id, timestamp, json.dumps({"from": expected, "to": target})))
+        (app_id, incident_id, timestamp, json.dumps({"from": expected, "to": target, **references})))
 
 
 def recover(store: Store, app_id: str, at: str | None = None) -> int:
@@ -45,7 +46,7 @@ def recover(store: Store, app_id: str, at: str | None = None) -> int:
 
 
 def start(store: Store, app_id: str, incident_id: str, investigation_id: str,
-          ids: list[str], policy: Policy, mode: str, metadata: dict) -> tuple[str, str, Settings, Settings, list[DemoInput]]:
+          ids: list[str], policy: Policy, mode: str, metadata: dict) -> tuple[str, str, Settings, Settings, list[ReplayInput]]:
     recover(store, app_id)
     if not ids or len(ids) > policy.max_samples:
         raise Conflict("invalid_workload")
@@ -92,7 +93,7 @@ def start(store: Store, app_id: str, incident_id: str, investigation_id: str,
                               (app_id, case_id)).fetchone()
             if not case:
                 raise Conflict("unknown_replay_input")
-            cases.append(DemoInput.model_validate_json(case[0]))
+            cases.append(TypeAdapter(ReplayInput).validate_json(case[0]))
         db.execute("""INSERT INTO replays(app_id,replay_id,incident_id,investigation_id,status,
             owner_id,expires_at,started_at,baseline_version,candidate,input_ids,mode,policy)
             VALUES (?,?,?,?,'RUNNING',?,?,?,?,?,?,?,?)""",
@@ -130,7 +131,7 @@ def finish(store: Store, app_id: str, replay_id: str, owner: str, report: dict |
             transition(db, app_id, row[0], "PROPOSED", "REVIEW_REQUIRED", at)
             status = "FAILED"
         else:
-            transition(db, app_id, row[0], "PROPOSED", "REPLAYED", at)
+            transition(db, app_id, row[0], "PROPOSED", "REPLAYED", at, replay_id=replay_id)
             transition(db, app_id, row[0], "REPLAYED",
                        "AWAITING_APPROVAL" if report["passed"] else "REJECTED", at)
             status = "COMPLETED"

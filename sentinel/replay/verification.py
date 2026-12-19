@@ -1,8 +1,8 @@
 """Deterministic metrics and fail-closed scenario policies."""
 from math import ceil
 
-from sentinel.models import DemoInput, Settings
-from .models import Policy, Result
+from sentinel.models import ReplayInput, RagInput, Settings
+from .models import Policy, Result, TargetResult
 
 
 def metrics(results: list[Result]) -> dict:
@@ -26,16 +26,19 @@ def metrics(results: list[Result]) -> dict:
             "cost_per_completed_task": total_cost / completed if total_cost is not None and completed else None}
 
 
-def quality(cases: list[DemoInput], results: list[Result]) -> dict:
+def quality(cases: list[ReplayInput], results: list[Result]) -> dict:
     passed = 0
     for case, result in zip(cases, results):
-        expected = case.left + case.right if case.task == "add" else case.left - case.right
-        passed += result.status == "ok" and result.task_completed and result.output == expected
+        if isinstance(case, RagInput):
+            passed += isinstance(result, TargetResult) and result.status == "ok" and result.task_completed and result.quality_passed
+        else:
+            expected = case.left + case.right if case.task == "add" else case.left - case.right
+            passed += result.status == "ok" and result.task_completed and result.output == expected
     return {"correct": passed, "total": len(cases), "rate": passed / len(cases) if cases else None}
 
 
 def verify(category: str, baseline: list[Result], candidate: list[Result],
-           cases: list[DemoInput], base_config: Settings, config: Settings, policy: Policy) -> dict:
+           cases: list[ReplayInput], base_config: Settings, config: Settings, policy: Policy) -> dict:
     base, cand = metrics(baseline), metrics(candidate)
     base_quality, cand_quality = quality(cases, baseline), quality(cases, candidate)
     gates = []
@@ -44,7 +47,7 @@ def verify(category: str, baseline: list[Result], candidate: list[Result],
     enough = len(cases) >= policy.min_samples and len(baseline) == len(candidate) == len(cases)
     gate("sample_count", enough, "Both runs must complete the required workload.")
     quality_ok = enough and cand_quality["rate"] == 1.0 and cand_quality["rate"] >= base_quality["rate"]
-    gate("quality", quality_ok, "Every candidate output must match the expected arithmetic result.")
+    gate("quality", quality_ok, "Every candidate output must match the expected arithmetic or pinned fixture result.")
     completion = enough and cand["completion_rate"] >= base["completion_rate"] - policy.completion_drop
     gate("completion", completion, "Candidate completion must remain within the permitted drop.")
     within_limits = all(r.iterations <= config.agent.max_iterations and

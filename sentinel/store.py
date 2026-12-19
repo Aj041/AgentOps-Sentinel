@@ -364,6 +364,14 @@ class Store:
         return new
 
     def save_replay(self, replay: Replay) -> None:
+        from .models import RagInput
+        if isinstance(replay.input, RagInput):
+            from .replay.target import TargetAdapterBridge
+            try:
+                adapter = TargetAdapterBridge()
+            except (ImportError, OSError, ValueError, KeyError):
+                raise Conflict("target_adapter_unavailable") from None
+            adapter.fixture(replay.input)
         with self.connect(write=True) as db:
             inserted = db.execute(
                 "INSERT INTO replay_inputs VALUES (?, ?, ?) ON CONFLICT(app_id, replay_case_id) DO NOTHING",

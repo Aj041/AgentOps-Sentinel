@@ -1,0 +1,479 @@
+{
+  "source_revision": "d40646f",
+  "mode": "mock",
+  "scope": "controlled replay API with actual target adapter and dev fixtures; not official benchmark",
+  "scenarios": [
+    {
+      "scenario": "latency_cache",
+      "replay_status": "COMPLETED",
+      "error": null,
+      "proposal": {
+        "cache": {
+          "enabled": true,
+          "mode": "exact",
+          "ttl_s": 60
+        }
+      },
+      "active_version": 1,
+      "passed": false,
+      "adapter": {
+        "name": "target-rag-agent",
+        "version": "1"
+      },
+      "baseline": {
+        "samples": 60,
+        "p50_ms": 175.472,
+        "p95_ms": 176.469,
+        "tokens_in": 3827,
+        "tokens_out": 3776,
+        "total_tokens": 7603,
+        "tokens_per_completed_task": 126.71666666666667,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "candidate": {
+        "samples": 60,
+        "p50_ms": 0.01,
+        "p95_ms": 97.448,
+        "tokens_in": 268,
+        "tokens_out": 263,
+        "total_tokens": 531,
+        "tokens_per_completed_task": 8.85,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.9333333333333333,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "quality": {
+        "baseline": {
+          "correct": 43,
+          "total": 60,
+          "rate": 0.7166666666666667
+        },
+        "candidate": {
+          "correct": 43,
+          "total": 60,
+          "rate": 0.7166666666666667
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_count",
+          "passed": true,
+          "explanation": "Both runs must complete the required workload."
+        },
+        {
+          "name": "quality",
+          "passed": false,
+          "explanation": "Every candidate output must match the expected arithmetic or pinned fixture result."
+        },
+        {
+          "name": "completion",
+          "passed": true,
+          "explanation": "Candidate completion must remain within the permitted drop."
+        },
+        {
+          "name": "runtime_limits",
+          "passed": true,
+          "explanation": "Candidate iterations, tokens, retries and fallback must respect its configuration."
+        },
+        {
+          "name": "latency",
+          "passed": true,
+          "explanation": "Candidate p95 must improve by the configured fraction from a nonzero baseline."
+        },
+        {
+          "name": "cache_hit_rate",
+          "passed": true,
+          "explanation": "Caching interventions require the configured cache hit rate."
+        }
+      ]
+    },
+    {
+      "scenario": "rejection_unique",
+      "replay_status": "COMPLETED",
+      "error": null,
+      "proposal": {
+        "cache": {
+          "enabled": true,
+          "mode": "exact",
+          "ttl_s": 60
+        }
+      },
+      "active_version": 1,
+      "passed": false,
+      "adapter": {
+        "name": "target-rag-agent",
+        "version": "1"
+      },
+      "baseline": {
+        "samples": 60,
+        "p50_ms": 180.964,
+        "p95_ms": 193.668,
+        "tokens_in": 4324,
+        "tokens_out": 3963,
+        "total_tokens": 8287,
+        "tokens_per_completed_task": 138.11666666666667,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "candidate": {
+        "samples": 60,
+        "p50_ms": 180.964,
+        "p95_ms": 193.668,
+        "tokens_in": 4324,
+        "tokens_out": 3963,
+        "total_tokens": 8287,
+        "tokens_per_completed_task": 138.11666666666667,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "quality": {
+        "baseline": {
+          "correct": 60,
+          "total": 60,
+          "rate": 1.0
+        },
+        "candidate": {
+          "correct": 60,
+          "total": 60,
+          "rate": 1.0
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_count",
+          "passed": true,
+          "explanation": "Both runs must complete the required workload."
+        },
+        {
+          "name": "quality",
+          "passed": true,
+          "explanation": "Every candidate output must match the expected arithmetic or pinned fixture result."
+        },
+        {
+          "name": "completion",
+          "passed": true,
+          "explanation": "Candidate completion must remain within the permitted drop."
+        },
+        {
+          "name": "runtime_limits",
+          "passed": true,
+          "explanation": "Candidate iterations, tokens, retries and fallback must respect its configuration."
+        },
+        {
+          "name": "latency",
+          "passed": false,
+          "explanation": "Candidate p95 must improve by the configured fraction from a nonzero baseline."
+        },
+        {
+          "name": "cache_hit_rate",
+          "passed": false,
+          "explanation": "Caching interventions require the configured cache hit rate."
+        }
+      ]
+    },
+    {
+      "scenario": "rollback_shift",
+      "replay_status": "COMPLETED",
+      "error": null,
+      "proposal": {
+        "cache": {
+          "enabled": true,
+          "mode": "exact",
+          "ttl_s": 60
+        }
+      },
+      "active_version": 1,
+      "passed": false,
+      "adapter": {
+        "name": "target-rag-agent",
+        "version": "1"
+      },
+      "baseline": {
+        "samples": 60,
+        "p50_ms": 175.472,
+        "p95_ms": 176.469,
+        "tokens_in": 3827,
+        "tokens_out": 3776,
+        "total_tokens": 7603,
+        "tokens_per_completed_task": 126.71666666666667,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "candidate": {
+        "samples": 60,
+        "p50_ms": 0.01,
+        "p95_ms": 97.448,
+        "tokens_in": 268,
+        "tokens_out": 263,
+        "total_tokens": 531,
+        "tokens_per_completed_task": 8.85,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.9333333333333333,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "quality": {
+        "baseline": {
+          "correct": 43,
+          "total": 60,
+          "rate": 0.7166666666666667
+        },
+        "candidate": {
+          "correct": 43,
+          "total": 60,
+          "rate": 0.7166666666666667
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_count",
+          "passed": true,
+          "explanation": "Both runs must complete the required workload."
+        },
+        {
+          "name": "quality",
+          "passed": false,
+          "explanation": "Every candidate output must match the expected arithmetic or pinned fixture result."
+        },
+        {
+          "name": "completion",
+          "passed": true,
+          "explanation": "Candidate completion must remain within the permitted drop."
+        },
+        {
+          "name": "runtime_limits",
+          "passed": true,
+          "explanation": "Candidate iterations, tokens, retries and fallback must respect its configuration."
+        },
+        {
+          "name": "latency",
+          "passed": true,
+          "explanation": "Candidate p95 must improve by the configured fraction from a nonzero baseline."
+        },
+        {
+          "name": "cache_hit_rate",
+          "passed": true,
+          "explanation": "Caching interventions require the configured cache hit rate."
+        }
+      ]
+    },
+    {
+      "scenario": "runaway_loop",
+      "replay_status": "COMPLETED",
+      "error": null,
+      "proposal": {
+        "agent": {
+          "max_iterations": 2,
+          "token_budget": 1024
+        }
+      },
+      "active_version": 1,
+      "passed": false,
+      "adapter": {
+        "name": "target-rag-agent",
+        "version": "1"
+      },
+      "baseline": {
+        "samples": 60,
+        "p50_ms": 269.925,
+        "p95_ms": 285.353,
+        "tokens_in": 11384,
+        "tokens_out": 3603,
+        "total_tokens": 14987,
+        "tokens_per_completed_task": null,
+        "success_rate": 0.0,
+        "completion_rate": 0.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "candidate": {
+        "samples": 60,
+        "p50_ms": 177.478,
+        "p95_ms": 194.104,
+        "tokens_in": 6147,
+        "tokens_out": 2402,
+        "total_tokens": 8549,
+        "tokens_per_completed_task": null,
+        "success_rate": 0.0,
+        "completion_rate": 0.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "quality": {
+        "baseline": {
+          "correct": 0,
+          "total": 60,
+          "rate": 0.0
+        },
+        "candidate": {
+          "correct": 0,
+          "total": 60,
+          "rate": 0.0
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_count",
+          "passed": true,
+          "explanation": "Both runs must complete the required workload."
+        },
+        {
+          "name": "quality",
+          "passed": false,
+          "explanation": "Every candidate output must match the expected arithmetic or pinned fixture result."
+        },
+        {
+          "name": "completion",
+          "passed": true,
+          "explanation": "Candidate completion must remain within the permitted drop."
+        },
+        {
+          "name": "runtime_limits",
+          "passed": true,
+          "explanation": "Candidate iterations, tokens, retries and fallback must respect its configuration."
+        },
+        {
+          "name": "token_reduction",
+          "passed": false,
+          "explanation": "Tokens per completed task must improve by the configured fraction from a nonzero baseline."
+        }
+      ]
+    },
+    {
+      "scenario": "ratelimit_retry",
+      "replay_status": "COMPLETED",
+      "error": null,
+      "proposal": {
+        "retry": {
+          "max_attempts": 2,
+          "backoff_ms": 500
+        },
+        "provider": {
+          "primary": "mock",
+          "fallback": "anthropic"
+        }
+      },
+      "active_version": 1,
+      "passed": true,
+      "adapter": {
+        "name": "target-rag-agent",
+        "version": "1"
+      },
+      "baseline": {
+        "samples": 60,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "tokens_in": 72,
+        "tokens_out": 67,
+        "total_tokens": 139,
+        "tokens_per_completed_task": 139.0,
+        "success_rate": 0.016666666666666666,
+        "completion_rate": 0.016666666666666666,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.9833333333333333,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "candidate": {
+        "samples": 60,
+        "p50_ms": 500.0,
+        "p95_ms": 581.544,
+        "tokens_in": 248,
+        "tokens_out": 232,
+        "total_tokens": 480,
+        "tokens_per_completed_task": 8.0,
+        "success_rate": 1.0,
+        "completion_rate": 1.0,
+        "cache_hit_rate": 0.0,
+        "rate_limit_frequency": 0.0,
+        "known_cost_percentage": 0.0,
+        "estimated_request_cost": null,
+        "estimated_aggregate_cost": null,
+        "cost_per_completed_task": null
+      },
+      "quality": {
+        "baseline": {
+          "correct": 1,
+          "total": 60,
+          "rate": 0.016666666666666666
+        },
+        "candidate": {
+          "correct": 60,
+          "total": 60,
+          "rate": 1.0
+        }
+      },
+      "gates": [
+        {
+          "name": "sample_count",
+          "passed": true,
+          "explanation": "Both runs must complete the required workload."
+        },
+        {
+          "name": "quality",
+          "passed": true,
+          "explanation": "Every candidate output must match the expected arithmetic or pinned fixture result."
+        },
+        {
+          "name": "completion",
+          "passed": true,
+          "explanation": "Candidate completion must remain within the permitted drop."
+        },
+        {
+          "name": "runtime_limits",
+          "passed": true,
+          "explanation": "Candidate iterations, tokens, retries and fallback must respect its configuration."
+        },
+        {
+          "name": "provider_success",
+          "passed": true,
+          "explanation": "Candidate success rate must meet the target and exceed the baseline."
+        }
+      ]
+    }
+  ]
+}

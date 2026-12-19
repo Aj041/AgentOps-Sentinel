@@ -127,10 +127,19 @@ class DemoInput(StrictModel):
     right: Operand
 
 
+class RagInput(StrictModel):
+    task: Literal["rag"]
+    corpus_version: Literal["sentinel-synthetic-v1"]
+    fixture_id: str = Field(pattern=r"^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+
+
+ReplayInput = Annotated[DemoInput | RagInput, Field(discriminator="task")]
+
+
 class ReplayCreated(StrictModel):
     replay_case_id: Id
 
 
 class Replay(ReplayCreated):
     app_id: Id
-    input: DemoInput
+    input: ReplayInput

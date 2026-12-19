@@ -70,11 +70,7 @@ def test_failed_replay_and_concurrent_approval(db, account, examples, monkeypatc
     assert failed["report"]["passed"] is False
     with pytest.raises(Conflict):
         decide(db, account.app_id, incident, investigation, failed["replay_id"], "approve", "operator")
-    incident, investigation, ids = prepare(db, account, examples, category="runaway")
-    # This test needs a passing latency gate, use a different grouping context for the second incident.
-    with db.connect(write=True) as conn:
-        conn.execute("UPDATE incidents SET category='latency', context='second' WHERE app_id=? AND incident_id=?",
-                     (account.app_id, incident))
+    incident, investigation, ids = prepare(db, account, examples)
     passed = asyncio.run(execute(db, account.app_id, incident, investigation, ids*13, SyntheticAdapter()))
     assert passed["report"]["passed"]
     def approval(_):

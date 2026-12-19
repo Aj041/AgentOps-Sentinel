@@ -3,7 +3,7 @@ from typing import Literal, Protocol, Self
 
 from pydantic import Field, model_validator
 
-from sentinel.models import DemoInput, Settings, StrictModel
+from sentinel.models import ReplayInput, Settings, StrictModel
 
 
 class Result(StrictModel):
@@ -49,6 +49,14 @@ class Policy(StrictModel):
         return self
 
 
+class TargetResult(Result):
+    answer_hash: str | None
+    quality_passed: bool
+    total_attempts: int = Field(ge=1, le=100)
+    usage_source: Literal["mock_estimate", "cache_hit"]
+    clock_type: Literal["virtual", "monotonic"]
+
+
 class Adapter(Protocol):
     mode: Literal["mock", "real"]
     name: str
@@ -56,5 +64,5 @@ class Adapter(Protocol):
 
     def new_context(self) -> object: ...
 
-    async def execute(self, case: DemoInput, config: Settings, fixtures: dict,
+    async def execute(self, case: ReplayInput, config: Settings, fixtures: dict,
                       context: object) -> Result: ...

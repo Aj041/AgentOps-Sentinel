@@ -57,7 +57,7 @@ def start(store: Store, app_id: str, incident_id: str, provider: str, model: str
                    (app_id, incident_id))
         db.execute("""INSERT INTO incident_timeline(app_id,incident_id,timestamp,event_type,details)
                    VALUES (?,?,?,'transition',?)""", (app_id, incident_id, now,
-                   json.dumps({"from": "DETECTED", "to": "INVESTIGATING"})))
+                   json.dumps({"from": "DETECTED", "to": "INVESTIGATING", "investigation_id": investigation_id})))
     return investigation_id
 
 
