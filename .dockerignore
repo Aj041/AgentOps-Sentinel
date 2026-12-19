@@ -1,12 +1,20 @@
 # Deny-by-default build context: keep the Docker image minimal and secret-free.
 *
 
-# Allow runtime requirements and all nested backend packages + runbooks.
+# Allow runtime requirements, nested backend packages, target replay adapter, client, and fixture catalog.
 !requirements.txt
 !sentinel/
 !sentinel/**
+!client/
+!client/*.py
+!target_app/
+!target_app/*.py
+!bench/
+!bench/fixtures/
+!bench/fixtures/*.json
 
-# Explicitly exclude caches, compiled bytecode, secrets, and local DB artifacts.
+# Explicitly exclude tests, caches, compiled bytecode, secrets, and local DB artifacts.
+**/tests/
 **/__pycache__/
 **/*.py[cod]
 **/.pytest_cache/

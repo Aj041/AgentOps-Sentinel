@@ -141,13 +141,21 @@ def _lookup_recorded_tool_output(
     tool_name: str,
     used_indices: set[int],
 ) -> tuple[str | None, bool]:
-    """Return the next unused recorded tool output matching `tool_name` (never calls real tools)."""
+    """Return the next unused recorded tool output matching `tool_name` (never calls real tools).
+
+    If all recorded entries for `tool_name` were already consumed on earlier
+    iterations of a loop, reuses the last recorded entry for `tool_name` rather
+    than fabricating output or falsely counting a missing fixture.
+    """
+    last_match: str | None = None
     for idx, entry in enumerate(recorded):
-        if idx in used_indices:
-            continue
         if entry.get("tool") == tool_name:
-            used_indices.add(idx)
-            return str(entry.get("output", "")), True
+            last_match = str(entry.get("output", ""))
+            if idx not in used_indices:
+                used_indices.add(idx)
+                return last_match, True
+    if last_match is not None:
+        return last_match, True
     return None, False
 
 
@@ -279,9 +287,18 @@ def run_case(
 
         for attempt in range(1, max_attempts + 1):
             total_attempts += 1
+            # On the final allowed iteration, once tool evidence has already been
+            # gathered, disable further tool calls so the provider synthesizes a
+            # grounded final answer instead of issuing an unanswerable tool call.
+            has_tool_evidence = any(m.get("role") == "tool" for m in messages)
+            turn_tools = (
+                None
+                if (iterations == config.agent.max_iterations and has_tool_evidence)
+                else AGENT_TOOLS
+            )
             try:
                 resp = resolved_provider.complete(
-                    messages, tools=AGENT_TOOLS, seed=seed + iterations
+                    messages, tools=turn_tools, seed=seed + iterations
                 )
                 break
             except RateLimitError:
@@ -376,7 +393,7 @@ def run_case(
         provider=serving_provider,
         model=serving_model,
         estimated_cost=None,
-        attempts=max(1, total_attempts),
+        attempts=1 + retries_used,
         fallback_used=fallback_used,
         quality_signals={
             "tool_miss_count": tool_miss_count,

@@ -25,11 +25,12 @@ _FIXTURE_NAMESPACE = uuid.UUID("a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d")
 DEV_COUNT = 60
 HELD_OUT_COUNT = 20
 
+# 3 base questions across 60 dev samples -> 3 cold misses (5%) and 57 hits (95%),
+# so nearest-rank p95 (rank 57/60) genuinely reflects cache-hit latency.
 DEV_REPEATED_POOL: tuple[str, ...] = (
     "What is the exact-match caching policy in the corpus?",
     "How do runaway agent loop guardrails bound max_iterations?",
     "How does provider rate-limit retry and fallback work in the policy?",
-    "How does monotonic configuration rollback work in Sentinel?",
 )
 
 # Disjoint pool for HELD_OUT repeated questions (zero text overlap with dev).

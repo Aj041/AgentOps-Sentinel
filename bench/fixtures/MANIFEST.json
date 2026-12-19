@@ -34,7 +34,7 @@
       "count": 60,
       "kind": "repeated_questions",
       "seed": 1001,
-      "sha256": "79673b26b72eaf6342b5c323a5bf232945bb960daf04dd1caa66b8e7523e6fc1",
+      "sha256": "d7156261f351f3c26a105ad53fd50cd99cfec796075768383da752a9ed7273a0",
       "split": "dev"
     },
     "repeated_questions_HELD_OUT.json": {
@@ -59,7 +59,7 @@
       "split": "held_out"
     }
   },
-  "generated_date": "2026-12-18",
+  "generated_date": "2026-12-19",
   "schema_version": "1",
   "seeds": {
     "dev": {

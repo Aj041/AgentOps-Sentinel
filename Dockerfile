@@ -11,8 +11,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
-# Copy backend package (including nested detectors, orchestrator, and runbooks).
+# Copy backend package (nested detectors, orchestrator, runbooks, replay, remediation)
+# plus client/, target_app/, and bench/fixtures/ required by TargetAdapterBridge.
 COPY sentinel/ ./sentinel/
+COPY client/ ./client/
+COPY target_app/ ./target_app/
+COPY bench/fixtures/ ./bench/fixtures/
 
 # Create a persistent data directory owned by non-root UID/GID 10001 for SQLite + WAL/SHM.
 RUN mkdir -p /app/data && chown -R 10001:10001 /app/data

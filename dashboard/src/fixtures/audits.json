@@ -1,0 +1,42 @@
+[
+  {
+    "id": "aud-1",
+    "kind": "transition",
+    "actor": "detector",
+    "timestamp": "2026-12-18T13:53:26Z",
+    "reason": "p95 latency exceeded 50% above baseline",
+    "details": { "from": null, "to": "DETECTED" }
+  },
+  {
+    "id": "aud-2",
+    "kind": "approval",
+    "actor": "bench-harness",
+    "timestamp": "2026-12-18T13:53:28Z",
+    "reason": "Operator approved replay-verified cache proposal",
+    "details": { "expected_active_version": 1, "token": "[REDACTED]" }
+  },
+  {
+    "id": "aud-3",
+    "kind": "apply",
+    "actor": "remediation-engine",
+    "timestamp": "2026-12-18T13:53:28Z",
+    "reason": "Published config v2 (cache.enabled=true)",
+    "details": { "applied_version": 2 }
+  },
+  {
+    "id": "aud-4",
+    "kind": "verification",
+    "actor": "live-verifier",
+    "timestamp": "2026-12-18T13:53:32Z",
+    "reason": "Observed cache hit rate 3.3% below 40% target across 60 v2 samples",
+    "details": { "verdict": "FAIL", "samples": 60 }
+  },
+  {
+    "id": "aud-5",
+    "kind": "rollback",
+    "actor": "live-verifier",
+    "timestamp": "2026-12-18T13:53:32Z",
+    "reason": "Automatic rollback created v3 restoring v1 settings",
+    "details": { "failed_version": 2, "new_version": 3 }
+  }
+]

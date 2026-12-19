@@ -114,6 +114,15 @@ _CORPUS_KEYWORDS = (
     "sentinel",
     "rag",
     "question",
+    "guardrail",
+    "guardrails",
+    "iteration",
+    "iterations",
+    "caching",
+    "retry",
+    "rollback",
+    "telemetry",
+    "replay",
 )
 
 

@@ -1,0 +1,2562 @@
+{
+  "data_source": "mock",
+  "fixtures_manifest_sha256": "559b561bb22d1084aa7c6b0e2202fd17602e98feaf58a5f7d42e57b0b0e3945d",
+  "generated_at": "2026-12-19T15:02:41.627852Z",
+  "git_commits": {
+    "backend": "unknown",
+    "frontend": "d40646f"
+  },
+  "p95_method": "nearest_rank (sorted(values)[ceil(0.95 * n) - 1]) \u2014 matches sentinel/detectors/engine.py:24 & sentinel/replay/verification.py:17",
+  "person1_crosscheck": [
+    {
+      "case": "latency_cache",
+      "discrepancy_note": "Person 1 export (d40646f) predated Phase 6A Priority 1-3 fixes (retrieval keywords, 3-question repeated pool, final-turn loop synthesis).",
+      "our_cache_hit_rate": 0.95,
+      "our_candidate_p95_ms": 0.01,
+      "our_replay_passed": true,
+      "person1_cache_hit_rate": 0.9333333333333333,
+      "person1_candidate_p95_ms": 97.448,
+      "person1_replay_passed": false,
+      "person1_revision": "d40646f"
+    },
+    {
+      "case": "runaway_loop",
+      "discrepancy_note": "Person 1 export (d40646f) predated Phase 6A Priority 1-3 fixes (retrieval keywords, 3-question repeated pool, final-turn loop synthesis).",
+      "our_cache_hit_rate": 0.0,
+      "our_candidate_p95_ms": 194.104,
+      "our_replay_passed": true,
+      "person1_cache_hit_rate": 0.0,
+      "person1_candidate_p95_ms": 194.104,
+      "person1_replay_passed": false,
+      "person1_revision": "d40646f"
+    },
+    {
+      "case": "ratelimit_retry",
+      "discrepancy_note": "None (verdicts agree)",
+      "our_cache_hit_rate": 0.0,
+      "our_candidate_p95_ms": 581.544,
+      "our_replay_passed": true,
+      "person1_cache_hit_rate": 0.0,
+      "person1_candidate_p95_ms": 581.544,
+      "person1_replay_passed": true,
+      "person1_revision": "d40646f"
+    },
+    {
+      "case": "rejection_unique",
+      "discrepancy_note": "None (verdicts agree)",
+      "our_cache_hit_rate": 0.0,
+      "our_candidate_p95_ms": 193.668,
+      "our_replay_passed": false,
+      "person1_cache_hit_rate": 0.0,
+      "person1_candidate_p95_ms": 193.668,
+      "person1_replay_passed": false,
+      "person1_revision": "d40646f"
+    },
+    {
+      "case": "rollback_shift",
+      "discrepancy_note": "Person 1 export (d40646f) predated Phase 6A Priority 1-3 fixes (retrieval keywords, 3-question repeated pool, final-turn loop synthesis).",
+      "our_cache_hit_rate": 0.95,
+      "our_candidate_p95_ms": 0.01,
+      "our_replay_passed": true,
+      "person1_cache_hit_rate": 0.9333333333333333,
+      "person1_candidate_p95_ms": 97.448,
+      "person1_replay_passed": false,
+      "person1_revision": "d40646f"
+    }
+  ],
+  "provider_label": "mock",
+  "repeats": 3,
+  "rows": [
+    {
+      "case": "latency_cache",
+      "data_source": "mock",
+      "expected_status": "RESOLVED",
+      "final_status": "RESOLVED",
+      "key_metric": "p95_improvement",
+      "live_after": {
+        "cache_hit_rate": 0.95,
+        "completion_rate": 1.0,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 7.683
+      },
+      "live_after_summary": "p95=0.01ms, cache=95.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.406,
+        "p95_ms": 189.421,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 160.117
+      },
+      "live_baseline_summary": "p95=189.421ms, cache=0.0%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 0.9999,
+        "median": 0.9999,
+        "min": 0.9999
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.95,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 236,
+        "tokens_out": 225,
+        "tokens_per_completed_task": 7.683333333333334,
+        "total_tokens": 461
+      },
+      "replay_after_summary": "p95=0.01ms, cache=95.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 175.472,
+        "p95_ms": 181.702,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 4922,
+        "tokens_out": 4685,
+        "tokens_per_completed_task": 160.11666666666667,
+        "total_tokens": 9607
+      },
+      "replay_baseline_summary": "p95=181.702ms, cache=0.0%",
+      "runs": [
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "a85fd9b0-2b45-4e1f-8462-a3c58d25b304",
+          "live_after": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 7.683
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.406,
+            "p95_ms": 189.421,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 160.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 175.472,
+            "p95_ms": 181.702,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4922,
+            "tokens_out": 4685,
+            "tokens_per_completed_task": 160.11666666666667,
+            "total_tokens": 9607
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 236,
+            "tokens_out": 225,
+            "tokens_per_completed_task": 7.683333333333334,
+            "total_tokens": 461
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "operator",
+          "seed": 1001
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "38967c6f-2182-437c-8736-8e25867a7edc",
+          "live_after": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 7.683
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.406,
+            "p95_ms": 189.421,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 160.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 175.472,
+            "p95_ms": 181.702,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4922,
+            "tokens_out": 4685,
+            "tokens_per_completed_task": 160.11666666666667,
+            "total_tokens": 9607
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 236,
+            "tokens_out": 225,
+            "tokens_per_completed_task": 7.683333333333334,
+            "total_tokens": 461
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "operator",
+          "seed": 1001
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "deba5f6a-1add-47ee-83dc-a83c56e435b1",
+          "live_after": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 7.683
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.406,
+            "p95_ms": 189.421,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 160.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 175.472,
+            "p95_ms": 181.702,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4922,
+            "tokens_out": 4685,
+            "tokens_per_completed_task": 160.11666666666667,
+            "total_tokens": 9607
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 236,
+            "tokens_out": 225,
+            "tokens_per_completed_task": 7.683333333333334,
+            "total_tokens": 461
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "operator",
+          "seed": 1001
+        }
+      ],
+      "seed": 1001,
+      "split": "dev",
+      "target": "p95 >= 30% drop & cache >= 40% & quality >= 98%"
+    },
+    {
+      "case": "runaway_loop",
+      "data_source": "mock",
+      "expected_status": "RESOLVED",
+      "final_status": "ROLLED_BACK",
+      "key_metric": "token_reduction",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.0,
+        "p50_ms": 179.251,
+        "p95_ms": 193.012,
+        "quality_rate": 0.0,
+        "samples": 60,
+        "success_rate": 0.0,
+        "tokens_per_completed_task": null
+      },
+      "live_after_summary": "tok/task=unknown, comp=0.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.0,
+        "p50_ms": 718.853,
+        "p95_ms": 746.766,
+        "quality_rate": 0.0,
+        "samples": 60,
+        "success_rate": 0.0,
+        "tokens_per_completed_task": null
+      },
+      "live_baseline_summary": "tok/task=unknown, comp=0.0%",
+      "observed_vs_target": "FAIL",
+      "repeat_spread": {
+        "max": 0.4692,
+        "median": 0.4692,
+        "min": 0.4692
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 177.478,
+        "p95_ms": 194.104,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 6147,
+        "tokens_out": 5777,
+        "tokens_per_completed_task": 198.73333333333332,
+        "total_tokens": 11924
+      },
+      "replay_after_summary": "tok/task=198.73333333333332, comp=100.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 268.836,
+        "p95_ms": 284.947,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 15488,
+        "tokens_out": 6978,
+        "tokens_per_completed_task": 374.43333333333334,
+        "total_tokens": 22466
+      },
+      "replay_baseline_summary": "tok/task=374.43333333333334, comp=100.0%",
+      "runs": [
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "c8dc631a-0045-43e3-8e16-21de2f6e72c2",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 179.251,
+            "p95_ms": 193.012,
+            "quality_rate": 0.0,
+            "samples": 60,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 718.853,
+            "p95_ms": 746.766,
+            "quality_rate": 0.0,
+            "samples": 60,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 268.836,
+            "p95_ms": 284.947,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 15488,
+            "tokens_out": 6978,
+            "tokens_per_completed_task": 374.43333333333334,
+            "total_tokens": 22466
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 177.478,
+            "p95_ms": 194.104,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 6147,
+            "tokens_out": 5777,
+            "tokens_per_completed_task": 198.73333333333332,
+            "total_tokens": 11924
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 1003
+        },
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "9f594683-cca0-4c4f-b55c-5b49cc45dd26",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 179.251,
+            "p95_ms": 193.012,
+            "quality_rate": 0.0,
+            "samples": 60,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 718.853,
+            "p95_ms": 746.766,
+            "quality_rate": 0.0,
+            "samples": 60,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 268.836,
+            "p95_ms": 284.947,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 15488,
+            "tokens_out": 6978,
+            "tokens_per_completed_task": 374.43333333333334,
+            "total_tokens": 22466
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 177.478,
+            "p95_ms": 194.104,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 6147,
+            "tokens_out": 5777,
+            "tokens_per_completed_task": 198.73333333333332,
+            "total_tokens": 11924
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 1003
+        },
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "6b807176-8f20-45a9-98f7-8c7a6b625225",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 179.251,
+            "p95_ms": 193.012,
+            "quality_rate": 0.0,
+            "samples": 60,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 718.853,
+            "p95_ms": 746.766,
+            "quality_rate": 0.0,
+            "samples": 60,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 268.836,
+            "p95_ms": 284.947,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 15488,
+            "tokens_out": 6978,
+            "tokens_per_completed_task": 374.43333333333334,
+            "total_tokens": 22466
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 177.478,
+            "p95_ms": 194.104,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 6147,
+            "tokens_out": 5777,
+            "tokens_per_completed_task": 198.73333333333332,
+            "total_tokens": 11924
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 1003
+        }
+      ],
+      "seed": 1003,
+      "split": "dev",
+      "target": "tokens/completed >= 25% drop & quality >= 98%"
+    },
+    {
+      "case": "ratelimit_retry",
+      "data_source": "mock",
+      "expected_status": "RESOLVED",
+      "final_status": "RESOLVED",
+      "key_metric": "success_rate",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 500.0,
+        "p95_ms": 585.665,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 8.0
+      },
+      "live_after_summary": "succ=100.0%, qual=100.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.0167,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "quality_rate": 0.0167,
+        "samples": 60,
+        "success_rate": 0.0167,
+        "tokens_per_completed_task": 106.0
+      },
+      "live_baseline_summary": "succ=1.7%, qual=1.7%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 1.0,
+        "median": 1.0,
+        "min": 1.0
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 500.0,
+        "p95_ms": 581.544,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 248,
+        "tokens_out": 232,
+        "tokens_per_completed_task": 8.0,
+        "total_tokens": 480
+      },
+      "replay_after_summary": "succ=100.0%, qual=unknown",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.016666666666666666,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "rate_limit_frequency": 0.9833333333333333,
+        "samples": 60,
+        "success_rate": 0.016666666666666666,
+        "tokens_in": 72,
+        "tokens_out": 67,
+        "tokens_per_completed_task": 139.0,
+        "total_tokens": 139
+      },
+      "replay_baseline_summary": "succ=1.7%, qual=unknown",
+      "runs": [
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "9b276ef3-4585-439d-b1b7-c2347e31d015",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 585.665,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 8.0
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0167,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "quality_rate": 0.0167,
+            "samples": 60,
+            "success_rate": 0.0167,
+            "tokens_per_completed_task": 106.0
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.016666666666666666,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.9833333333333333,
+            "samples": 60,
+            "success_rate": 0.016666666666666666,
+            "tokens_in": 72,
+            "tokens_out": 67,
+            "tokens_per_completed_task": 139.0,
+            "total_tokens": 139
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 500.0,
+            "p95_ms": 581.544,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 248,
+            "tokens_out": 232,
+            "tokens_per_completed_task": 8.0,
+            "total_tokens": 480
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "operator",
+          "seed": 1004
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "cafa1bf4-0490-4d1a-8078-5cd9641db8a7",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 585.665,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 8.0
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0167,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "quality_rate": 0.0167,
+            "samples": 60,
+            "success_rate": 0.0167,
+            "tokens_per_completed_task": 106.0
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.016666666666666666,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.9833333333333333,
+            "samples": 60,
+            "success_rate": 0.016666666666666666,
+            "tokens_in": 72,
+            "tokens_out": 67,
+            "tokens_per_completed_task": 139.0,
+            "total_tokens": 139
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 500.0,
+            "p95_ms": 581.544,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 248,
+            "tokens_out": 232,
+            "tokens_per_completed_task": 8.0,
+            "total_tokens": 480
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "operator",
+          "seed": 1004
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "ee04b720-7f90-47ea-bc26-db01f192a6bd",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 585.665,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 8.0
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0167,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "quality_rate": 0.0167,
+            "samples": 60,
+            "success_rate": 0.0167,
+            "tokens_per_completed_task": 106.0
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.016666666666666666,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.9833333333333333,
+            "samples": 60,
+            "success_rate": 0.016666666666666666,
+            "tokens_in": 72,
+            "tokens_out": 67,
+            "tokens_per_completed_task": 139.0,
+            "total_tokens": 139
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 500.0,
+            "p95_ms": 581.544,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 248,
+            "tokens_out": 232,
+            "tokens_per_completed_task": 8.0,
+            "total_tokens": 480
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "operator",
+          "seed": 1004
+        }
+      ],
+      "seed": 1004,
+      "split": "dev",
+      "target": "success >= 98% & quality >= 98%"
+    },
+    {
+      "case": "rejection_unique",
+      "data_source": "mock",
+      "expected_status": "REJECTED",
+      "final_status": "REJECTED",
+      "key_metric": "cache_hit_rate",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.128,
+        "p95_ms": 194.848,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 138.117
+      },
+      "live_after_summary": "p95=194.848ms, cache=0.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.128,
+        "p95_ms": 194.848,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 138.117
+      },
+      "live_baseline_summary": "p95=194.848ms, cache=0.0%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 180.964,
+        "p95_ms": 193.668,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 4324,
+        "tokens_out": 3963,
+        "tokens_per_completed_task": 138.11666666666667,
+        "total_tokens": 8287
+      },
+      "replay_after_summary": "p95=193.668ms, cache=0.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 180.964,
+        "p95_ms": 193.668,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 4324,
+        "tokens_out": 3963,
+        "tokens_per_completed_task": 138.11666666666667,
+        "total_tokens": 8287
+      },
+      "replay_baseline_summary": "p95=193.668ms, cache=0.0%",
+      "runs": [
+        {
+          "active_version": 1,
+          "config_versions": [
+            1
+          ],
+          "final_status": "REJECTED",
+          "incident_id": "789e80e7-ebf1-47b4-b8c7-cc081c25103a",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 180.964,
+            "p95_ms": 193.668,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4324,
+            "tokens_out": 3963,
+            "tokens_per_completed_task": 138.11666666666667,
+            "total_tokens": 8287
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 180.964,
+            "p95_ms": 193.668,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4324,
+            "tokens_out": 3963,
+            "tokens_per_completed_task": 138.11666666666667,
+            "total_tokens": 8287
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 1002
+        },
+        {
+          "active_version": 1,
+          "config_versions": [
+            1
+          ],
+          "final_status": "REJECTED",
+          "incident_id": "865fcbe3-c900-4d9e-917c-1fa807082dbc",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 180.964,
+            "p95_ms": 193.668,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4324,
+            "tokens_out": 3963,
+            "tokens_per_completed_task": 138.11666666666667,
+            "total_tokens": 8287
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 180.964,
+            "p95_ms": 193.668,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4324,
+            "tokens_out": 3963,
+            "tokens_per_completed_task": 138.11666666666667,
+            "total_tokens": 8287
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 1002
+        },
+        {
+          "active_version": 1,
+          "config_versions": [
+            1
+          ],
+          "final_status": "REJECTED",
+          "incident_id": "6a5c84c2-fa5a-4374-8aaa-42526ca9121e",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 180.964,
+            "p95_ms": 193.668,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4324,
+            "tokens_out": 3963,
+            "tokens_per_completed_task": 138.11666666666667,
+            "total_tokens": 8287
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 180.964,
+            "p95_ms": 193.668,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4324,
+            "tokens_out": 3963,
+            "tokens_per_completed_task": 138.11666666666667,
+            "total_tokens": 8287
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 1002
+        }
+      ],
+      "seed": 1002,
+      "split": "dev",
+      "target": "REJECTED & config unchanged (v1)"
+    },
+    {
+      "case": "rollback_shift",
+      "data_source": "mock",
+      "expected_status": "ROLLED_BACK",
+      "final_status": "ROLLED_BACK",
+      "key_metric": "live_cache_hit_rate_after_shift",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.128,
+        "p95_ms": 194.848,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 138.117
+      },
+      "live_after_summary": "p95=194.848ms, cache=0.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.406,
+        "p95_ms": 189.421,
+        "quality_rate": 1.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 160.117
+      },
+      "live_baseline_summary": "p95=189.421ms, cache=0.0%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.95,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 0.01,
+        "p95_ms": 0.01,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 236,
+        "tokens_out": 225,
+        "tokens_per_completed_task": 7.683333333333334,
+        "total_tokens": 461
+      },
+      "replay_after_summary": "p95=0.01ms, cache=95.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "cost_per_completed_task": null,
+        "estimated_aggregate_cost": null,
+        "estimated_request_cost": null,
+        "known_cost_percentage": 0.0,
+        "p50_ms": 175.472,
+        "p95_ms": 181.702,
+        "rate_limit_frequency": 0.0,
+        "samples": 60,
+        "success_rate": 1.0,
+        "tokens_in": 4922,
+        "tokens_out": 4685,
+        "tokens_per_completed_task": 160.11666666666667,
+        "total_tokens": 9607
+      },
+      "replay_baseline_summary": "p95=181.702ms, cache=0.0%",
+      "runs": [
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "6be8c017-aa34-41c0-b678-6f9f827885a7",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.406,
+            "p95_ms": 189.421,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 160.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 175.472,
+            "p95_ms": 181.702,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4922,
+            "tokens_out": 4685,
+            "tokens_per_completed_task": 160.11666666666667,
+            "total_tokens": 9607
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 236,
+            "tokens_out": 225,
+            "tokens_per_completed_task": 7.683333333333334,
+            "total_tokens": 461
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 1001
+        },
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "48fe5cc6-f443-45ab-8f4a-336aca3e4625",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.406,
+            "p95_ms": 189.421,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 160.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 175.472,
+            "p95_ms": 181.702,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4922,
+            "tokens_out": 4685,
+            "tokens_per_completed_task": 160.11666666666667,
+            "total_tokens": 9607
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 236,
+            "tokens_out": 225,
+            "tokens_per_completed_task": 7.683333333333334,
+            "total_tokens": 461
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 1001
+        },
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "4fe5f515-37a4-4a19-981f-b44550ea002d",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.128,
+            "p95_ms": 194.848,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 138.117
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.406,
+            "p95_ms": 189.421,
+            "quality_rate": 1.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 160.117
+          },
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 175.472,
+            "p95_ms": 181.702,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 4922,
+            "tokens_out": 4685,
+            "tokens_per_completed_task": 160.11666666666667,
+            "total_tokens": 9607
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.95,
+            "completion_rate": 1.0,
+            "cost_per_completed_task": null,
+            "estimated_aggregate_cost": null,
+            "estimated_request_cost": null,
+            "known_cost_percentage": 0.0,
+            "p50_ms": 0.01,
+            "p95_ms": 0.01,
+            "rate_limit_frequency": 0.0,
+            "samples": 60,
+            "success_rate": 1.0,
+            "tokens_in": 236,
+            "tokens_out": 225,
+            "tokens_per_completed_task": 7.683333333333334,
+            "total_tokens": 461
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 1001
+        }
+      ],
+      "seed": 1001,
+      "split": "dev",
+      "target": "replay PASS -> shift -> ROLLED_BACK (v3)"
+    },
+    {
+      "case": "latency_cache",
+      "data_source": "mock",
+      "expected_status": "RESOLVED",
+      "final_status": "FAILED_GATE",
+      "key_metric": "p95_improvement",
+      "live_after": {
+        "cache_hit_rate": 0.8,
+        "completion_rate": 1.0,
+        "p50_ms": 0.01,
+        "p95_ms": 181.693,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 30.45
+      },
+      "live_after_summary": "p95=181.693ms, cache=80.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 181.693,
+        "p95_ms": 182.776,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 152.05
+      },
+      "live_baseline_summary": "p95=182.776ms, cache=0.0%",
+      "observed_vs_target": "FAIL",
+      "repeat_spread": {
+        "max": 0.027,
+        "median": 0.027,
+        "min": 0.027
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.8,
+        "completion_rate": 1.0,
+        "p50_ms": 0.01,
+        "p95_ms": 183.911,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 30.45
+      },
+      "replay_after_summary": "p95=183.911ms, cache=80.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 183.911,
+        "p95_ms": 189.022,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 152.05
+      },
+      "replay_baseline_summary": "p95=189.022ms, cache=0.0%",
+      "runs": [
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "FAILED_GATE",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 181.693,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 181.693,
+            "p95_ms": 182.776,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 183.911,
+            "p95_ms": 189.022,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 183.911,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9001
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "FAILED_GATE",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 181.693,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 181.693,
+            "p95_ms": 182.776,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 183.911,
+            "p95_ms": 189.022,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 183.911,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9001
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "FAILED_GATE",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 181.693,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 181.693,
+            "p95_ms": 182.776,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 183.911,
+            "p95_ms": 189.022,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 183.911,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9001
+        }
+      ],
+      "seed": 9001,
+      "split": "held_out",
+      "target": "p95 >= 30% drop & cache >= 40% & quality >= 98%"
+    },
+    {
+      "case": "runaway_loop",
+      "data_source": "mock",
+      "expected_status": "RESOLVED",
+      "final_status": "FAILED_GATE",
+      "key_metric": "token_reduction",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.0,
+        "p50_ms": 179.996,
+        "p95_ms": 192.269,
+        "quality_rate": 0.0,
+        "samples": 20,
+        "success_rate": 0.0,
+        "tokens_per_completed_task": null
+      },
+      "live_after_summary": "tok/task=unknown, comp=0.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.0,
+        "p50_ms": 727.882,
+        "p95_ms": 748.077,
+        "quality_rate": 0.0,
+        "samples": 20,
+        "success_rate": 0.0,
+        "tokens_per_completed_task": null
+      },
+      "live_baseline_summary": "tok/task=unknown, comp=0.0%",
+      "observed_vs_target": "FAIL",
+      "repeat_spread": {
+        "max": "unknown",
+        "median": "unknown",
+        "min": "unknown"
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 178.217,
+        "p95_ms": 194.538,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 201.25
+      },
+      "replay_after_summary": "tok/task=201.25, comp=100.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.0,
+        "p50_ms": 724.822,
+        "p95_ms": 743.4,
+        "quality_rate": 0.0,
+        "samples": 20,
+        "success_rate": 0.0,
+        "tokens_per_completed_task": null
+      },
+      "replay_baseline_summary": "tok/task=unknown, comp=0.0%",
+      "runs": [
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "FAILED_GATE",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 179.996,
+            "p95_ms": 192.269,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 727.882,
+            "p95_ms": 748.077,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 724.822,
+            "p95_ms": 743.4,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 178.217,
+            "p95_ms": 194.538,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 201.25
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9003
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "FAILED_GATE",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 179.996,
+            "p95_ms": 192.269,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 727.882,
+            "p95_ms": 748.077,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 724.822,
+            "p95_ms": 743.4,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 178.217,
+            "p95_ms": 194.538,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 201.25
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9003
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "FAILED_GATE",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 179.996,
+            "p95_ms": 192.269,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 727.882,
+            "p95_ms": 748.077,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.0,
+            "p50_ms": 724.822,
+            "p95_ms": 743.4,
+            "quality_rate": 0.0,
+            "samples": 20,
+            "success_rate": 0.0,
+            "tokens_per_completed_task": null
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 178.217,
+            "p95_ms": 194.538,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 201.25
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9003
+        }
+      ],
+      "seed": 9003,
+      "split": "held_out",
+      "target": "tokens/completed >= 25% drop & quality >= 98%"
+    },
+    {
+      "case": "ratelimit_retry",
+      "data_source": "mock",
+      "expected_status": "RESOLVED",
+      "final_status": "RESOLVED",
+      "key_metric": "success_rate",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 500.0,
+        "p95_ms": 500.0,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 6.8
+      },
+      "live_after_summary": "succ=100.0%, qual=100.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.05,
+        "p50_ms": 0.01,
+        "p95_ms": 88.439,
+        "quality_rate": 0.05,
+        "samples": 20,
+        "success_rate": 0.05,
+        "tokens_per_completed_task": 106.0
+      },
+      "live_baseline_summary": "succ=5.0%, qual=5.0%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 1.0,
+        "median": 1.0,
+        "min": 1.0
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 500.0,
+        "p95_ms": 500.0,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 6.8
+      },
+      "replay_after_summary": "succ=100.0%, qual=100.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 0.05,
+        "p50_ms": 0.01,
+        "p95_ms": 94.29,
+        "quality_rate": 0.05,
+        "samples": 20,
+        "success_rate": 0.05,
+        "tokens_per_completed_task": 106.0
+      },
+      "replay_baseline_summary": "succ=5.0%, qual=5.0%",
+      "runs": [
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 500.0,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 6.8
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.05,
+            "p50_ms": 0.01,
+            "p95_ms": 88.439,
+            "quality_rate": 0.05,
+            "samples": 20,
+            "success_rate": 0.05,
+            "tokens_per_completed_task": 106.0
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.05,
+            "p50_ms": 0.01,
+            "p95_ms": 94.29,
+            "quality_rate": 0.05,
+            "samples": 20,
+            "success_rate": 0.05,
+            "tokens_per_completed_task": 106.0
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 500.0,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 6.8
+          },
+          "replay_passed": true,
+          "rollback_applied_by": null,
+          "seed": 9004
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 500.0,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 6.8
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.05,
+            "p50_ms": 0.01,
+            "p95_ms": 88.439,
+            "quality_rate": 0.05,
+            "samples": 20,
+            "success_rate": 0.05,
+            "tokens_per_completed_task": 106.0
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.05,
+            "p50_ms": 0.01,
+            "p95_ms": 94.29,
+            "quality_rate": 0.05,
+            "samples": 20,
+            "success_rate": 0.05,
+            "tokens_per_completed_task": 106.0
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 500.0,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 6.8
+          },
+          "replay_passed": true,
+          "rollback_applied_by": null,
+          "seed": 9004
+        },
+        {
+          "active_version": 2,
+          "config_versions": [
+            1,
+            2
+          ],
+          "final_status": "RESOLVED",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 500.0,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 6.8
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.05,
+            "p50_ms": 0.01,
+            "p95_ms": 88.439,
+            "quality_rate": 0.05,
+            "samples": 20,
+            "success_rate": 0.05,
+            "tokens_per_completed_task": 106.0
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 0.05,
+            "p50_ms": 0.01,
+            "p95_ms": 94.29,
+            "quality_rate": 0.05,
+            "samples": 20,
+            "success_rate": 0.05,
+            "tokens_per_completed_task": 106.0
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 500.0,
+            "p95_ms": 500.0,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 6.8
+          },
+          "replay_passed": true,
+          "rollback_applied_by": null,
+          "seed": 9004
+        }
+      ],
+      "seed": 9004,
+      "split": "held_out",
+      "target": "success >= 98% & quality >= 98%"
+    },
+    {
+      "case": "rejection_unique",
+      "data_source": "mock",
+      "expected_status": "REJECTED",
+      "final_status": "REJECTED",
+      "key_metric": "cache_hit_rate",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.578,
+        "p95_ms": 192.284,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 144.25
+      },
+      "live_after_summary": "p95=192.284ms, cache=0.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.578,
+        "p95_ms": 192.284,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 144.25
+      },
+      "live_baseline_summary": "p95=192.284ms, cache=0.0%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 175.982,
+        "p95_ms": 189.218,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 144.25
+      },
+      "replay_after_summary": "p95=189.218ms, cache=0.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 175.982,
+        "p95_ms": 189.218,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 144.25
+      },
+      "replay_baseline_summary": "p95=189.218ms, cache=0.0%",
+      "runs": [
+        {
+          "active_version": 1,
+          "config_versions": [
+            1
+          ],
+          "final_status": "REJECTED",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 175.982,
+            "p95_ms": 189.218,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 175.982,
+            "p95_ms": 189.218,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9002
+        },
+        {
+          "active_version": 1,
+          "config_versions": [
+            1
+          ],
+          "final_status": "REJECTED",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 175.982,
+            "p95_ms": 189.218,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 175.982,
+            "p95_ms": 189.218,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9002
+        },
+        {
+          "active_version": 1,
+          "config_versions": [
+            1
+          ],
+          "final_status": "REJECTED",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 175.982,
+            "p95_ms": 189.218,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 175.982,
+            "p95_ms": 189.218,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "replay_passed": false,
+          "rollback_applied_by": null,
+          "seed": 9002
+        }
+      ],
+      "seed": 9002,
+      "split": "held_out",
+      "target": "REJECTED & config unchanged (v1)"
+    },
+    {
+      "case": "rollback_shift",
+      "data_source": "mock",
+      "expected_status": "ROLLED_BACK",
+      "final_status": "ROLLED_BACK",
+      "key_metric": "live_cache_hit_rate_after_shift",
+      "live_after": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 179.578,
+        "p95_ms": 192.284,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 144.25
+      },
+      "live_after_summary": "p95=192.284ms, cache=0.0%",
+      "live_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 181.693,
+        "p95_ms": 182.776,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 152.05
+      },
+      "live_baseline_summary": "p95=182.776ms, cache=0.0%",
+      "observed_vs_target": "PASS",
+      "repeat_spread": {
+        "max": 0.0,
+        "median": 0.0,
+        "min": 0.0
+      },
+      "repeats_agree": true,
+      "replay_after": {
+        "cache_hit_rate": 0.8,
+        "completion_rate": 1.0,
+        "p50_ms": 0.01,
+        "p95_ms": 183.911,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 30.45
+      },
+      "replay_after_summary": "p95=183.911ms, cache=80.0%",
+      "replay_baseline": {
+        "cache_hit_rate": 0.0,
+        "completion_rate": 1.0,
+        "p50_ms": 183.911,
+        "p95_ms": 189.022,
+        "quality_rate": 1.0,
+        "samples": 20,
+        "success_rate": 1.0,
+        "tokens_per_completed_task": 152.05
+      },
+      "replay_baseline_summary": "p95=189.022ms, cache=0.0%",
+      "runs": [
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 181.693,
+            "p95_ms": 182.776,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 183.911,
+            "p95_ms": 189.022,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 183.911,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 9001
+        },
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 181.693,
+            "p95_ms": 182.776,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 183.911,
+            "p95_ms": 189.022,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 183.911,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 9001
+        },
+        {
+          "active_version": 3,
+          "config_versions": [
+            1,
+            2,
+            3
+          ],
+          "final_status": "ROLLED_BACK",
+          "incident_id": "n/a (held-out offline evaluation; n=20 < policy_v1_min_samples=50)",
+          "live_after": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 179.578,
+            "p95_ms": 192.284,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 144.25
+          },
+          "live_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 181.693,
+            "p95_ms": 182.776,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "note": "Held-out split has 20 cases (< policy_v1_min_samples=50); evaluated with frozen TargetReplayAdapter & TargetAgent without tuning.",
+          "replay_baseline": {
+            "cache_hit_rate": 0.0,
+            "completion_rate": 1.0,
+            "p50_ms": 183.911,
+            "p95_ms": 189.022,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 152.05
+          },
+          "replay_candidate": {
+            "cache_hit_rate": 0.8,
+            "completion_rate": 1.0,
+            "p50_ms": 0.01,
+            "p95_ms": 183.911,
+            "quality_rate": 1.0,
+            "samples": 20,
+            "success_rate": 1.0,
+            "tokens_per_completed_task": 30.45
+          },
+          "replay_passed": true,
+          "rollback_applied_by": "rollback",
+          "seed": 9001
+        }
+      ],
+      "seed": 9001,
+      "split": "held_out",
+      "target": "replay PASS -> shift -> ROLLED_BACK (v3)"
+    }
+  ],
+  "thresholds_file": "/Users/sukruthasrigadde/stuff/AgentOps/bench/thresholds.yaml",
+  "thresholds_lock_commit": "origin/backend@31e1902",
+  "thresholds_sha256": "50d10fe52c02484f476495ebb9b2fd6c283a5a5709ecc2e6a4940efb6d4aebd6"
+}

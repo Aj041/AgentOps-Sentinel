@@ -1,0 +1,18 @@
+{
+  "run_id": "b8a7e568-2e26-4d5c-90af-a603f073b386",
+  "case": "ratelimit_retry",
+  "data_source": "mock",
+  "provider_label": "mock",
+  "seed": 42,
+  "started_at": "2026-12-18T14:09:50.833918Z",
+  "ended_at": "2026-12-18T14:09:51.448524Z",
+  "expected_final_status": "RESOLVED",
+  "final_incident_status": "PROPOSED",
+  "config_versions": [
+    1
+  ],
+  "llm_calls_used": 0,
+  "passed": false,
+  "owner_if_failed": "Person 1 (sentinel/orchestrator/provider.py)",
+  "failure_reason": "[STAGE=PROPOSAL] Backend mock investigator proposed ['cache'] instead of allowed ['provider', 'retry'] for category 'rate_limit'."
+}

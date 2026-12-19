@@ -1,0 +1,18 @@
+{
+  "run_id": "c82a3b02-8c07-462d-8c9d-7bb8d1ed2cc7",
+  "case": "rejection_unique",
+  "data_source": "mock",
+  "provider_label": "mock",
+  "seed": 42,
+  "started_at": "2026-12-18T14:09:52.666766Z",
+  "ended_at": "2026-12-18T14:09:53.485061Z",
+  "expected_final_status": "REJECTED",
+  "final_incident_status": "REJECTED",
+  "config_versions": [
+    1
+  ],
+  "llm_calls_used": 0,
+  "passed": true,
+  "owner_if_failed": null,
+  "failure_reason": null
+}

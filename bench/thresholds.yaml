@@ -1,0 +1,36 @@
+# Frozen benchmark thresholds & sample counts (LOCKED against origin/backend 31e1902).
+# Values represent policy v1 gates (NOT pre-claimed achieved results).
+# Do not modify after lock_commit without coordinating with Person 1.
+{
+  "schema_version": "1",
+  "lock_commit": "origin/backend@31e1902",
+  "sample_counts": {
+    "dev": 60,
+    "held_out": 20,
+    "policy_v1_min_samples": 50,
+    "policy_v1_max_samples": 200
+  },
+  "proposed_gates": {
+    "latency_cache": {
+      "p95_improvement_min": 0.30,
+      "cache_hit_rate_min": 0.40,
+      "completion_drop_max": 0.02
+    },
+    "runaway_loop": {
+      "token_reduction_min": 0.25,
+      "completion_drop_max": 0.02
+    },
+    "ratelimit_retry": {
+      "success_rate_min": 0.98,
+      "completion_drop_max": 0.02
+    },
+    "rejection_unique": {
+      "expected_replay_verdict": "REJECTED",
+      "expected_config_unchanged": true
+    },
+    "rollback_shift": {
+      "expected_final_status": "ROLLED_BACK",
+      "expected_rollback_applied_by": "rollback"
+    }
+  }
+}

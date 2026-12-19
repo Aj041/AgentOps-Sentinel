@@ -1,0 +1,18 @@
+{
+  "run_id": "2ec3cd66-8dc0-4d52-8a9b-b34a2d1246d7",
+  "case": "runaway_loop",
+  "data_source": "mock",
+  "provider_label": "mock",
+  "seed": 42,
+  "started_at": "2026-12-18T14:09:48.346359Z",
+  "ended_at": "2026-12-18T14:09:49.026708Z",
+  "expected_final_status": "RESOLVED",
+  "final_incident_status": "PROPOSED",
+  "config_versions": [
+    1
+  ],
+  "llm_calls_used": 0,
+  "passed": false,
+  "owner_if_failed": "Person 1 (sentinel/orchestrator/provider.py)",
+  "failure_reason": "[STAGE=PROPOSAL] Backend mock investigator proposed ['cache'] instead of allowed ['agent'] for category 'runaway'."
+}

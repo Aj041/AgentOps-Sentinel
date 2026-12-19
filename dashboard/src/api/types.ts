@@ -184,3 +184,94 @@ export interface ReplayReport {
   candidate_metrics: ReplayMetricSet;
   checks: ReplayPolicyCheck[];
 }
+
+export interface VerificationMetricRow {
+  name: string;
+  observed: number | string | null;
+  target: number | string;
+  passed: boolean | null;
+}
+
+export interface VerificationSeriesPoint {
+  label: string;
+  value: number;
+  config_version: number;
+}
+
+export interface RollbackDetails {
+  failed_version: number;
+  new_version: number;
+  restored_from_version: number;
+  restored_content: Record<string, unknown>;
+  reason: string;
+  rolled_back_at: string;
+}
+
+export interface VerificationReport {
+  remediation_id: string;
+  incident_id: string;
+  applied_version: number;
+  status: "VERIFYING" | "PASS" | "FAIL" | "INCONCLUSIVE";
+  samples_collected: number;
+  min_samples: number;
+  time_left_seconds: number | null;
+  workload_shift_suspected: boolean;
+  data_source: "MOCK" | "REAL";
+  metric_label: string;
+  metrics: VerificationMetricRow[];
+  metric_series: VerificationSeriesPoint[];
+  rollback: RollbackDetails | null;
+}
+
+export type AuditEntryKind =
+  | "transition"
+  | "approval"
+  | "apply"
+  | "verification"
+  | "rollback";
+
+export interface AuditEntry {
+  id: string;
+  kind: AuditEntryKind;
+  actor: string;
+  timestamp: string;
+  reason: string;
+  details: Record<string, unknown>;
+}
+
+export interface SelfMonitoringData {
+  detector_loop_last_run: string | null;
+  investigation_failures: number | null;
+  llm_budget_exhausted_count: number | null;
+  stage_timings_ms: Record<string, number | null> | null;
+}
+
+export interface SelfMonitoringStatus {
+  available: boolean;
+  status: string;
+  captured_at: string;
+  data: SelfMonitoringData | null;
+}
+
+export interface UsageByDataSourceRow {
+  data_source: string;
+  llm_calls: number | null;
+  tokens_in: number | null;
+  tokens_out: number | null;
+  estimated_cost: number | null;
+}
+
+export interface UsageSummaryStatus {
+  available: boolean;
+  status: string;
+  captured_at: string;
+  by_data_source: UsageByDataSourceRow[];
+}
+
+export interface EvidenceBundleResult {
+  status: number;
+  capturedAt: string | null;
+  filename: string | null;
+  payload: Record<string, unknown> | null;
+  error: string | null;
+}

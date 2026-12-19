@@ -1,18 +1,22 @@
 import type {
   ActiveConfig,
+  AuditEntry,
   DataSourceKind,
   Incident,
   IncidentState,
   IncidentTimelineEntry,
   InvestigationReport,
   ReplayReport,
+  VerificationReport,
 } from "../api/types";
+import { ApprovalControlsSection } from "../components/ApprovalControlsSection";
 import { DataSourceBadge } from "../components/DataSourceBadge";
 import { ExpandableText } from "../components/ExpandableText";
 import { FixtureBanner } from "../components/FixtureBanner";
 import { IncidentStatusChip } from "../components/IncidentStatusChip";
 import { InvestigationSection } from "../components/InvestigationSection";
 import { ReplayReportSection } from "../components/ReplayReportSection";
+import { VerificationAuditSection } from "../components/VerificationAuditSection";
 
 const MAIN_PATH: ReadonlyArray<IncidentState> = [
   "DETECTED",
@@ -59,6 +63,8 @@ export interface IncidentDetailPageProps {
   loadingTimeline: boolean;
   investigationReport?: InvestigationReport | null;
   replayReport?: ReplayReport | null;
+  verificationReport?: VerificationReport | null;
+  auditEntries?: AuditEntry[];
   activeConfig?: ActiveConfig | null;
   error: string | null;
   useFixtures: boolean;
@@ -66,13 +72,15 @@ export interface IncidentDetailPageProps {
   onBack: () => void;
 }
 
-/** Read-only Incident Detail page: lifecycle stepper, evidence cards, timeline, proposal diff, and replay report. */
+/** Read-only Incident Detail page: lifecycle stepper, evidence, timeline, proposal diff, replay, approval, verification, and audit. */
 export function IncidentDetailPage({
   incident,
   timeline,
   loadingTimeline,
   investigationReport = null,
   replayReport = null,
+  verificationReport = null,
+  auditEntries = [],
   activeConfig = null,
   error,
   useFixtures,
@@ -221,6 +229,22 @@ export function IncidentDetailPage({
         report={replayReport}
         incident={incident}
         activeConfig={activeConfig}
+      />
+
+      {/* Two-Step Human Approval & Apply Controls (AWAITING_APPROVAL only) */}
+      <ApprovalControlsSection
+        incident={incident}
+        investigationReport={investigationReport}
+        replayReport={replayReport}
+        activeConfig={activeConfig}
+        dataSource={dataSource}
+      />
+
+      {/* Live Verification, Rollback Details & Immutable Audit History */}
+      <VerificationAuditSection
+        incident={incident}
+        verificationReport={verificationReport}
+        auditEntries={auditEntries}
       />
 
       {/* Transitions / Timeline Table */}

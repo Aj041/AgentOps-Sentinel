@@ -1,0 +1,53 @@
+{
+  "captured_at": "2026-12-19T14:41:37.556892Z",
+  "checks": [
+    {
+      "check": "backend_health",
+      "evidence": "SENTINEL_BASE_URL not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "backend_ready",
+      "evidence": "SENTINEL_BASE_URL not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "target_health",
+      "evidence": "TARGET_BASE_URL not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "target_state",
+      "evidence": "TARGET_BASE_URL not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "dashboard_root",
+      "evidence": "DASHBOARD_BASE_URL not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "config_poll",
+      "evidence": "SENTINEL_BASE_URL, SENTINEL_APP_ID, or SENTINEL_APP_TOKEN not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "telemetry_round_trip",
+      "evidence": "requires SENTINEL_BASE_URL, app credentials, and passing config_poll",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    },
+    {
+      "check": "proxy_allowlist",
+      "evidence": "DASHBOARD_BASE_URL not set",
+      "latency_ms": null,
+      "status": "SKIPPED"
+    }
+  ]
+}

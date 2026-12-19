@@ -232,8 +232,12 @@ class TargetAgent:
                 fallback_used = True
                 hits = self._corpus.search_docs(question, top_k=self._top_k)
                 sources = [h.doc_id for h in hits]
-                snippet = hits[0].snippet if hits else "No matching corpus document."
-                answer = f"Fallback retrieval answer: {snippet}"
+                combined = (
+                    " | ".join(f"[{h.doc_id}] {h.snippet}" for h in hits)
+                    if hits
+                    else "No matching corpus document."
+                )
+                answer = f"Fallback retrieval answer: {combined}"
                 status = "ok"
                 serving_provider = cfg.provider.fallback or "mock"
                 serving_model = _model_for_provider(serving_provider)

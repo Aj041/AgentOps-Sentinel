@@ -1,0 +1,67 @@
+{
+  "bundle": "evidence_20261219T144137Z",
+  "captured_at": "2026-12-19T14:41:37.556892Z",
+  "file_count": 10,
+  "files": [
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "adoption_delays.json",
+      "sha256": "97888cbacf3de5090a9e647db44b6563fca4665d36ef793ef3445924e7b683d8",
+      "size_bytes": 181
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "config_snapshot.json",
+      "sha256": "822800ff0fc8b83c8711350ca786877d425eed11d300059497fb2d9eabe0f356",
+      "size_bytes": 319
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "container_info.json",
+      "sha256": "01cacdcc3201f3ddf31313ca186ef78b48276fc384560418cf31f5bb82aa2718",
+      "size_bytes": 116
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "deploy_check.json",
+      "sha256": "aee408a227527ce390903d28b860686e7d44a4bcebe849996b786ce1257d057d",
+      "size_bytes": 1310
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "incidents_and_audits.json",
+      "sha256": "7106f03b93476ce398b2029cf24d7209e48fd4076d110c96f7f09f1b31ebce0b",
+      "size_bytes": 130
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "log_excerpts.json",
+      "sha256": "548ad758175b109277006227ef2cc58968885d48b986b9c3cc67b92b00208183",
+      "size_bytes": 202
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "recovery_times.json",
+      "sha256": "f2edf439603d40258442e7772aaa8bc2ffc5770790efb2372cadd37e697b82ef",
+      "size_bytes": 65
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "recovery_times.md",
+      "sha256": "b9b072def707816734780c5a048abe5e59da9cfe71d5d92e91846569437767ff",
+      "size_bytes": 491
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "self_monitoring.json",
+      "sha256": "1b0dafb55897e8f54c2daff30ccf4ca8fe3212f0b715cab13bb9fd54cfa13d29",
+      "size_bytes": 154
+    },
+    {
+      "captured_at": "2026-12-19T14:41:37.556892Z",
+      "file": "usage.json",
+      "sha256": "1b0dafb55897e8f54c2daff30ccf4ca8fe3212f0b715cab13bb9fd54cfa13d29",
+      "size_bytes": 154
+    }
+  ]
+}

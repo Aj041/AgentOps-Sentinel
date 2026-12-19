@@ -1,0 +1,14 @@
+{
+  "active": {
+    "available": false,
+    "detail": "missing sentinel URL/app_id/app_token",
+    "status": "skipped"
+  },
+  "app_id": "unknown",
+  "captured_at": "2026-12-19T14:41:37.556892Z",
+  "history": {
+    "available": false,
+    "detail": "missing sentinel URL/app_id/app_token",
+    "status": "skipped"
+  }
+}

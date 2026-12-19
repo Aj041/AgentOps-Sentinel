@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   deriveDataSource,
+  fetchSelfMonitoring,
+  fetchUsageSummary,
   getActiveConfig,
   getApps,
+  getAuditHistoryForIncident,
   getHealth,
   getIncidentTimeline,
   getIncidents,
@@ -11,18 +14,23 @@ import {
   getReady,
   getReplayReportForIncident,
   getTelemetry,
+  getVerificationReportForIncident,
   isFixtureMode,
 } from "./api/client";
 import { getDashboardEnvConfig } from "./api/config";
 import type {
   ActiveConfig,
   AppSummary,
+  AuditEntry,
   Incident,
   IncidentTimelineEntry,
   InvestigationReport,
   MetricsSummary,
   ReplayReport,
+  SelfMonitoringStatus,
   TelemetryEvent,
+  UsageSummaryStatus,
+  VerificationReport,
 } from "./api/types";
 import { DataSourceBadge } from "./components/DataSourceBadge";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -58,12 +66,17 @@ export function App() {
   const [telemetry, setTelemetry] = useState<TelemetryEvent[]>([]);
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [metrics, setMetrics] = useState<MetricsSummary | null>(null);
+  const [selfMonitoring, setSelfMonitoring] = useState<SelfMonitoringStatus | null>(null);
+  const [usageSummary, setUsageSummary] = useState<UsageSummaryStatus | null>(null);
 
   const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
   const [timeline, setTimeline] = useState<IncidentTimelineEntry[]>([]);
   const [investigationReport, setInvestigationReport] =
     useState<InvestigationReport | null>(null);
   const [replayReport, setReplayReport] = useState<ReplayReport | null>(null);
+  const [verificationReport, setVerificationReport] =
+    useState<VerificationReport | null>(null);
+  const [auditEntries, setAuditEntries] = useState<AuditEntry[]>([]);
   const [loadingTimeline, setLoadingTimeline] = useState(false);
   const [timelineError, setTimelineError] = useState<string | null>(null);
 
@@ -71,14 +84,18 @@ export function App() {
 
   const loadData = useCallback(async () => {
     try {
-      const [health, ready, appList] = await Promise.all([
+      const [health, ready, appList, selfStatus, usageStatus] = await Promise.all([
         getHealth(),
         getReady().catch(() => ({ status: "unavailable" })),
         getApps(),
+        fetchSelfMonitoring(),
+        fetchUsageSummary(),
       ]);
       setHealthStatus(health.status);
       setReadyStatus(ready.status);
       setApps(appList);
+      setSelfMonitoring(selfStatus);
+      setUsageSummary(usageStatus);
 
       const primaryApp = appList[0];
       if (!primaryApp) {
@@ -143,7 +160,13 @@ export function App() {
           (e) => typeof e.details["replay_id"] === "string"
         );
         const repId = repEntry ? String(repEntry.details["replay_id"]) : undefined;
-        const [report, replay] = await Promise.all([
+        const remEntry = entries.find(
+          (e) => typeof e.details["remediation_id"] === "string"
+        );
+        const remId = remEntry
+          ? String(remEntry.details["remediation_id"])
+          : undefined;
+        const [report, replay, verification, audits] = await Promise.all([
           getInvestigationReportForIncident(
             incident.app_id,
             incident.incident_id,
@@ -154,9 +177,17 @@ export function App() {
             incident.incident_id,
             repId
           ),
+          getVerificationReportForIncident(
+            incident.app_id,
+            incident.incident_id,
+            remId
+          ),
+          getAuditHistoryForIncident(incident.app_id, incident.incident_id),
         ]);
         setInvestigationReport(report);
         setReplayReport(replay);
+        setVerificationReport(verification);
+        setAuditEntries(audits);
       } catch (err) {
         setTimeline([]);
         setTimelineError(err instanceof Error ? err.message : "Unknown error");
@@ -248,6 +279,8 @@ export function App() {
                   loadingTimeline={loadingTimeline}
                   investigationReport={investigationReport}
                   replayReport={replayReport}
+                  verificationReport={verificationReport}
+                  auditEntries={auditEntries}
                   activeConfig={activeConfig}
                   error={timelineError}
                   useFixtures={useFixtures}
@@ -297,6 +330,8 @@ export function App() {
                 healthStatus={healthStatus}
                 readyStatus={readyStatus}
                 activeConfig={activeConfig}
+                selfMonitoring={selfMonitoring}
+                usageSummary={usageSummary}
                 lastUpdatedAt={lastUpdatedAt}
                 error={error}
               />

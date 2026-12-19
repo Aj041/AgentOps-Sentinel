@@ -1,0 +1,123 @@
+{
+  "pass_resolved": {
+    "remediation_id": "99999999-9999-4999-8999-999999999901",
+    "incident_id": "55555555-5555-4555-8555-555555555509",
+    "applied_version": 2,
+    "status": "PASS",
+    "samples_collected": 60,
+    "min_samples": 50,
+    "time_left_seconds": 0,
+    "workload_shift_suspected": false,
+    "data_source": "MOCK",
+    "metric_label": "p95 Latency (ms)",
+    "metrics": [
+      { "name": "p95_latency_ms", "observed": 441.3, "target": "<= 621.1", "passed": true },
+      { "name": "cache_hit_rate", "observed": "93.3%", "target": ">= 40%", "passed": true }
+    ],
+    "metric_series": [
+      { "label": "before", "value": 887.4, "config_version": 1 },
+      { "label": "applied", "value": 441.3, "config_version": 2 }
+    ],
+    "rollback": null
+  },
+  "fail_rolled_back": {
+    "remediation_id": "99999999-9999-4999-8999-999999999902",
+    "incident_id": "55555555-5555-4555-8555-555555555510",
+    "applied_version": 2,
+    "status": "FAIL",
+    "samples_collected": 60,
+    "min_samples": 50,
+    "time_left_seconds": 0,
+    "workload_shift_suspected": false,
+    "data_source": "MOCK",
+    "metric_label": "p95 Latency (ms)",
+    "metrics": [
+      { "name": "p95_latency_ms", "observed": 887.4, "target": "<= 621.1", "passed": false },
+      { "name": "cache_hit_rate", "observed": "3.3%", "target": ">= 40%", "passed": false }
+    ],
+    "metric_series": [
+      { "label": "before (v1)", "value": 887.4, "config_version": 1 },
+      { "label": "applied (v2)", "value": 887.4, "config_version": 2 },
+      { "label": "rolled back (v3)", "value": 880.1, "config_version": 3 }
+    ],
+    "rollback": {
+      "failed_version": 2,
+      "new_version": 3,
+      "restored_from_version": 1,
+      "restored_content": {
+        "cache": { "enabled": false, "mode": "exact", "ttl_s": 60 },
+        "agent": { "max_iterations": 3, "token_budget": 2048 }
+      },
+      "reason": "live_verification_failed_cache_and_latency",
+      "rolled_back_at": "2026-12-18T13:53:32Z"
+    }
+  },
+  "inconclusive": {
+    "remediation_id": "99999999-9999-4999-8999-999999999903",
+    "incident_id": "55555555-5555-4555-8555-555555555507",
+    "applied_version": 2,
+    "status": "INCONCLUSIVE",
+    "samples_collected": 18,
+    "min_samples": 50,
+    "time_left_seconds": 0,
+    "workload_shift_suspected": false,
+    "data_source": "MOCK",
+    "metric_label": "p95 Latency (ms)",
+    "metrics": [
+      { "name": "sample_count", "observed": 18, "target": ">= 50", "passed": null }
+    ],
+    "metric_series": [],
+    "rollback": null
+  },
+  "workload_shift_rollback": {
+    "remediation_id": "99999999-9999-4999-8999-999999999904",
+    "incident_id": "55555555-5555-4555-8555-555555555510",
+    "applied_version": 2,
+    "status": "FAIL",
+    "samples_collected": 60,
+    "min_samples": 50,
+    "time_left_seconds": 0,
+    "workload_shift_suspected": true,
+    "data_source": "MOCK",
+    "metric_label": "Cache Hit Rate (%)",
+    "metrics": [
+      { "name": "cache_hit_rate", "observed": "3.3%", "target": ">= 40%", "passed": false },
+      { "name": "p95_latency_ms", "observed": 887.4, "target": "<= 621.1", "passed": false }
+    ],
+    "metric_series": [
+      { "label": "before (v1)", "value": 0.0, "config_version": 1 },
+      { "label": "applied (v2)", "value": 3.3, "config_version": 2 },
+      { "label": "rolled back (v3)", "value": 0.0, "config_version": 3 }
+    ],
+    "rollback": {
+      "failed_version": 2,
+      "new_version": 3,
+      "restored_from_version": 1,
+      "restored_content": {
+        "cache": { "enabled": false, "mode": "exact", "ttl_s": 60 }
+      },
+      "reason": "workload_shift_cache_hit_collapse",
+      "rolled_back_at": "2026-12-18T13:53:39Z"
+    }
+  },
+  "verifying_in_progress": {
+    "remediation_id": "99999999-9999-4999-8999-999999999905",
+    "incident_id": "55555555-5555-4555-8555-555555555508",
+    "applied_version": 2,
+    "status": "VERIFYING",
+    "samples_collected": 22,
+    "min_samples": 50,
+    "time_left_seconds": 75,
+    "workload_shift_suspected": false,
+    "data_source": "MOCK",
+    "metric_label": "p95 Latency (ms)",
+    "metrics": [
+      { "name": "p95_latency_ms", "observed": 140.0, "target": "<= 621.1", "passed": null }
+    ],
+    "metric_series": [
+      { "label": "before (v1)", "value": 850.0, "config_version": 1 },
+      { "label": "applied (v2)", "value": 140.0, "config_version": 2 }
+    ],
+    "rollback": null
+  }
+}

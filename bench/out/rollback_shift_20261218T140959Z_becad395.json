@@ -1,0 +1,27 @@
+{
+  "run_id": "becad395-e9de-4276-9d34-70ecf9a2d08b",
+  "case": "rollback_shift",
+  "mode": "shift",
+  "data_source": "mock",
+  "provider_label": "mock",
+  "seed": 42,
+  "shift_at_index": 5,
+  "started_at": "2026-12-18T14:09:53.650295Z",
+  "ended_at": "2026-12-18T14:09:59.810451Z",
+  "expected_final_status": "ROLLED_BACK",
+  "final_incident_status": "ROLLED_BACK",
+  "v2_events_sent": 60,
+  "fault_p95_latency_ms": 887.355,
+  "post_apply_p95_latency_ms": 887.355,
+  "post_apply_cache_hit_rate": 0.0333,
+  "config_versions": [
+    1,
+    2,
+    3
+  ],
+  "final_adopted_version": 3,
+  "post_rollback_cache_hit": false,
+  "incident_id": "1cf7973c-3353-4ea1-9016-7fc7f1bf316d",
+  "remediation_id": "2fa6661a-f982-49fd-ad84-a189972f769b",
+  "remediation_status": null
+}
