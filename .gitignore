@@ -235,3 +235,27 @@ __marimo__/
 *-journal
 node_modules/
 pytest-cache-files-*/
+
+# Local credentials, private keys and execution logs
+*.env
+credentials
+credentials.json
+credentials.toml
+credentials.yaml
+credentials.yml
+credentials.ini
+.credentials
+.credentials.*
+secrets/
+.secrets/
+secrets.json
+secrets.toml
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.p12
+*.pfx
+logs/
+*.log.*
+execution*.jsonl

@@ -1,0 +1,127 @@
+{
+  "workload": "synthetic latency telemetry",
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "status": "FAILED",
+  "error": "token_budget",
+  "incident_id": "05bf47da-a90d-45ae-ad20-de92112dcb7c",
+  "investigation_id": "87586ff6-ce51-43ca-a370-e2a5a50d3c74",
+  "inference_requests": 1,
+  "reported_input_tokens": 2416,
+  "reported_output_tokens": 29,
+  "duration_ms": 1461.72,
+  "events": [
+    {
+      "timestamp": "2026-12-18T16:51:27.880000Z",
+      "event_type": "inference_started",
+      "payload": {
+        "attempt": 1,
+        "estimated_input_tokens": 2934,
+        "output_token_limit": 768
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:51:29.213925Z",
+      "event_type": "inference_completed",
+      "payload": {
+        "attempt": 1,
+        "reported_input_tokens": 2416,
+        "reported_output_tokens": 29,
+        "estimated_input_tokens": 2934,
+        "duration_ms": 1320.11
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:51:29.229653Z",
+      "event_type": "tool_started",
+      "payload": {
+        "tool": "query_metrics"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:51:29.252303Z",
+      "event_type": "tool_completed",
+      "payload": {
+        "tool": "query_metrics",
+        "duration_ms": 24.94
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:51:29.267224Z",
+      "event_type": "tool_started",
+      "payload": {
+        "tool": "get_traces"
+      }
+    },
+    {
+      "timestamp": "2026-12-18T16:51:29.290560Z",
+      "event_type": "tool_completed",
+      "payload": {
+        "tool": "get_traces",
+        "duration_ms": 25.83
+      }
+    }
+  ],
+  "evidence": [
+    "003177d2-a8c4-4f24-982b-7f66f1a5c91a",
+    "01785301-bf77-4b54-926b-ccbe737535fe",
+    "078564ae-8cd1-48b5-b3a4-cb5f9e535aec",
+    "14b74a9d-9759-4c3d-9570-63000993277d",
+    "1f0a45e2-0ec1-47dc-a4e7-04a0c87e3fe2",
+    "2fca4c88-5d8e-42a9-a5a8-3bf98d76cb7b",
+    "37dca42c-db51-4f2c-a1c2-97b1b73bf749",
+    "4e4eb76c-609d-40fe-91d7-6bef7f4779b9",
+    "5cbde0ef-9eb4-4eff-a5ac-9c21edcc2d18",
+    "6e4904e6-41d5-486f-b272-f9afb2d5213a",
+    "7a11d6dc-56e8-4e08-a282-f1b5579f8d6b",
+    "8c2b7c04-04bb-4956-8ed8-7f1cca963fc6",
+    "9e47d0ec-ff1f-4a40-b9a1-9e269ba9f4de",
+    "9f106a1c-f07c-44cc-b2dd-4ece9ee8c75f",
+    "a398f554-e458-434e-be15-6e1a9f4520db",
+    "b717d049-4544-4e7b-8773-7b738766ce5b",
+    "ce0e42bf-220b-4b98-9c19-dd4d5120ad0f",
+    "dd86bec2-a0a8-4b3d-a737-007dfd656da8",
+    "dd9fef4e-ab06-4eaa-a5d2-92927edf6cf7",
+    "f9b6457d-a000-4bb7-bff2-c4aa08553afb"
+  ],
+  "proposal": null,
+  "hypotheses": [],
+  "detector_finding": {
+    "category": "latency",
+    "config_version": 1,
+    "decision": "detected",
+    "samples": 20,
+    "baseline_p50_ms": 100.0,
+    "baseline_p95_ms": 100.0,
+    "observed_p50_ms": 250.0,
+    "observed_p95_ms": 250.0,
+    "percentage_change": 150.0,
+    "event_ids": [
+      "f9b6457d-a000-4bb7-bff2-c4aa08553afb",
+      "dd9fef4e-ab06-4eaa-a5d2-92927edf6cf7",
+      "dd86bec2-a0a8-4b3d-a737-007dfd656da8",
+      "ce0e42bf-220b-4b98-9c19-dd4d5120ad0f",
+      "b717d049-4544-4e7b-8773-7b738766ce5b",
+      "a398f554-e458-434e-be15-6e1a9f4520db",
+      "9f106a1c-f07c-44cc-b2dd-4ece9ee8c75f",
+      "9e47d0ec-ff1f-4a40-b9a1-9e269ba9f4de",
+      "8c2b7c04-04bb-4956-8ed8-7f1cca963fc6",
+      "7a11d6dc-56e8-4e08-a282-f1b5579f8d6b",
+      "6e4904e6-41d5-486f-b272-f9afb2d5213a",
+      "5cbde0ef-9eb4-4eff-a5ac-9c21edcc2d18",
+      "4e4eb76c-609d-40fe-91d7-6bef7f4779b9",
+      "37dca42c-db51-4f2c-a1c2-97b1b73bf749",
+      "2fca4c88-5d8e-42a9-a5a8-3bf98d76cb7b",
+      "1f0a45e2-0ec1-47dc-a4e7-04a0c87e3fe2",
+      "14b74a9d-9759-4c3d-9570-63000993277d",
+      "078564ae-8cd1-48b5-b3a4-cb5f9e535aec",
+      "01785301-bf77-4b54-926b-ccbe737535fe",
+      "003177d2-a8c4-4f24-982b-7f66f1a5c91a"
+    ],
+    "incident_id": "05bf47da-a90d-45ae-ad20-de92112dcb7c",
+    "incident_action": "created"
+  },
+  "proposal_validated": false,
+  "active_version_before": 1,
+  "active_version_after": 1
+}

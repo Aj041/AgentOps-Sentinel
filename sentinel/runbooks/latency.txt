@@ -1,0 +1,1 @@
+Excessive latency: compare recent p95 and p50 latency to the healthy baseline. Check cache hit rates, provider errors, retries, and the affected configuration version. Increased retries may amplify latency. Consider a bounded retry or cache adjustment only if evidence supports it.
